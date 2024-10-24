@@ -1,4 +1,4 @@
-package aquacheck.aquacheck;
+package aquacheck.control;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
