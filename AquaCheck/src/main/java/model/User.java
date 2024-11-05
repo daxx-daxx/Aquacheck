@@ -12,7 +12,7 @@ public class User {
     private String email;
     private String password;
     private String phone;
-    private final Timestamp timestamp;
+    private Timestamp timestamp;
     // Métodos
     // Constructor
     public User(int id, String name, String surname, String role, String email, String password, String phone) {
@@ -23,7 +23,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.phone = phone;
-        timestamp = new Timestamp(new Date().getTime());
+        this.timestamp = new Timestamp(new Date().getTime());
     }
     // Método para el System.out.print
     public String toString() {
@@ -33,4 +33,6 @@ public class User {
     public String getName(){
         return name;
     }
+    public String getEmail(){return email;}
+    public String getPassword(){return password;}
 }

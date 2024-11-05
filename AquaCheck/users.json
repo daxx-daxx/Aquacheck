@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Juan",
+    "surname": "Pérez",
+    "role": "administrador",
+    "email": "juan.perez@example.com",
+    "password": "contraseñaSegura123",
+    "phone": "+34123456789",
+    "timestamp": "2024-11-05T10:30:00Z"
+  },
+  {
+    "id": 2,
+    "name": "María",
+    "surname": "Gómez",
+    "role": "usuario",
+    "email": "maria.gomez@example.com",
+    "password": "456",
+    "phone": "+34987654321",
+    "timestamp": "2024-11-05T10:31:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Carlos",
+    "surname": "López",
+    "role": "editor",
+    "email": "carlos.lopez@example.com",
+    "password": "otraContraseñaSegura789",
+    "phone": "+34876543210",
+    "timestamp": "2024-11-05T10:32:00Z"
+  }
+]

@@ -1,10 +1,11 @@
-module aquacheck.control {
-    requires javafx.controls;
+module com.gui.login {
     requires javafx.fxml;
-    requires java.sql;
-    requires com.google.gson;
     requires com.jfoenix;
+    requires javafx.controls;
+    requires com.google.gson;
 
-    opens aquacheck.control to javafx.fxml;
-    exports aquacheck.control;
+    opens com.gui.view to javafx.fxml;
+    opens model to com.google.gson;                 // Abre el paquete 'model' para Gson
+    exports com.gui.control;
+    opens com.gui.control to javafx.fxml;
 }

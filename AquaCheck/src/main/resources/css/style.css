@@ -92,8 +92,27 @@
     -fx-layout-x: 16px;
 }
 
-.text-field:disabled + .icon,
-.text-field:disabled + .icon + .icon {
+/* Estilo para icono cuando el campo de texto está deshabilitado */
+.text-field:disabled .icon {
     -fx-background-color: #171A1F;
 }
 
+.text-field:disabled .icon.left {
+    -fx-background-color: #171A1F;
+}
+
+.upperPane{
+     -fx-background-color: #FFFFFF; /* Color de fondo */
+        -fx-border-radius: 0px; /* Radio de los bordes */
+        -fx-border-width: 0 0 1px 0; /* Solo un borde inferior */
+        -fx-border-style: solid; /* Estilo del borde */
+        -fx-border-color: #E0E0E0; /* Color gris claro para el borde inferior */
+        -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0.0, 0.0, 2.0); /* Sombra sutil */
+}
+.red-border  {
+    -fx-border-color: #FF5733; /* Cambia a un rojo atractivo */
+    -fx-border-width: 2px; /* Ancho del borde */
+    -fx-background-radius: 12px; /* Debe coincidir con el radio del fondo */
+    -fx-border-radius: 12px; /* Debe coincidir con el radio del fondo */
+    -fx-effect: innershadow(gaussian, rgba(255, 87, 51, 0.5), 5, 0, 0, 0); /* Sombra interna para un efecto "bonito" */
+}
