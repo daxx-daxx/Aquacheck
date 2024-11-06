@@ -104,9 +104,6 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/sign-up.fxml"));
             Parent root = loader.load();
 
-            // Obtiene el controlador de la nueva ventana
-            SignUpController controller = loader.getController();
-
             // Obtener la ventana actual (Stage)
             Stage stage = (Stage) btnSignUp.getScene().getWindow();
 

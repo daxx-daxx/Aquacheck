@@ -3,30 +3,40 @@
     "id": 1,
     "name": "Juan",
     "surname": "Pérez",
-    "role": "administrador",
+    "role": "client",
     "email": "juan.perez@example.com",
     "password": "contraseñaSegura123",
     "phone": "+34123456789",
-    "timestamp": "2024-11-05T10:30:00Z"
+    "timestamp": "Nov 5, 2024, 11:30:00 AM"
   },
   {
     "id": 2,
     "name": "María",
     "surname": "Gómez",
-    "role": "usuario",
+    "role": "client",
     "email": "maria.gomez@example.com",
     "password": "456",
     "phone": "+34987654321",
-    "timestamp": "2024-11-05T10:31:00Z"
+    "timestamp": "Nov 5, 2024, 11:31:00 AM"
   },
   {
     "id": 3,
     "name": "Carlos",
     "surname": "López",
-    "role": "editor",
+    "role": "client",
     "email": "carlos.lopez@example.com",
     "password": "otraContraseñaSegura789",
     "phone": "+34876543210",
-    "timestamp": "2024-11-05T10:32:00Z"
+    "timestamp": "Nov 5, 2024, 11:32:00 AM"
+  },
+  {
+    "id": 4,
+    "name": "Diego",
+    "surname": "Diaz",
+    "role": "client",
+    "email": "nolose@gmail.com",
+    "password": "12345",
+    "phone": "+34123456789",
+    "timestamp": "Nov 6, 2024, 5:00:21 PM"
   }
 ]

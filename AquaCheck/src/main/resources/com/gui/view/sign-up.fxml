@@ -70,17 +70,17 @@
                         <Insets bottom="15.0" top="-10.0" />
                     </padding>
                 </Label>
-            <TextField fx:id="txtFieldEmail1" layoutX="185.0" layoutY="348.0" prefHeight="33.0" prefWidth="661.0" promptText="Name" stylesheets="@../../../css/style.css">
+            <TextField fx:id="txtFieldName" layoutX="185.0" layoutY="348.0" prefHeight="33.0" prefWidth="661.0" promptText="Name" stylesheets="@../../../css/style.css">
                <VBox.margin>
                   <Insets left="175.0" right="175.0" />
                </VBox.margin>
             </TextField>
-            <TextField fx:id="txtFieldEmail11" layoutX="185.0" layoutY="331.0" prefHeight="33.0" prefWidth="661.0" promptText="Surname" stylesheets="@../../../css/style.css">
+            <TextField fx:id="txtFieldSurname" layoutX="185.0" layoutY="331.0" prefHeight="33.0" prefWidth="661.0" promptText="Surname" stylesheets="@../../../css/style.css">
                <VBox.margin>
                   <Insets left="175.0" right="175.0" />
                </VBox.margin>
             </TextField>
-            <TextField fx:id="txtFieldEmail111" layoutX="185.0" layoutY="349.0" prefHeight="33.0" prefWidth="661.0" promptText="Phone" stylesheets="@../../../css/style.css">
+            <TextField fx:id="txtFieldPhone" layoutX="185.0" layoutY="349.0" prefHeight="33.0" prefWidth="661.0" promptText="Phone" stylesheets="@../../../css/style.css">
                <VBox.margin>
                   <Insets left="175.0" right="175.0" />
                </VBox.margin>
@@ -96,7 +96,7 @@
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
                 </TextField>
-                <JFXButton fx:id="btnContinue" stylesheets="@../../../css/style.css" text="Continue">
+                <JFXButton fx:id="btnContinue" onAction="#signUpButtonPressed" stylesheets="@../../../css/style.css" text="Continue">
                     <VBox.margin>
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
@@ -104,7 +104,7 @@
                 <HBox alignment="CENTER">
                     <children>
                         <Label text="Already have an account?" textFill="#00000080" />
-                        <JFXButton fx:id="btnSignUp" text="Log in" textFill="#0076ff">
+                        <JFXButton fx:id="btnLogIn" onAction="#logInButtonPressed" text="Log in" textFill="#0076ff">
                             <font>
                                 <Font name="System Bold" size="12.0" />
                             </font>
