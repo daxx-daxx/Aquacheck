@@ -14,7 +14,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.LoginController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.SignUpController">
     <children>
       <Pane maxHeight="-Infinity" prefHeight="40.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
         <HBox layoutX="10.0" layoutY="4.0" prefWidth="902.0">
@@ -96,7 +96,7 @@
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
                 </TextField>
-                <JFXButton fx:id="btnContinue" onAction="#continueButtonPressed" stylesheets="@../../../css/style.css" text="Continue">
+                <JFXButton fx:id="btnContinue" stylesheets="@../../../css/style.css" text="Continue">
                     <VBox.margin>
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
@@ -104,7 +104,7 @@
                 <HBox alignment="CENTER">
                     <children>
                         <Label text="Already have an account?" textFill="#00000080" />
-                        <JFXButton fx:id="btnSignUp" onAction="#signUpButtonPressed" text="Log in" textFill="#0076ff">
+                        <JFXButton fx:id="btnSignUp" text="Log in" textFill="#0076ff">
                             <font>
                                 <Font name="System Bold" size="12.0" />
                             </font>

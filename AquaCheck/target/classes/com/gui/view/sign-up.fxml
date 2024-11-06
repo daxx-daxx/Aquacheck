@@ -1,8 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
 
-
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.SignUpController">
-
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.SignUpController">
+    <children>
+      <Pane maxHeight="-Infinity" prefHeight="40.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+        <HBox layoutX="10.0" layoutY="4.0" prefWidth="902.0">
+            <children>
+                <ImageView fitHeight="35.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                    <image>
+                        <Image url="@../../../images/AquaCheckLogo.png" />
+                    </image>
+                    <HBox.margin>
+                        <Insets />
+                    </HBox.margin>
+                </ImageView>
+                <Label text="AquaCheck">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                    <HBox.margin>
+                        <Insets left="5.0" top="5.0" />
+                    </HBox.margin>
+                </Label>
+            </children>
+        </HBox>
+        <VBox alignment="CENTER" layoutX="95.33333333333333" layoutY="-134.66666666666666" prefHeight="342.0" prefWidth="854.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <StackPane>
+                    <children>
+                        <Circle fill="#99ffff" radius="100.0" stroke="TRANSPARENT" strokeType="INSIDE" />
+                        <ImageView fx:id="octopusEmail" fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../images/Octopus.png" />
+                            </image>
+                        </ImageView>
+                  <ImageView fx:id="octopusPassword" fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" visible="false">
+                     <image>
+                        <Image url="@../../../images/Octopus_Password.png" />
+                     </image>
+                  </ImageView>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="50.0" />
+                    </VBox.margin>
+                </StackPane>
+                <Label text="Ensure safe water, start here!">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Label text="Sign up your account" textFill="#00000080">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="15.0" top="-10.0" />
+                    </padding>
+                </Label>
+            <TextField fx:id="txtFieldEmail1" layoutX="185.0" layoutY="348.0" prefHeight="33.0" prefWidth="661.0" promptText="Name" stylesheets="@../../../css/style.css">
+               <VBox.margin>
+                  <Insets left="175.0" right="175.0" />
+               </VBox.margin>
+            </TextField>
+            <TextField fx:id="txtFieldEmail11" layoutX="185.0" layoutY="331.0" prefHeight="33.0" prefWidth="661.0" promptText="Surname" stylesheets="@../../../css/style.css">
+               <VBox.margin>
+                  <Insets left="175.0" right="175.0" />
+               </VBox.margin>
+            </TextField>
+            <TextField fx:id="txtFieldEmail111" layoutX="185.0" layoutY="349.0" prefHeight="33.0" prefWidth="661.0" promptText="Phone" stylesheets="@../../../css/style.css">
+               <VBox.margin>
+                  <Insets left="175.0" right="175.0" />
+               </VBox.margin>
+            </TextField>
+      
+                                  <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" stylesheets="@../../../css/style.css">
+                    <VBox.margin>
+                        <Insets left="175.0" right="175.0" />
+                    </VBox.margin>
+            </TextField>
+                <TextField fx:id="txtFieldPassword" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" stylesheets="@../../../css/style.css">
+                    <VBox.margin>
+                        <Insets left="175.0" right="175.0" />
+                    </VBox.margin>
+                </TextField>
+                <JFXButton fx:id="btnContinue" stylesheets="@../../../css/style.css" text="Continue">
+                    <VBox.margin>
+                        <Insets left="175.0" right="175.0" />
+                    </VBox.margin>
+                </JFXButton>
+                <HBox alignment="CENTER">
+                    <children>
+                        <Label text="Already have an account?" textFill="#00000080" />
+                        <JFXButton fx:id="btnSignUp" text="Log in" textFill="#0076ff">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </JFXButton>
+                    </children>
+                    <VBox.margin>
+                        <Insets left="200.0" right="200.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+         <padding>
+            <Insets bottom="10.0" />
+         </padding>
+        </VBox>
+    </children>
 </AnchorPane>

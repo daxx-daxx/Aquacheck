@@ -14,17 +14,12 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.LoginController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.LoginController">
     <children>
-        <ImageView fitHeight="480.0" fitWidth="854.0" opacity="0.0" pickOnBounds="true">
-            <image>
-                <Image url="@../../../images/MockupsAquaCheck/LogInWithEmail.png" />
-            </image>
-        </ImageView>
-      <Pane prefHeight="35.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" />
+      <Pane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="40.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
         <HBox layoutX="10.0" layoutY="4.0" prefWidth="902.0">
             <children>
-                <ImageView fitHeight="35.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="35.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
                     <image>
                         <Image url="@../../../images/AquaCheckLogo.png" />
                     </image>
@@ -72,11 +67,11 @@
                         <Font size="14.0" />
                     </font>
                     <padding>
-                        <Insets bottom="5.0" top="-10.0" />
+                        <Insets bottom="15.0" top="-10.0" />
                     </padding>
                 </Label>
       
-                            <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" stylesheets="@../../../css/style.css">
+                                  <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" stylesheets="@../../../css/style.css">
                     <VBox.margin>
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
@@ -105,6 +100,9 @@
                     </VBox.margin>
                 </HBox>
             </children>
+         <padding>
+            <Insets bottom="10.0" />
+         </padding>
         </VBox>
     </children>
 </AnchorPane>
