@@ -5,25 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d8e6af3-09a3-41d5-964a-3612d24230c5" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/gson_2_8_6__2_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/jfoenix_9_0_10__2_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/AquaCheck.main.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/gui/control/HelloApplication.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/gui/control/JSonController$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/gui/control/JSonController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/gui/control/LoginController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/com/gui/control/SignUpController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/model/User.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/module-info.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/resources/com/gui/view/login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/resources/com/gui/view/login.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/resources/com/gui/view/sign-up.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/resources/com/gui/view/sign-up.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/gui/control/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/gui/control/HelloApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/gui/control/HelloApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/gui/control/HelloApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/gui/control/LoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/gui/control/LoginController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/gui/control/SignUpController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/gui/control/SignUpController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/gui/view/login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/gui/view/login.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/users.json" beforeDir="false" afterPath="$PROJECT_DIR$/users.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +99,7 @@
       <workItem from="1730885677155" duration="1647000" />
       <workItem from="1730887347889" duration="3007000" />
       <workItem from="1730910956707" duration="855000" />
-      <workItem from="1730911824419" duration="265000" />
+      <workItem from="1730911824419" duration="1054000" />
     </task>
     <servers />
   </component>
