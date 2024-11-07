@@ -4,50 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9d8e6af3-09a3-41d5-964a-3612d24230c5" name="Changes" comment="" />
+    <list default="true" id="716e20fe-52bf-4dea-8b23-614da5cbcfe3" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ExternalProjectsData">
-    <projectState path="$PROJECT_DIR$">
-      <ProjectState />
-    </projectState>
-  </component>
-  <component name="ExternalProjectsManager">
-    <system id="GRADLE">
-      <state>
-        <projects_view>
-          <tree_state>
-            <expand>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="AquaCheck" type="f1a62948:ProjectNode" />
-              </path>
-            </expand>
-            <select />
-          </tree_state>
-        </projects_view>
-      </state>
-    </system>
-  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="JavaFXApplication" />
         <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
   </component>
-  <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
-  </component>
   <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 6
+  &quot;associatedIndex&quot;: 0
 }</component>
-  <component name="ProjectId" id="2ntG0JruzQa7dc9s8d7oJGAr5vx" />
+  <component name="ProjectId" id="2nYtMB8tOmZtU3WB8ltaWcDAebL" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -55,26 +30,30 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.HelloApplication.executor": "Run",
-    "Gradle.AquaCheck [:HelloApplication.main()].executor": "Run",
-    "Gradle.AquaCheck [:MainApplication.main()].executor": "Run",
-    "Gradle.Build AquaCheck.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Diego/Documents/GitHub/pii24-aquacheck/AquaCheck",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Problems",
+    "last_opened_file_path": "C:/Users/Diego/Desktop/TOMY5671/UEM/Ingeniería Informática/Ciclo 03/Proyecto Informatica I/Proyecto Final/AquaCheck/src/main/resources/jakarta.activation-api-1.2.1.jar",
+    "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "vue.rearranger.settings.migration": "true"
+    "project.structure.side.proportion": "0.2"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="AquaCheck.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="AquaCheck.main" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -85,25 +64,12 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="9d8e6af3-09a3-41d5-964a-3612d24230c5" name="Changes" comment="" />
-      <created>1729784736368</created>
+      <changelist id="716e20fe-52bf-4dea-8b23-614da5cbcfe3" name="Changes" comment="" />
+      <created>1729161786335</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1729784736368</updated>
-      <workItem from="1729784737402" duration="948000" />
-      <workItem from="1729785705998" duration="1552000" />
-      <workItem from="1730308145988" duration="3268000" />
-      <workItem from="1730377927782" duration="1211000" />
-      <workItem from="1730395767512" duration="1909000" />
-      <workItem from="1730885585547" duration="67000" />
-      <workItem from="1730885677155" duration="1647000" />
-      <workItem from="1730887347889" duration="3007000" />
-      <workItem from="1730910956707" duration="855000" />
-      <workItem from="1730911824419" duration="1054000" />
+      <updated>1729161786335</updated>
     </task>
     <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
   </component>
 </project>

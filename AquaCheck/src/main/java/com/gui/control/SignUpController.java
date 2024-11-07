@@ -136,6 +136,8 @@ public class SignUpController {
 
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                 KitQuestionController controller = loader.getController();
+                controller.setName(name);
+                controller.setTextLabel();
 
                 // Obtener la ventana actual (Stage)
                 Stage stage = (Stage) btnLogIn.getScene().getWindow();

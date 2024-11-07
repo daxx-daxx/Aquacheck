@@ -11,6 +11,10 @@ import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
 
+import javax.mail.*;
+import javax.mail.internet.*;
+import java.util.Properties;
+
 import model.User;
 
 public class JSonController {
@@ -38,6 +42,45 @@ public class JSonController {
         try(FileWriter writer = new FileWriter("users.json")){
             prettyGson.toJson(listaEmpleados, writer);
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método que envía un correo electrónico al String que le pases por parámetro desde la cuenta oficial de AquaCheck
+    public static void sendEmail(String to, String subject, String body) {
+        // Configuración del servidor SMTP de Gmail
+        String host = "smtp.gmail.com";
+        String from = "aquacheckenterprise@gmail.com";
+        // La contraseña del correo es: iCheckWater3Times
+        // Contraseña de app
+        String password = "chta trhq noaw bcay";
+
+        Properties properties = new Properties();
+        properties.put("mail.smtp.auth", "true");
+        properties.put("mail.smtp.starttls.enable", "true");
+        properties.put("mail.smtp.host", host);
+        properties.put("mail.smtp.port", "587");
+
+        // Crear sesión de correo
+        Session session = Session.getInstance(properties, new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(from, password);
+            }
+        });
+
+        try {
+            // Crear el mensaje
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(from));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            message.setSubject(subject);
+            message.setText(body);
+
+            // Enviar el correo
+            Transport.send(message);
+            //System.out.println("Correo enviado con éxito");
+        } catch (MessagingException e) {
             e.printStackTrace();
         }
     }

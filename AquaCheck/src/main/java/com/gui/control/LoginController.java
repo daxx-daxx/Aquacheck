@@ -17,6 +17,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import com.google.gson.Gson;
 import java.util.Vector;
+import java.util.Properties;
 
 import model.User;
 
@@ -115,5 +116,11 @@ public class LoginController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    // Método que se ejecuta al darle me olvide mi contraseña
+    @FXML
+    public void forgotMyPassword(){
+        JSonController.sendEmail("email", "Recover Password", "Hi Diego, your password is: 12345");
     }
 }

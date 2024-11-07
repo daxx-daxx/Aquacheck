@@ -1,8 +1,9 @@
-module com.gui.login {
+module com.gui.view {
     requires javafx.fxml;
     requires javafx.controls;
     requires com.jfoenix;
     requires com.google.gson;
+    requires java.mail;
 
     opens com.gui.view to javafx.fxml;
     opens model to com.google.gson;
