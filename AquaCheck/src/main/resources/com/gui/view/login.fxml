@@ -96,9 +96,9 @@
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
                       </TextField>
-                  <FontAwesomeIcon glyphName="KEY" styleClass="font-awesome-icon">
+                  <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
                      <StackPane.margin>
-                        <Insets left="180.0" />
+                        <Insets left="182.5" />
                      </StackPane.margin>
                   </FontAwesomeIcon>
                </children>
