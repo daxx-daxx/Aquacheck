@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -70,17 +71,38 @@
                         <Insets bottom="15.0" top="-10.0" />
                     </padding>
                 </Label>
-      
-                                  <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" stylesheets="@../../../css/style.css">
-                    <VBox.margin>
+            <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+               <children>
+            
+                                                                <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                     <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
-                    </VBox.margin>
-            </TextField>
-                <TextField fx:id="txtFieldPassword" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" stylesheets="@../../../css/style.css">
-                    <VBox.margin>
+                     </StackPane.margin>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="ENVELOPE" styleClass="font-awesome-icon">
+                     <StackPane.margin>
+                        <Insets left="180.0" />
+                     </StackPane.margin>
+                  </FontAwesomeIcon>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </StackPane>
+            <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+               <children>
+                      <TextField fx:id="txtFieldPassword" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                     <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
-                    </VBox.margin>
-                </TextField>
+                     </StackPane.margin>
+                      </TextField>
+                  <FontAwesomeIcon glyphName="KEY" styleClass="font-awesome-icon">
+                     <StackPane.margin>
+                        <Insets left="180.0" />
+                     </StackPane.margin>
+                  </FontAwesomeIcon>
+               </children>
+            </StackPane>
             <JFXButton fx:id="btnForgotPswd" text="Forgot your password?" textFill="#0076ff">
                <font>
                   <Font name="System Bold" size="12.0" />

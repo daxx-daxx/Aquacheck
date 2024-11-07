@@ -1,0 +1,78 @@
+/* Contenedor StackPane */
+.stack-pane {
+    -fx-alignment: center-left;
+}
+
+/* Icono con posición ajustada */
+.font-awesome-icon {
+    -fx-font-size: 18px;
+    -fx-fill: #9095A0;
+    -fx-translate-x: 10px; /* Ajusta para posicionar a la izquierda del TextField */
+}
+
+/* Campo de texto básico con icono */
+.icon-text-field {
+    -fx-pref-width: 100%;
+    -fx-background-color: #F3F4F6;
+    -fx-background-radius: 12px;
+    -fx-padding: 8px 8px 8px 36px; /* Espacio a la izquierda para el icono */
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    -fx-text-fill: #002424;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 3, 0.5, 0, 2); /* Sombra sutil */
+    -fx-transition: 0.3s; /* Transición suave para los cambios */
+}
+
+/* Placeholder/Prompt Text */
+.icon-text-field .text {
+    -fx-fill: #9095A0; /* Color del texto placeholder */
+}
+
+/* Efecto hover */
+.icon-text-field:hover {
+    -fx-background-color: #E9EBEE;
+    -fx-border-color: #007C7C;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 5, 0.5, 0, 3); /* Aumenta la sombra */
+}
+
+/* Efecto al estar enfocado */
+.icon-text-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #007C7C; /* Color del borde al enfocar */
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 124, 124, 0.4), 8, 0.3, 0, 3); /* Sombra de color para enfoque */
+    -fx-text-fill: #002424; /* Asegura el color del texto */
+}
+
+/* Efecto para el placeholder al estar enfocado */
+.icon-text-field:focused .text {
+    -fx-fill: #9095A0; /* Color del texto placeholder cuando está enfocado */
+}
+
+/* Campo de texto desactivado */
+.icon-text-field:disabled {
+    -fx-background-color: #F3F4F6;
+    -fx-text-fill: #BCC1CA;
+    -fx-opacity: 0.6; /* Disminuye la opacidad */
+    -fx-border-color: transparent;
+    -fx-effect: none; /* Sin sombra */
+}
+
+.upperPane{
+    -fx-background-color: #FFFFFF; /* Color de fondo */
+    -fx-border-radius: 0px; /* Radio de los bordes */
+    -fx-border-width: 0 0 1px 0; /* Solo un borde inferior */
+    -fx-border-style: solid; /* Estilo del borde */
+    -fx-border-color: #E0E0E0; /* Color gris claro para el borde inferior */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0.0, 0.0, 2.0); /* Sombra sutil */
+}
+.red-border  {
+    -fx-border-color: #FF5733; /* Cambia a un rojo atractivo */
+    -fx-border-width: 2px; /* Ancho del borde */
+    -fx-background-radius: 12px; /* Debe coincidir con el radio del fondo */
+    -fx-border-radius: 12px; /* Debe coincidir con el radio del fondo */
+    -fx-effect: innershadow(gaussian, rgba(255, 87, 51, 0.5), 5, 0, 0, 0); /* Sombra interna para un efecto "bonito" */
+}

@@ -80,27 +80,6 @@
     -fx-background-color: #F3F4F6;
 }
 
-/* Icon styles */
-.icon {
-    -fx-position: absolute;
-    -fx-pref-width: 20px;
-    -fx-pref-height: 20px;
-    -fx-background-color: #9095A0;
-}
-
-.icon.left {
-    -fx-layout-x: 16px;
-}
-
-/* Estilo para icono cuando el campo de texto está deshabilitado */
-.text-field:disabled .icon {
-    -fx-background-color: #171A1F;
-}
-
-.text-field:disabled .icon.left {
-    -fx-background-color: #171A1F;
-}
-
 .upperPane{
      -fx-background-color: #FFFFFF; /* Color de fondo */
         -fx-border-radius: 0px; /* Radio de los bordes */
