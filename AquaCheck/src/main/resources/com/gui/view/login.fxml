@@ -81,6 +81,11 @@
                         <Insets left="175.0" right="175.0" />
                     </VBox.margin>
                 </TextField>
+            <JFXButton fx:id="btnForgotPswd" text="Forgot your password?" textFill="#0076ff">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </JFXButton>
                 <JFXButton fx:id="btnContinue" onAction="#continueButtonPressed" stylesheets="@../../../css/style.css" text="Continue">
                     <VBox.margin>
                         <Insets left="175.0" right="175.0" />
