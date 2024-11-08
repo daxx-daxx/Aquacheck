@@ -155,25 +155,7 @@ public class SignUpController {
     // Método que se ejecuta al presionar el botón de 'Log In'
     @FXML
     private void logInButtonPressed() {
-        try {
-            // Cargar el contenido de la nueva ventana desde el archivo FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/login.fxml"));
-            Parent root = loader.load();
-
-            // Obtiene el controlador de la nueva ventana
-            LoginController controller = loader.getController();
-
-            // Obtener la ventana actual (Stage)
-            Stage stage = (Stage) btnLogIn.getScene().getWindow();
-
-            // Establecer la nueva escena en el Stage
-            stage.setScene(new Scene(root));
-            stage.setTitle("AquaCheck - Log In");  // Cambia el título de la ventana
-            stage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnLogIn);
     }
 
     // Método que comprueba que un String no tiene números

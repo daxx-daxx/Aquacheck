@@ -100,27 +100,12 @@ public class LoginController {
     // Método que se ejecuta al presionar el botón de 'Sign Up'
     @FXML
     private void signUpButtonPressed() {
-        try {
-            // Cargar el contenido de la nueva ventana desde el archivo FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/sign-up.fxml"));
-            Parent root = loader.load();
-
-            // Obtener la ventana actual (Stage)
-            Stage stage = (Stage) btnSignUp.getScene().getWindow();
-
-            // Establecer la nueva escena en el Stage
-            stage.setScene(new Scene(root));
-            stage.setTitle("AquaCheck - Sign Up");  // Cambia el título de la ventana
-            stage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        JSonController.openNewWindow("AquaCheck - Sign Up","/com/gui/view/sign-up.fxml", btnSignUp);
     }
 
-    // Método que se ejecuta al darle me olvide mi contraseña
+    // Método que se ejecuta al presionar el botón de 'Forgot Password'
     @FXML
-    public void forgotMyPassword(){
-        JSonController.sendEmail("email", "Recover Password", "Hi Diego, your password is: 12345");
+    private void forgotPasswordButtonPressed() {
+        JSonController.openNewWindow("AquaCheck - Forgot Password","/com/gui/view/forgotPassword.fxml", btnSignUp);
     }
 }

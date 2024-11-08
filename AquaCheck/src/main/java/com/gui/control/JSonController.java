@@ -15,6 +15,12 @@ import javax.mail.*;
 import javax.mail.internet.*;
 import java.util.Properties;
 
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 import model.User;
 
 public class JSonController {
@@ -51,7 +57,7 @@ public class JSonController {
         // Configuración del servidor SMTP de Gmail
         String host = "smtp.gmail.com";
         String from = "aquacheckenterprise@gmail.com";
-        // La contraseña del correo es: iCheckWater3Times
+        // La contraseña del correo es: iCheckWater4579Times
         // Contraseña de app
         String password = "chta trhq noaw bcay";
 
@@ -81,6 +87,27 @@ public class JSonController {
             Transport.send(message);
             //System.out.println("Correo enviado con éxito");
         } catch (MessagingException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método que abre una nueva ventana
+    @FXML
+    public static void openNewWindow(String title, String route, Button button) {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(JSonController.class.getResource(route));    // getClass()
+            Parent root = loader.load();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) button.getScene().getWindow();
+
+            // Establecer la nueva escena en el Stage
+            stage.setScene(new Scene(root));
+            stage.setTitle(title);  // Cambia el título de la ventana
+            stage.show();
+
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

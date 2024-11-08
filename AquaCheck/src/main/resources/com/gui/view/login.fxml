@@ -1,21 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXButton?>
-<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.text.Font?>
+<?import com.jfoenix.controls.*?>
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.LoginController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.LoginController">
     <children>
       <Pane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="40.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
         <HBox layoutX="10.0" layoutY="4.0" prefWidth="902.0">
@@ -74,7 +68,7 @@
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
             
-                                                                <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                                                                <TextField fx:id="txtFieldEmail" onAction="#continueButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="What is your e-mail?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
@@ -91,7 +85,7 @@
             </StackPane>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                      <TextField fx:id="txtFieldPassword" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                      <TextField fx:id="txtFieldPassword" onAction="#continueButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
@@ -103,7 +97,7 @@
                   </FontAwesomeIcon>
                </children>
             </StackPane>
-            <JFXButton fx:id="btnForgotPswd" text="Forgot your password?" textFill="#0076ff">
+            <JFXButton fx:id="btnForgotPswd" onAction="#forgotPasswordButtonPressed" text="Forgot your password?" textFill="#0076ff">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
