@@ -108,4 +108,10 @@ public class LoginController {
     private void forgotPasswordButtonPressed() {
         JSonController.openNewWindow("AquaCheck - Forgot Password","/com/gui/view/forgotPassword.fxml", btnSignUp);
     }
+
+    // Método que se ejecuta al presionar el botón de 'terms and conditions'
+    @FXML
+    public void termsAndConditions() {
+        JSonController.openLink("https://sites.google.com/view/aquacheck-terms-conditions/inicio");
+    }
 }

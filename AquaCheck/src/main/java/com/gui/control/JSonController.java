@@ -3,6 +3,9 @@ package com.gui.control;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+
+import java.awt.*;
+import java.net.URI;
 import java.util.Vector;
 
 import java.io.FileReader;
@@ -21,6 +24,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import java.awt.Desktop;
+import java.net.URI;
 import model.User;
 
 public class JSonController {
@@ -109,6 +114,16 @@ public class JSonController {
 
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    // Método que abre un enlace
+    @FXML
+    public static void openLink(String link) {
+        try {
+            Desktop.getDesktop().browse(new URI(link));
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
     }
 }

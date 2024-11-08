@@ -4,6 +4,7 @@ module com.gui.view {
     requires com.jfoenix;
     requires com.google.gson;
     requires java.mail;
+    requires java.desktop;
 
     opens com.gui.view to javafx.fxml;
     opens model to com.google.gson;

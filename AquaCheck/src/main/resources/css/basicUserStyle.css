@@ -1,0 +1,143 @@
+.roleText {
+    -fx-position: absolute; /* JavaFX no soporta `position: absolute` como en CSS estándar */
+    -fx-translate-x: 200px; /* Alternativa para desplazar en JavaFX */
+    -fx-translate-y: 29px;
+    -fx-font-family: "Archivo";
+    -fx-font-size: 18px;
+    -fx-line-spacing: 10px; /* En JavaFX es `line-spacing` en lugar de `line-height` */
+    -fx-font-weight: normal; /* JavaFX usa `normal` en lugar de `400` para peso de fuente */
+    -fx-text-fill: #9095A0;
+}
+
+.welcomeText {
+    -fx-background-color: transparent; /* Puedes añadir un color de fondo si lo necesitas */
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 20px;
+    -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-fill: #323842FF; /* Color del texto */
+    -fx-layout-x: 132px; /* Posición horizontal */
+    -fx-layout-y: 136px; /* Posición vertical */
+}
+
+.nameText {
+    -fx-background-color: transparent; /* Si necesitas un fondo, puedes añadirlo */
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 32px;
+    -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+    -fx-layout-x: 132px; /* Posición horizontal */
+    -fx-layout-y: 182px; /* Posición vertical */
+}
+
+.container {
+    -fx-background-color: #FFFFFFFF; /* Fondo blanco */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-effect: innershadow(gaussian, #171a1f, 1, 0.0, 0.0, 0); /* Sombra interna */
+    -fx-layout-x: 132px; /* Posición horizontal */
+    -fx-layout-y: 371px; /* Posición vertical */
+}
+
+.levels {
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 20px;
+    -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+    -fx-layout-x: 24px; /* Posición horizontal */
+    -fx-layout-y: 24px; /* Posición vertical */
+}
+
+.waterScoreText {
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 32px;
+    -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+    -fx-layout-x: 494px; /* Posición horizontal */
+    -fx-layout-y: 26px; /* Posición vertical */
+}
+
+.result {
+    -fx-font-family: 'Inter';
+    -fx-font-size: 24px;
+    -fx-line-spacing: 12px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #171A1FFF; /* Color del texto */
+    -fx-layout-x: 167px; /* Posición horizontal */
+    -fx-layout-y: 206px; /* Posición vertical */
+}
+
+.buttonDelete {
+    -fx-background-color: #DE3B40FF; /* Fondo rojo */
+    -fx-text-fill: white; /* Color del texto */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 14px;
+    -fx-line-spacing: 8px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-padding: 0 12px; /* Padding interno */
+    -fx-min-height: 36px; /* Altura del botón */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-opacity: 1; /* Opacidad */
+    -fx-alignment: center; /* Alineación centrada */
+    -fx-effect: null; /* Si no hay sombra, puedes omitir */
+}
+
+.buttonDelete .icon {
+    -fx-fill: white; /* Color del ícono */
+    -fx-min-width: 16px; /* Ancho del ícono */
+    -fx-min-height: 16px; /* Alto del ícono */
+}
+
+/* Hover */
+.buttonDelete:hover {
+    -fx-background-color: #C12126FF; /* Color al pasar el mouse */
+}
+
+/* Pressed */
+.buttonDelete:pressed {
+    -fx-background-color: #AA1D22FF; /* Color cuando se presiona */
+}
+
+/* Disabled */
+.buttonDelete:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+}
+
+.buttonMalfunction {
+    -fx-background-color: #EA916EFF; /* Fondo color amarillo/naranja */
+    -fx-text-fill: white; /* Color del texto */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 14px;
+    -fx-line-spacing: 8px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-padding: 0 12px; /* Padding interno */
+    -fx-min-height: 36px; /* Altura del botón */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-opacity: 1; /* Opacidad */
+    -fx-alignment: center; /* Alineación centrada */
+    -fx-effect: null; /* Si no hay sombra, puedes omitir */
+}
+
+/* Icono dentro del botón */
+.buttonMalfunction .icon {
+    -fx-fill: white; /* Color del ícono */
+    -fx-min-width: 16px; /* Ancho del ícono */
+    -fx-min-height: 16px; /* Alto del ícono */
+}
+
+/* Hover */
+.buttonMalfunction:hover {
+    -fx-background-color: #E5784CFF; /* Color al pasar el mouse */
+}
+
+/* Pressed */
+.buttonMalfunction:pressed {
+    -fx-background-color: #E1602CFF; /* Color cuando se presiona */
+}
+
+/* Disabled */
+.buttonMalfunction:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+}

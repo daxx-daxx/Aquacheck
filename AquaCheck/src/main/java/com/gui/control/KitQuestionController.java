@@ -24,13 +24,13 @@ public class KitQuestionController {
         lblQuestion.setText(name + ", do you have the sensor kit?");
     }
 
-    // Método al presionar el botón 'Sí'
+    // Método al presionar el botón 'Sí', lo convierte a Basic User
     @FXML
     public void siButtonPressed(){
 
     }
 
-    // Método al presionar el botón 'No'
+    // Método al presionar el botón 'No', lo convierte a Visitor User
     @FXML
     public void noButtonPressed(){
 
