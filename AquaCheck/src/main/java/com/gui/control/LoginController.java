@@ -77,6 +77,7 @@ public class LoginController {
     private void continueButtonPressed() {
         String email = txtFieldEmail.getText();
         String password = txtFieldPassword.getText();
+        String passwordVisible = txtFieldVisiblePassword.getText();
         User userFound = null;
 
         // Verifica que ninguno de los dos campos este vacío
@@ -102,8 +103,9 @@ public class LoginController {
             }
             // Si se encontró el email, verificar si es su contraseña
             else {
-                if (userFound.getPassword().equals(password)){
+                if (userFound.getPassword().equals(password) || (userFound.getPassword().equals(passwordVisible))){
                     JSonController.openNewWindow("AquaCheck","/com/gui/view/basicUser.fxml", btnSignUp);
+                    //System.out.println("Entró");
                 }
                 else {
                     // Poner contorno rojo
@@ -155,6 +157,7 @@ public class LoginController {
         else {
             // Volver a mostrar la contraseña como puntos
             txtFieldVisiblePassword.setVisible(false);
+            txtFieldPassword.setText(txtFieldVisiblePassword.getText());
             txtFieldPassword.setVisible(true);
 
             // Icono

@@ -14,38 +14,47 @@ public class BasicUserController {
     @FXML
     private Label phValue;
 
-    // Métodos
     @FXML
-    public void start() {
-        StackPane root = new StackPane();
-        // Etiqueta para el título
-        //Label titleLabel = new Label("pH Level");
-        //titleLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+    private StackPane ph;
 
-        // Etiqueta para el valor de pH
-        phValue = new Label();
-        phValue.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
-        setPHValue(7.2); // Valor inicial de pH
+    @FXML
+    private StackPane turbidity;
 
-        // Crear el arco
+    @FXML
+    private StackPane tdl;
+
+    // Métodos
+    // Método que se ejecuta al iniciar
+    @FXML
+    public void initialize() {
+        // Crear el fondo claro del arco
+        Arc arcBackgroundArc = new Arc();
+        arcBackgroundArc.setCenterX(0); // Centro en X
+        arcBackgroundArc.setCenterY(0); // Centro en Y
+        arcBackgroundArc.setRadiusX(80);
+        arcBackgroundArc.setRadiusY(80);
+        arcBackgroundArc.setStartAngle(0); // Posición inicial en la mitad superior
+        arcBackgroundArc.setLength(180); // Semicírculo completo como fondo
+        arcBackgroundArc.setType(ArcType.OPEN);
+        arcBackgroundArc.setStroke(Color.LIGHTGREEN);
+        arcBackgroundArc.setStrokeWidth(20);
+        arcBackgroundArc.setFill(null);
+
+        // Crear el arco de progreso
         Arc arc = new Arc();
+        arc.setCenterX(0); // Centro en X
+        arc.setCenterY(0); // Centro en Y
         arc.setRadiusX(80);
         arc.setRadiusY(80);
-        arc.setStartAngle(180); // Comienza desde la mitad
-        arc.setLength(calculateArcLength(7.2)); // Longitud del arco basada en el valor
+        arc.setStartAngle(0); // Posición inicial en la mitad superior
+        arc.setLength(calculateArcLength(7.0)); // Longitud del arco basada en el valor de pH
         arc.setType(ArcType.OPEN);
         arc.setStroke(Color.GREEN);
-        arc.setStrokeWidth(15);
+        arc.setStrokeWidth(20);
         arc.setFill(null);
 
-        // Agregar elementos al StackPane
-        //root.getChildren().addAll(arc, titleLabel, phValue);
-    }
-
-    // Método para actualizar el valor de pH
-    public void setPHValue(double phValue) {
-        //phValue.setText(String.format("%.1f", phValue));
-        // Aquí podrías actualizar el color del arco o su longitud dependiendo del valor
+        // Agregar ambos arcos y las etiquetas al StackPane
+        ph.getChildren().addAll(arcBackgroundArc, arc);
     }
 
     // Método para calcular la longitud del arco basado en el valor de pH
