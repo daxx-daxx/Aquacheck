@@ -178,4 +178,9 @@ public class SignUpController {
         }
         return true;                // Retorna true si solo hay números o '+'
     }
+    // Método que se ejecuta al presionar el botón de 'terms and conditions'
+    @FXML
+    public void termsAndConditions() {
+        JSonController.openLink("https://sites.google.com/view/aquacheck-terms-conditions/inicio");
+    }
 }
