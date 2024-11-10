@@ -1,6 +1,7 @@
 package com.gui.control;
 
 import com.jfoenix.controls.JFXButton;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -18,6 +19,7 @@ import javafx.stage.Stage;
 import com.google.gson.Gson;
 import java.util.Vector;
 import java.util.Properties;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
 import model.User;
 
@@ -27,7 +29,7 @@ public class LoginController {
     private TextField txtFieldEmail;
 
     @FXML
-    private TextField txtFieldPassword;
+    private PasswordField txtFieldPassword;
 
     @FXML
     private Button btnContinue;
@@ -41,6 +43,14 @@ public class LoginController {
     @FXML
     private ImageView octopusPassword;
 
+   @FXML
+   private FontAwesomeIcon eyeIcon;
+
+    @FXML
+    private TextField txtFieldVisiblePassword; // Un TextField visible para la contraseña
+
+   private boolean eyeOpen = true;
+
     // Métodos
     // Método que se ejecuta al iniciar
     @FXML
@@ -52,6 +62,11 @@ public class LoginController {
         });
         // Agregar un listener al txtFieldPassword
         txtFieldPassword.textProperty().addListener((observable, oldValue, newValue) -> {
+            octopusEmail.setVisible(false);
+            octopusPassword.setVisible(true);
+        });
+        // Agregar un listener al txtFieldVisiblePassword
+        txtFieldVisiblePassword.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
         });
@@ -69,6 +84,7 @@ public class LoginController {
             // Poner contorno rojo
             txtFieldEmail.getStyleClass().add("red-border");
             txtFieldPassword.getStyleClass().add("red-border");
+            txtFieldVisiblePassword.getStyleClass().add("red-border");
         } else {
             // Pasa el Json a un Vector
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
@@ -82,16 +98,18 @@ public class LoginController {
                 // Poner contorno rojo
                 txtFieldEmail.getStyleClass().add("red-border");
                 txtFieldPassword.getStyleClass().add("red-border");
+                txtFieldVisiblePassword.getStyleClass().add("red-border");
             }
             // Si se encontró el email, verificar si es su contraseña
             else {
                 if (userFound.getPassword().equals(password)){
-                    System.out.println("Entro");
+                    JSonController.openNewWindow("AquaCheck","/com/gui/view/basicUser.fxml", btnSignUp);
                 }
                 else {
                     // Poner contorno rojo
                     txtFieldEmail.getStyleClass().add("red-border");
                     txtFieldPassword.getStyleClass().add("red-border");
+                    txtFieldVisiblePassword.getStyleClass().add("red-border");
                 }
             }
         }
@@ -113,5 +131,35 @@ public class LoginController {
     @FXML
     public void termsAndConditions() {
         JSonController.openLink("https://sites.google.com/view/aquacheck-terms-conditions/inicio");
+    }
+
+    // Método que se ejecuta al presionar el botón de 'privacy policy'
+    @FXML
+    public void privacyPolicy() {
+        JSonController.openLink("https://sites.google.com/view/aquacheck-privacy-policy/inicio");
+    }
+
+    // Método que se ejecuta al presionar el ícono del ojo (on mouse clicked)
+    @FXML
+    public void passwordEye() {
+        if (eyeOpen){
+            // Mostrar la contraseña como texto (en un TextField visible)
+            txtFieldPassword.setVisible(false);
+            txtFieldVisiblePassword.setText(txtFieldPassword.getText());
+            txtFieldVisiblePassword.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE_SLASH");  // EYE_DROPPER
+            eyeOpen = false;
+        }
+        else {
+            // Volver a mostrar la contraseña como puntos
+            txtFieldVisiblePassword.setVisible(false);
+            txtFieldPassword.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE");
+            eyeOpen = true;
+        }
     }
 }

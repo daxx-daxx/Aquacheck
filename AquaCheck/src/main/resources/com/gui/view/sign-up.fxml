@@ -1,21 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXButton?>
-<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.text.Font?>
+<?import com.jfoenix.controls.*?>
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.SignUpController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="854.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.SignUpController">
     <children>
       <Pane maxHeight="-Infinity" prefHeight="40.0" prefWidth="854.0" styleClass="upperPane" stylesheets="@../../../css/style.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
         <HBox layoutX="10.0" layoutY="4.0" prefWidth="902.0">
@@ -129,17 +123,24 @@
             </StackPane>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                  <TextField fx:id="txtFieldPassword" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <PasswordField fx:id="txtFieldPassword" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
-                  </TextField>
-                  <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
+                  </PasswordField>
+                   <TextField fx:id="txtFieldVisiblePassword" visible="false" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0"
+                              promptText="Enter your password" styleClass="icon-text-field"
+                              stylesheets="@../../../css/iconTextField.css">
+                       <StackPane.margin>
+                           <Insets left="175.0" right="175.0" />
+                       </StackPane.margin>
+                   </TextField>
+                   <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
                      <StackPane.margin>
                         <Insets left="182.5" />
                      </StackPane.margin>
                   </FontAwesomeIcon>
-                  <FontAwesomeIcon glyphName="EYE" onMouseClicked="#signUpButtonPressed" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon" StackPane.alignment="CENTER_RIGHT">
+                  <FontAwesomeIcon fx:id="eyeIcon" glyphName="EYE" onMouseClicked="#passwordEye" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon" StackPane.alignment="CENTER_RIGHT">
                      <StackPane.margin>
                         <Insets right="200.0" />
                      </StackPane.margin>
@@ -148,19 +149,21 @@
             </StackPane>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                  <TextField fx:id="txtFieldPasswordConfirmation" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <PasswordField fx:id="txtFieldPasswordConfirmation" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
-                  </TextField>
-                  <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
+                  </PasswordField>
+                   <TextField fx:id="txtFieldVisiblePasswordConfirmation" visible="false" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0"
+                              promptText="Re-enter your password" styleClass="icon-text-field"
+                              stylesheets="@../../../css/iconTextField.css">
+                       <StackPane.margin>
+                           <Insets left="175.0" right="175.0" />
+                       </StackPane.margin>
+                   </TextField>
+                   <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
                      <StackPane.margin>
                         <Insets left="182.5" />
-                     </StackPane.margin>
-                  </FontAwesomeIcon>
-                  <FontAwesomeIcon glyphName="EYE" onMouseClicked="#signUpButtonPressed" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon" StackPane.alignment="CENTER_RIGHT">
-                     <StackPane.margin>
-                        <Insets right="200.0" />
                      </StackPane.margin>
                   </FontAwesomeIcon>
                </children>
@@ -183,7 +186,7 @@
                      </font>
                   </JFXButton>
                   <Label text="and" textFill="#00000080" />
-                  <JFXButton fx:id="btnPrivacyPolicy" layoutX="325.0" layoutY="10.0" onAction="#termsAndConditions" text="Privacy Policy">
+                  <JFXButton fx:id="btnPrivacyPolicy" layoutX="325.0" layoutY="10.0" onAction="#privacyPolicy" text="Privacy Policy">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>

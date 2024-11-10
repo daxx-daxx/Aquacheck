@@ -1,6 +1,7 @@
 package com.gui.control;
 
 import com.jfoenix.controls.JFXButton;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -35,7 +36,16 @@ public class SignUpController {
     private TextField txtFieldEmail;
 
     @FXML
-    private TextField txtFieldPassword;
+    private PasswordField txtFieldPassword;
+
+    @FXML
+    private TextField txtFieldVisiblePassword;
+
+    @FXML
+    private PasswordField txtFieldPasswordConfirmation;
+
+    @FXML
+    private TextField txtFieldVisiblePasswordConfirmation;
 
     @FXML
     private Button btnContinue;
@@ -48,6 +58,11 @@ public class SignUpController {
 
     @FXML
     private ImageView octopusPassword;
+
+    @FXML
+    private FontAwesomeIcon eyeIcon;
+
+    private boolean eyeOpen = true;
 
     // Métodos
     // Método que se ejecuta al iniciar
@@ -78,6 +93,21 @@ public class SignUpController {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
         });
+        // Agregar un listener al txtFieldPasswordConfirmation
+        txtFieldPasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {
+            octopusEmail.setVisible(false);
+            octopusPassword.setVisible(true);
+        });
+        // Agregar un listener al txtFieldVisiblePassword
+        txtFieldVisiblePassword.textProperty().addListener((observable, oldValue, newValue) -> {
+            octopusEmail.setVisible(false);
+            octopusPassword.setVisible(true);
+        });
+        // Agregar un listener al txtFieldVisiblePasswordConfirmation
+        txtFieldVisiblePasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {
+            octopusEmail.setVisible(false);
+            octopusPassword.setVisible(true);
+        });
     }
 
     // Método que se ejecuta al presionar el botón 'Sign Up'
@@ -89,6 +119,9 @@ public class SignUpController {
         String phone = txtFieldPhone.getText();
         String email = txtFieldEmail.getText();
         String password = txtFieldPassword.getText();
+        String passwordConfirmation = txtFieldPasswordConfirmation.getText();
+        String visiblePassword = txtFieldVisiblePassword.getText();
+        String visiblePasswordConfirmation = txtFieldVisiblePasswordConfirmation.getText();
 
         // Condición que comprueba que no hay números en el nombre y que no este vacío
         if (!name.isEmpty() & noNumbers(name)){txtFieldName.getStyleClass().remove("red-border");validaciones++;}
@@ -118,14 +151,26 @@ public class SignUpController {
         }
         else {txtFieldEmail.getStyleClass().add("red-border");}
 
-        // Condición que comprueba que la contraseña tiena al menos 5 caracteres
-        if (password.length() > 4){txtFieldPassword.getStyleClass().remove("red-border");validaciones++;}
-        else {txtFieldPassword.getStyleClass().add("red-border");}
+        // Condición que comprueba que la contraseña tiena al menos 5 caracteres y que las dos contraseñas coinciden
+        if (password.length() > 4 & passwordConfirmation.length() > 4 & password.equals(passwordConfirmation)){
+            txtFieldPassword.getStyleClass().remove("red-border");
+            txtFieldVisiblePassword.getStyleClass().remove("red-border");
+            txtFieldPasswordConfirmation.getStyleClass().remove("red-border");
+            txtFieldVisiblePasswordConfirmation.getStyleClass().remove("red-border");
+            validaciones++;
+        }
+        else {
+            txtFieldPassword.getStyleClass().add("red-border");
+            txtFieldPasswordConfirmation.getStyleClass().add("red-border");
+            txtFieldVisiblePassword.getStyleClass().add("red-border");
+            txtFieldVisiblePasswordConfirmation.getStyleClass().add("red-border");
+        }
 
         // Condición que comprueba que todos los datos han sido comprobados
         if (validaciones == 5) {
             // Actualiza la base de datos con el nuevo usuario
-            usersList.add(new User(usersList.size() + 1, name, surname, "client", email, password, phone));
+            // Por defecto el rol es: visitorUser, luego se puede modificar
+            usersList.add(new User(usersList.size() + 1, name, surname, "visitorUser", email, password, phone));
             JSonController.vectorToJson(usersList);
 
             // Carga la siguiente ventana si están correctos los datos
@@ -138,6 +183,7 @@ public class SignUpController {
                 KitQuestionController controller = loader.getController();
                 controller.setName(name);
                 controller.setTextLabel();
+                controller.setEmail(email);
 
                 // Obtener la ventana actual (Stage)
                 Stage stage = (Stage) btnLogIn.getScene().getWindow();
@@ -178,9 +224,49 @@ public class SignUpController {
         }
         return true;                // Retorna true si solo hay números o '+'
     }
+
     // Método que se ejecuta al presionar el botón de 'terms and conditions'
     @FXML
     public void termsAndConditions() {
         JSonController.openLink("https://sites.google.com/view/aquacheck-terms-conditions/inicio");
+    }
+
+    // Método que se ejecuta al presionar el botón de 'privacy policy'
+    @FXML
+    public void privacyPolicy() {
+        JSonController.openLink("https://sites.google.com/view/aquacheck-privacy-policy/inicio");
+    }
+
+    // Método que se ejecuta al presionar el ícono del ojo (on mouse clicked)
+    @FXML
+    public void passwordEye() {
+        if (eyeOpen){
+            // Mostrar la contraseña como texto (en un TextField visible)
+            txtFieldPassword.setVisible(false);
+            txtFieldVisiblePassword.setText(txtFieldPassword.getText());
+            txtFieldVisiblePassword.setVisible(true);
+
+            // Mostrar la confirmación de la contraseña como texto (en un TextField visible)
+            txtFieldPasswordConfirmation.setVisible(false);
+            txtFieldVisiblePasswordConfirmation.setText(txtFieldPasswordConfirmation.getText());
+            txtFieldVisiblePasswordConfirmation.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE_SLASH");  // EYE_DROPPER
+            eyeOpen = false;
+        }
+        else {
+            // Volver a mostrar la contraseña como puntos
+            txtFieldVisiblePassword.setVisible(false);
+            txtFieldPassword.setVisible(true);
+
+            // Volver a mostrar la confirmación de la contraseña como puntos
+            txtFieldVisiblePasswordConfirmation.setVisible(false);
+            txtFieldPasswordConfirmation.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE");
+            eyeOpen = true;
+        }
     }
 }
