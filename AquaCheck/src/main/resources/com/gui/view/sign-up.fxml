@@ -73,7 +73,7 @@
                 </Label>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                  <TextField fx:id="txtFieldName" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Name" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <TextField fx:id="txtFieldName" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="What is your name?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
@@ -87,7 +87,7 @@
             </StackPane>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                  <TextField fx:id="txtFieldSurname" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Surname" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <TextField fx:id="txtFieldSurname" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="What is your surname?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
@@ -101,7 +101,7 @@
             </StackPane>
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
-                  <TextField fx:id="txtFieldPhone" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Phone" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <TextField fx:id="txtFieldPhone" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="What is your phone number?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
@@ -130,6 +130,25 @@
             <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
                <children>
                   <TextField fx:id="txtFieldPassword" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                     <StackPane.margin>
+                        <Insets left="175.0" right="175.0" />
+                     </StackPane.margin>
+                  </TextField>
+                  <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
+                     <StackPane.margin>
+                        <Insets left="182.5" />
+                     </StackPane.margin>
+                  </FontAwesomeIcon>
+                  <FontAwesomeIcon glyphName="EYE" onMouseClicked="#signUpButtonPressed" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon" StackPane.alignment="CENTER_RIGHT">
+                     <StackPane.margin>
+                        <Insets right="200.0" />
+                     </StackPane.margin>
+                  </FontAwesomeIcon>
+               </children>
+            </StackPane>
+            <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+               <children>
+                  <TextField fx:id="txtFieldPasswordConfirmation" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                      <StackPane.margin>
                         <Insets left="175.0" right="175.0" />
                      </StackPane.margin>
