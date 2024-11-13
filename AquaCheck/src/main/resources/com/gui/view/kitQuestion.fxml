@@ -55,6 +55,9 @@
                     <font>
                         <Font name="System Bold" size="24.0" />
                     </font>
+               <VBox.margin>
+                  <Insets bottom="-30.0" />
+               </VBox.margin>
                 </Label>
             <HBox alignment="CENTER" prefHeight="480.0" prefWidth="854.0">
                <children>

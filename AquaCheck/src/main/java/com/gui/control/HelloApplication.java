@@ -18,6 +18,7 @@ public class HelloApplication extends Application {
         stage.setTitle("AquaCheck - Log In");                    // Cambia el título de la ventana
         stage.setScene(new Scene(root));
         stage.setResizable(true);
+        stage.setMinHeight(865);
         stage.setMaximized(true);
         stage.show();
     }

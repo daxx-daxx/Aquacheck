@@ -1,11 +1,8 @@
 .roleText {
-    -fx-position: absolute; /* JavaFX no soporta `position: absolute` como en CSS estándar */
-    -fx-translate-x: 200px; /* Alternativa para desplazar en JavaFX */
-    -fx-translate-y: 29px;
-    -fx-font-family: "Archivo";
+    /*-fx-font-family: "Archivo";
     -fx-font-size: 18px;
     -fx-line-spacing: 10px; /* En JavaFX es `line-spacing` en lugar de `line-height` */
-    -fx-font-weight: normal; /* JavaFX usa `normal` en lugar de `400` para peso de fuente */
+    /*-fx-font-weight: normal; /* JavaFX usa `normal` en lugar de `400` para peso de fuente */
     -fx-text-fill: #9095A0;
 }
 
@@ -16,8 +13,6 @@
     -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
     -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
     -fx-fill: #323842FF; /* Color del texto */
-    -fx-layout-x: 132px; /* Posición horizontal */
-    -fx-layout-y: 136px; /* Posición vertical */
 }
 
 .nameText {
@@ -27,16 +22,12 @@
     -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
     -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
     -fx-fill: #323842FF; /* Color del texto */
-    -fx-layout-x: 132px; /* Posición horizontal */
-    -fx-layout-y: 182px; /* Posición vertical */
 }
 
 .container {
     -fx-background-color: #FFFFFFFF; /* Fondo blanco */
     -fx-border-radius: 6px; /* Bordes redondeados */
     -fx-effect: innershadow(gaussian, #171a1f, 1, 0.0, 0.0, 0); /* Sombra interna */
-    -fx-layout-x: 132px; /* Posición horizontal */
-    -fx-layout-y: 371px; /* Posición vertical */
 }
 
 .levels {
@@ -45,8 +36,6 @@
     -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
     -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
     -fx-fill: #323842FF; /* Color del texto */
-    -fx-layout-x: 24px; /* Posición horizontal */
-    -fx-layout-y: 24px; /* Posición vertical */
 }
 
 .waterScoreText {
@@ -55,8 +44,6 @@
     -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
     -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
     -fx-fill: #323842FF; /* Color del texto */
-    -fx-layout-x: 494px; /* Posición horizontal */
-    -fx-layout-y: 26px; /* Posición vertical */
 }
 
 .result {
@@ -65,8 +52,6 @@
     -fx-line-spacing: 12px; /* Equivalente a line-height en CSS */
     -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
     -fx-fill: #171A1FFF; /* Color del texto */
-    -fx-layout-x: 167px; /* Posición horizontal */
-    -fx-layout-y: 206px; /* Posición vertical */
 }
 
 .buttonDelete {
