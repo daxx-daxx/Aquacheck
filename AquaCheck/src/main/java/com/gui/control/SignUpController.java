@@ -188,10 +188,8 @@ public class SignUpController {
                 // Obtener la ventana actual (Stage)
                 Stage stage = (Stage) btnLogIn.getScene().getWindow();
 
-                // Establecer la nueva escena en el Stage
-                stage.setScene(new Scene(root));
-                stage.setTitle("AquaCheck - Sensor Kit");  // Cambia el título de la ventana
-                stage.show();
+                // Start fade-out transition
+                JSonController.createTransition(stage, "AquaCheck - Sensor Kit", root).play();
             } catch (Exception e) {
                 e.printStackTrace();
             }

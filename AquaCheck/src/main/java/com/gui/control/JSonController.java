@@ -110,28 +110,32 @@ public class JSonController {
             // Get the current stage
             Stage stage = (Stage) button.getScene().getWindow();
 
-            // Apply a fade-out transition to the current scene root
-            FadeTransition fadeOut = new FadeTransition(Duration.millis(200), stage.getScene().getRoot());
-            fadeOut.setFromValue(1.0);
-            fadeOut.setToValue(0.0);
-
-            fadeOut.setOnFinished(event -> {
-                // Set the new scene content without creating a new window
-                stage.getScene().setRoot(root);  // Replace only the root element
-                stage.setTitle(title);  // Update the title
-
-                // Apply a fade-in transition to the new root
-                FadeTransition fadeIn = new FadeTransition(Duration.millis(200), root);
-                fadeIn.setFromValue(0.0);
-                fadeIn.setToValue(1.0);
-                fadeIn.play();
-            });
-
-            fadeOut.play();  // Start fade-out transition
+            // Start fade-out transition
+            createTransition(stage, title, root).play();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public static FadeTransition createTransition(Stage stage, String title, Parent root){
+        // Apply a fade-out transition to the current scene root
+        FadeTransition fadeOut = new FadeTransition(Duration.millis(200), stage.getScene().getRoot());
+        fadeOut.setFromValue(1.0);
+        fadeOut.setToValue(0.0);
+
+        fadeOut.setOnFinished(event -> {
+            // Set the new scene content without creating a new window
+            stage.getScene().setRoot(root);  // Replace only the root element
+            stage.setTitle(title);  // Update the title
+
+            // Apply a fade-in transition to the new root
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(200), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        });
+        return fadeOut;
     }
 
     // Método que abre un enlace
