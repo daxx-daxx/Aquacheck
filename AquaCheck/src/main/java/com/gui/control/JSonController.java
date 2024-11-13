@@ -18,6 +18,7 @@ import javax.mail.*;
 import javax.mail.internet.*;
 import java.util.Properties;
 
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -26,6 +27,8 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import java.awt.Desktop;
 import java.net.URI;
+
+import javafx.util.Duration;
 import model.User;
 
 public class JSonController {
@@ -100,17 +103,31 @@ public class JSonController {
     @FXML
     public static void openNewWindow(String title, String route, Button button) {
         try {
-            // Cargar el contenido de la nueva ventana desde el archivo FXML
-            FXMLLoader loader = new FXMLLoader(JSonController.class.getResource(route));    // getClass()
+            // Load the new scene content from FXML
+            FXMLLoader loader = new FXMLLoader(JSonController.class.getResource(route));
             Parent root = loader.load();
 
-            // Obtener la ventana actual (Stage)
+            // Get the current stage
             Stage stage = (Stage) button.getScene().getWindow();
 
-            // Establecer la nueva escena en el Stage
-            stage.setScene(new Scene(root));
-            stage.setTitle(title);  // Cambia el título de la ventana
-            stage.show();
+            // Apply a fade-out transition to the current scene root
+            FadeTransition fadeOut = new FadeTransition(Duration.millis(200), stage.getScene().getRoot());
+            fadeOut.setFromValue(1.0);
+            fadeOut.setToValue(0.0);
+
+            fadeOut.setOnFinished(event -> {
+                // Set the new scene content without creating a new window
+                stage.getScene().setRoot(root);  // Replace only the root element
+                stage.setTitle(title);  // Update the title
+
+                // Apply a fade-in transition to the new root
+                FadeTransition fadeIn = new FadeTransition(Duration.millis(200), root);
+                fadeIn.setFromValue(0.0);
+                fadeIn.setToValue(1.0);
+                fadeIn.play();
+            });
+
+            fadeOut.play();  // Start fade-out transition
 
         } catch (Exception e) {
             e.printStackTrace();
