@@ -104,8 +104,25 @@ public class LoginController {
             // Si se encontró el email, verificar si es su contraseña
             else {
                 if (userFound.getPassword().equals(password) || (userFound.getPassword().equals(passwordVisible))){
-                    JSonController.openNewWindow("AquaCheck","/com/gui/view/basicUser.fxml", btnSignUp);
-                    //System.out.println("Entró");
+                    // Carga la siguiente ventana si están correctos los datos
+                    try {
+                        // Cargar el contenido de la nueva ventana desde el archivo FXML
+                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                        Parent root = loader.load();
+
+                        // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                        BasicUserController controller = loader.getController();
+                        controller.setEmail(email);
+                        controller.hiJohn();
+
+                        // Obtener la ventana actual (Stage)
+                        Stage stage = (Stage) btnContinue.getScene().getWindow();
+
+                        // Start fade-out transition
+                        JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
                 else {
                     // Poner contorno rojo
