@@ -22,7 +22,18 @@
                      <children>
                         <HBox>
                            <children>
-                                <Label fx:id="lblQuestion1" text="Welcome" />
+                                <Label fx:id="lblQuestion1" text="Welcome">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../images/wave_emoji.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets left="5.0" top="5.0" />
+                                 </HBox.margin>
+                              </ImageView>
                            </children>
                         </HBox>
                         <HBox prefHeight="25.0" prefWidth="854.0">
@@ -30,7 +41,7 @@
                         
                                       <Label fx:id="lblQuestion" text="Hi, John" HBox.hgrow="ALWAYS">
                                     <font>
-                                        <Font name="System Bold" size="18.0" />
+                                        <Font name="System Bold" size="24.0" />
                                     </font>
                                  <HBox.margin>
                                     <Insets />
@@ -46,8 +57,11 @@
             
                                       <Label fx:id="lblQuestion3" text="John's Home Well" VBox.vgrow="ALWAYS">
                         <font>
-                            <Font name="System Bold" size="18.0" />
+                            <Font name="System Bold" size="24.0" />
                         </font>
+                     <VBox.margin>
+                        <Insets top="-20.0" />
+                     </VBox.margin>
                     </Label>
                   <HBox alignment="CENTER" prefHeight="157.0" prefWidth="703.0" spacing="75.0" VBox.vgrow="ALWAYS">
                      <children>
