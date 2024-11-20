@@ -12,6 +12,10 @@ import javafx.scene.shape.ArcType;
 import javafx.scene.Group;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import model.User;
 
 import java.util.Vector;
@@ -52,9 +56,9 @@ public class BasicUserController {
     @FXML
     public void initialize() {
         // Lee de algún lugar
-        double ph = 3.5;                    // 0 a 14    - Rango óptimo de 6.5 a 8.5
+        double ph = 6;                    // 0 a 14 - 7 es óptimo
         double turbidity = 0.8;             // 0 a 5 NTU - Mientras menos es mejor
-        double tdl = 600;                   // 0 a 1200 mg/L - Mientras menos es mejor
+        double tdl = 1100;                  // 0 a 1200 mg/L - Mientras menos es mejor
 
         // PH
         // Agregar ambos arcos a un Group y este al StackPane
@@ -63,6 +67,8 @@ public class BasicUserController {
         phArc.getChildren().addAll(phArcsGroup);
         // Actualizar la etiqueta de Ph
         phValue.setText(String.valueOf(ph));
+        // Animar el arco superior del pH
+        //animateArc(phArcs[1], calculatePhArcLength(ph), 2.0);
 
         // TURBIDITY
         // Agregar ambos arcos a un Group y este al StackPane
@@ -71,6 +77,8 @@ public class BasicUserController {
         turbidityArc.getChildren().addAll(turbidityArcsGroup);
         // Actualizar la etiqueta de turbidity
         turbidityValue.setText(String.valueOf(turbidity));
+        // Animar el arco superior de turbidity
+        //animateArc(turbidityArcs[1], calculateTurbidityArcLength(turbidity), 2.0);
 
         // TDL
         // Agregar ambos arcos a un Group y este al StackPane
@@ -79,6 +87,8 @@ public class BasicUserController {
         tdlArc.getChildren().addAll(tdlArcsGroup);
         // Actualizar la etiqueta de tdl
         tdlValue.setText(String.valueOf(tdl));
+        // Animar el arco superior de turbidity
+        //animateArc(tdlArcs[1], calculateTDLArcLength(tdl), 2.0);
 
         // TOTAL RESULT
         Rectangle[] recs = createFinalResult(ph, turbidity, tdl);
@@ -139,17 +149,22 @@ public class BasicUserController {
 
     // Método para calcular la longitud del arco basado en el valor de pH
     private double calculatePhArcLength(double phValue) {
-        return (phValue / 14) * 180; // 180 grados es el arco máximo
+        // Si el pH es 7, el arco es 180 grados
+        // A medida que el pH se aleja de 7, el arco disminuye
+        double distanceFromIdeal = Math.abs(phValue - 7);  // Distancia al valor ideal de pH (7)
+        return Math.max(0, ((7 - distanceFromIdeal) / 7) * 180);  // Max para que si sale valor negativo, tome el 0
     }
 
     // Método para calcular la longitud del arco basado en el valor de turbidity
     private double calculateTurbidityArcLength(double turbidityValue) {
-        return (turbidityValue / 5) * 180; // 180 grados es el arco máximo
+        // Mientras menos sea la turbidad, más longitud de arco tendrá
+        return ((5 - turbidityValue) / 5) * 180; // 180 grados es el arco máximo
     }
 
     // Método para calcular la longitud del arco basado en el valor de tdl
     private double calculateTDLArcLength(double tdlValue) {
-        return (tdlValue / 1200) * 180; // 180 grados es el arco máximo
+        // Mientras menos sea tdl, más longitud de arco tendrá
+        return ((1200 - tdlValue) / 1200) * 180; // 180 grados es el arco máximo
     }
 
     // Método para calcular la longitud del rectángulo final
@@ -172,6 +187,19 @@ public class BasicUserController {
         String name = userFound.getName();
         lblHi.setText("Hi, " + name);
         lblHomeWell.setText(name + "'s Home Well");
+    }
+
+    // Método que anima el arco (arco a animar, length final del arco, duración de la animación)
+    private void animateArc(Arc arc, double targetLength, double durationInSeconds) {
+        // Crear un KeyValue que anima la propiedad length del arco
+        KeyValue keyValue = new KeyValue(arc.lengthProperty(), targetLength);
+        System.out.println(targetLength);
+        // Crear un KeyFrame con la duración especificada
+        KeyFrame keyFrame = new KeyFrame(Duration.seconds(durationInSeconds), keyValue);
+
+        // Crear la animación (Timeline)
+        Timeline timeline = new Timeline(keyFrame);
+        timeline.play();
     }
 
     // Getters & Setters
