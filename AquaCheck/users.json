@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Juan",
     "surname": "Pérez",
-    "role": "client",
+    "role": "visitorUser",
     "email": "juan.perez@example.com",
     "password": "contraseñaSegura123",
     "phone": "+34123456789",
@@ -13,7 +13,7 @@
     "id": 2,
     "name": "María",
     "surname": "Gómez",
-    "role": "client",
+    "role": "visitorUser",
     "email": "maria.gomez@example.com",
     "password": "456",
     "phone": "+34987654321",
@@ -23,9 +23,9 @@
     "id": 3,
     "name": "Carlos",
     "surname": "López",
-    "role": "client",
-    "email": "carlos.lopez@example.com",
-    "password": "otraContraseñaSegura789",
+    "role": "visitorUser",
+    "email": "1",
+    "password": "12345",
     "phone": "+34876543210",
     "timestamp": "Nov 5, 2024, 11:32:00 AM"
   },
@@ -33,20 +33,10 @@
     "id": 4,
     "name": "Diego",
     "surname": "Diaz",
-    "role": "client",
-    "email": "nolose@gmail.com",
+    "role": "basicUser",
+    "email": "diego.diaz5671@gmail.com",
     "password": "12345",
     "phone": "123456789",
     "timestamp": "Nov 7, 2024, 1:03:19 AM"
-  },
-  {
-    "id": 5,
-    "name": "Cochise",
-    "surname": "Cabau",
-    "role": "basicUser",
-    "email": "cochisect@hotmail.com",
-    "password": "12345",
-    "phone": "638950623",
-    "timestamp": "Nov 13, 2024, 6:58:54 PM"
   }
 ]

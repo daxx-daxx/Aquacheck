@@ -5,7 +5,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.ArcType;
@@ -49,7 +48,7 @@ public class BasicUserController {
     private StackPane tdlArc;
 
     @FXML
-    private HBox totalResult;
+    private StackPane totalResult;
 
     // Métodos
     // Método que se ejecuta al iniciar
@@ -87,6 +86,7 @@ public class BasicUserController {
         tdlArc.getChildren().addAll(tdlArcsGroup);
         // Actualizar la etiqueta de tdl
         tdlValue.setText(String.valueOf(tdl));
+        updateArcColor(tdlArcs[1], tdlArcs[0], tdl, "tdl");
         //animateArc(tdlArcs[1], calculateTDLArcLength(tdl), 2.0);
 
         // TOTAL RESULT
