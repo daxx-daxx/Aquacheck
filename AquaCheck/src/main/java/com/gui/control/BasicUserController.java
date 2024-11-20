@@ -39,6 +39,9 @@ public class BasicUserController {
     private Label tdlValue;
 
     @FXML
+    private Label finalLetter;
+
+    @FXML
     private StackPane phArc;
 
     @FXML
@@ -55,9 +58,9 @@ public class BasicUserController {
     @FXML
     public void initialize() {
         // Lee de algún lugar
-        double ph = 5;                    // 0 a 14 - 7 es óptimo
+        double ph = 5;                      // 0 a 14 - 7 es óptimo
         double turbidity = 0.8;             // 0 a 5 NTU - Mientras menos es mejor
-        double tdl = 1100;                  // 0 a 1200 mg/L - Mientras menos es mejor
+        double tdl = 700;                  // 0 a 1200 mg/L - Mientras menos es mejor
 
         // PH
         // Agregar ambos arcos a un Group y este al StackPane
@@ -67,7 +70,6 @@ public class BasicUserController {
         // Actualizar la etiqueta de Ph
         phValue.setText(String.valueOf(ph));
         updateArcColor(phArcs[1], phArcs[0], ph, "ph");
-        //animateArc(phArcs[1], calculatePhArcLength(ph), 2.0);
 
         // TURBIDITY
         // Agregar ambos arcos a un Group y este al StackPane
@@ -77,7 +79,6 @@ public class BasicUserController {
         // Actualizar la etiqueta de turbidity
         turbidityValue.setText(String.valueOf(turbidity));
         updateArcColor(turbidityArcs[1], turbidityArcs[0], turbidity, "turbidity");
-        //animateArc(turbidityArcs[1], calculateTurbidityArcLength(turbidity), 2.0);
 
         // TDL
         // Agregar ambos arcos a un Group y este al StackPane
@@ -87,13 +88,14 @@ public class BasicUserController {
         // Actualizar la etiqueta de tdl
         tdlValue.setText(String.valueOf(tdl));
         updateArcColor(tdlArcs[1], tdlArcs[0], tdl, "tdl");
-        //animateArc(tdlArcs[1], calculateTDLArcLength(tdl), 2.0);
 
         // TOTAL RESULT
-        Rectangle[] recs = createFinalResult(ph, turbidity, tdl);
+        double finaPercentage = calculateFinalResult(ph, turbidity, tdl);
+        Rectangle[] recs = createTwoRectangles(finaPercentage);
         Group totalResultRectsGroup = new Group(recs[0], recs[1]);
-        // Colocar el Group en un contenedor
         totalResult.getChildren().add(totalResultRectsGroup);
+        animateRectangle(recs[1], 1.5, finaPercentage);
+        assignFinalLetter(finaPercentage);
     }
 
     private Arc[] createTwoArcs(int size,double lenghtUpperArc){
@@ -197,17 +199,12 @@ public class BasicUserController {
         upperArc.setStroke(fullColor);
     }
 
-    private Rectangle[] createFinalResult(double ph, double turbidity, double tdl){
+    private Rectangle[] createTwoRectangles(double percentage){
         Rectangle[] recs = new Rectangle[2];
-        double percentage = 0;
-
-        // Cálculo del porcentaje de potabilidad del agua
-        percentage = 33.33;
-        // . . .
 
         // Longitud y alto del rectángulo
         Rectangle underRect = new Rectangle(1200, 20);
-        Rectangle upperrRect = new Rectangle(calculateFinalResultRectangleLength(percentage), 20);
+        Rectangle upperrRect = new Rectangle((percentage / 100) * 1200, 20);
         // Borde circular
         underRect.setArcWidth(30);
         underRect.setArcHeight(30);
@@ -222,6 +219,37 @@ public class BasicUserController {
         recs[0] = underRect;
         recs[1] = upperrRect;
         return recs;
+    }
+
+    // Método que calcula el lenght de la barra final y asigna una letra final
+    private double calculateFinalResult(double ph, double turbidity, double tdl) {
+        double percentage = 0;
+
+        // Pesos iniciales
+        double phWeight = 0.5;              // 50% por defecto
+        double turbidityWeight = 0.25;      // 25% por defecto
+        double tdlWeight = 0.25;            // 25% por defecto
+
+        // Aumentar el peso de turbidez o TDL si están en 'riesgo'
+        if (turbidity > 2) {                    // Turbidez en riesgo
+            turbidityWeight += 0.15;            // Incrementar peso
+            phWeight -= 0.1;                    // Reducir peso del pH
+            tdlWeight -= 0.05;                  // Reducir peso del TDL
+        }
+        if (tdl > 400) {                        // TDL en riesgo
+            tdlWeight += 0.15;                  // Incrementar peso
+            phWeight -= 0.1;                    // Reducir peso del pH
+            turbidityWeight -= 0.05;            // Reducir peso de la turbidez
+        }
+
+        // Chequea que el ph, turbidez y tdl esten en valores potables o automáticamente obtiene la peor calificación
+        if (ph < 5 || ph > 9.5 || turbidity > 3 || tdl > 800){
+            percentage = 5;
+        } else {
+            percentage = (calculatePhArcLength(ph) / 180 * 100 * phWeight) + (calculateTurbidityArcLength(turbidity) / 180 * 100 * turbidityWeight) + (calculateTDLArcLength(tdl) / 180 * 100 * tdlWeight);
+        }
+        //System.out.println(percentage);
+        return percentage;
     }
 
     // Método para calcular la longitud del arco basado en el valor de pH
@@ -244,11 +272,6 @@ public class BasicUserController {
         return ((1200 - tdlValue) / 1200) * 180; // 180 grados es el arco máximo
     }
 
-    // Método para calcular la longitud del rectángulo final
-    private double calculateFinalResultRectangleLength(double percentage) {
-        return (percentage / 100) * 1200; // 1200 es el rectángulo máximo
-    }
-
     // Método que a base de tu email encuentra tu nombre
     public void hiJohn(){
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
@@ -266,17 +289,45 @@ public class BasicUserController {
         lblHomeWell.setText(name + "'s Home Well");
     }
 
-    // Método que anima el arco (arco a animar, length final del arco, duración de la animación)
-    private void animateArc(Arc arc, double targetLength, double durationInSeconds) {
-        // Crear un KeyValue que anima la propiedad length del arco
-        KeyValue keyValue = new KeyValue(arc.lengthProperty(), targetLength);
-        System.out.println(targetLength);
-        // Crear un KeyFrame con la duración especificada
-        KeyFrame keyFrame = new KeyFrame(Duration.seconds(durationInSeconds), keyValue);
+    // Método que anima el rectángulo de result
+    private void animateRectangle(Rectangle rectangle, double duration, double percentage) {
+        // Animar el ancho del rectángulo
+        KeyValue widthStart = new KeyValue(rectangle.widthProperty(), 0);
+        KeyValue widthEnd = new KeyValue(rectangle.widthProperty(), (percentage / 100) * 1200);
 
-        // Crear la animación (Timeline)
-        Timeline timeline = new Timeline(keyFrame);
+        // Crear KeyFrames
+        KeyFrame startFrame = new KeyFrame(Duration.ZERO, widthStart);
+        KeyFrame endFrame = new KeyFrame(Duration.seconds(duration), widthEnd);
+
+        // Crear la animación con Timeline
+        Timeline timeline = new Timeline(startFrame, endFrame);
+        timeline.setAutoReverse(true);
         timeline.play();
+    }
+
+    // Método que asigna la calificación final en base al porcentaje obtenido
+    private void assignFinalLetter(double percentage){
+        if (percentage >= 80){
+            // A
+            finalLetter.setText("A");
+            finalLetter.setTextFill(Color.GREEN);
+        } else if (percentage >= 60) {
+            // B
+            finalLetter.setText("B");
+            finalLetter.setTextFill(Color.web("#00ff00"));
+        } else if (percentage >= 40) {
+            // C
+            finalLetter.setText("C");
+            finalLetter.setTextFill(Color.web("#e6e600"));
+        } else if (percentage >= 20) {
+            // D
+            finalLetter.setText("D");
+            finalLetter.setTextFill(Color.web("#ffa500"));
+        } else {
+            // E
+            finalLetter.setText("E");
+            finalLetter.setTextFill(Color.RED);
+        }
     }
 
     // Getters & Setters
