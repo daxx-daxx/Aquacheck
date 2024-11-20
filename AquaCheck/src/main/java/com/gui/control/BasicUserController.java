@@ -56,7 +56,7 @@ public class BasicUserController {
     @FXML
     public void initialize() {
         // Lee de algún lugar
-        double ph = 6;                    // 0 a 14 - 7 es óptimo
+        double ph = 5;                    // 0 a 14 - 7 es óptimo
         double turbidity = 0.8;             // 0 a 5 NTU - Mientras menos es mejor
         double tdl = 1100;                  // 0 a 1200 mg/L - Mientras menos es mejor
 
@@ -67,7 +67,7 @@ public class BasicUserController {
         phArc.getChildren().addAll(phArcsGroup);
         // Actualizar la etiqueta de Ph
         phValue.setText(String.valueOf(ph));
-        // Animar el arco superior del pH
+        updateArcColor(phArcs[1], phArcs[0], ph, "ph");
         //animateArc(phArcs[1], calculatePhArcLength(ph), 2.0);
 
         // TURBIDITY
@@ -77,7 +77,7 @@ public class BasicUserController {
         turbidityArc.getChildren().addAll(turbidityArcsGroup);
         // Actualizar la etiqueta de turbidity
         turbidityValue.setText(String.valueOf(turbidity));
-        // Animar el arco superior de turbidity
+        updateArcColor(turbidityArcs[1], turbidityArcs[0], turbidity, "turbidity");
         //animateArc(turbidityArcs[1], calculateTurbidityArcLength(turbidity), 2.0);
 
         // TDL
@@ -87,7 +87,6 @@ public class BasicUserController {
         tdlArc.getChildren().addAll(tdlArcsGroup);
         // Actualizar la etiqueta de tdl
         tdlValue.setText(String.valueOf(tdl));
-        // Animar el arco superior de turbidity
         //animateArc(tdlArcs[1], calculateTDLArcLength(tdl), 2.0);
 
         // TOTAL RESULT
@@ -103,7 +102,7 @@ public class BasicUserController {
         // Crear el segundo semicírculo (Light Green)
         Arc lowerArc = new Arc(0, 0, size, size, 0, 180);
         lowerArc.setFill(null);
-        lowerArc.setStroke(Color.GREEN);
+        lowerArc.setStroke(Color.BLACK);
         lowerArc.setStrokeWidth(15);
         lowerArc.setType(ArcType.OPEN);
 
@@ -111,13 +110,91 @@ public class BasicUserController {
         // Arc(centerX, centerY, radiusX, radiusY, startAngle, length)
         Arc upperArc = new Arc(lowerArc.getLayoutX(), lowerArc.getLayoutY(), size, size, 0, 180 - lenghtUpperArc);
         upperArc.setFill(null);
-        upperArc.setStroke(Color.LIGHTGREEN);
+        upperArc.setStroke(Color.DARKGRAY);
         upperArc.setStrokeWidth(15);
         upperArc.setType(ArcType.OPEN);
 
         arcs[0] = lowerArc;  // Primer arco
         arcs[1] = upperArc;  // Segundo arco
         return arcs;
+    }
+
+    // Método para cambiar el color del arco basado en el valor y tipo de parámetro
+    private void updateArcColor(Arc lowerArc, Arc upperArc, double value, String parameterType) {
+        Color lightColor;
+        Color fullColor;
+        switch (parameterType) {
+            case "ph":
+                /*
+                  Seguro: pH 6.5 - 8.5
+                  Moderadamente Seguro: pH 6.0 - 6.4
+                  Riesgo: pH 5.0 - 5.9 ó pH 8.6 - 9.5
+                  Peligro: pH < 5.0 o pH > 9.51
+               */
+                if (value <= 8.5 & value >= 6.5) {
+                    lightColor = Color.LIGHTGREEN;
+                    fullColor = Color.GREEN;
+                } else if (value < 6.5 & value >= 6.0) {
+                    lightColor = Color.LIGHTYELLOW;
+                    fullColor = Color.YELLOW;
+                } else if ((value < 6 & value >= 5) || (value <= 9.5 & value > 8.5)) {
+                    lightColor =  Color.rgb(255, 240, 180);   //LIGHTORANGE
+                    fullColor = Color.ORANGE;
+                } else {
+                    lightColor = Color.rgb(255, 150, 150);  //LIGHTRED
+                    fullColor = Color.RED;
+                }
+                break;
+            case "turbidity":
+                /*
+                  Seguro: NTU 0 - 1
+                  Moderadamente Seguro: NTU 1.1 - 2
+                  Riesgo: NTU 2.1 - 3
+                  Peligro: NTU 3.1 - 5
+               */
+                if (value <= 1 & value >= 0) {
+                    lightColor = Color.LIGHTGREEN;
+                    fullColor = Color.GREEN;
+                } else if (value <= 2 & value > 1) {
+                    lightColor = Color.LIGHTYELLOW;
+                    fullColor = Color.YELLOW;
+                } else if (value <= 3 & value > 2) {
+                    lightColor =  Color.rgb(255, 240, 180);   //LIGHTORANGE
+                    fullColor = Color.ORANGE;
+                } else {
+                    lightColor = Color.rgb(255, 150, 150);  //LIGHTRED
+                    fullColor = Color.RED;
+                }
+                break;
+            case "tdl":
+                /*
+                  Seguro: mg/L 0 - 200
+                  Moderadamente Seguro: mg/L 201 - 400
+                  Riesgo: mg/L 401 - 800
+                  Peligro: mg/L 801 - 1200
+               */
+                if (value <= 200 & value >= 0) {
+                    lightColor = Color.LIGHTGREEN;
+                    fullColor = Color.GREEN;
+                } else if (value <= 400 & value > 200) {
+                    lightColor = Color.LIGHTYELLOW;
+                    fullColor = Color.YELLOW;
+                } else if (value <= 800 & value > 400) {
+                    lightColor =  Color.rgb(255, 240, 180);   //LIGHTORANGE
+                    fullColor = Color.ORANGE;
+                } else {
+                    lightColor = Color.rgb(255, 150, 150);  //LIGHTRED
+                    fullColor = Color.RED;
+                }
+                break;
+            default:
+                // Valor predeterminado en caso de error
+                fullColor = Color.CYAN;
+                lightColor = Color.CYAN;
+                break;
+        }
+        lowerArc.setStroke(lightColor);
+        upperArc.setStroke(fullColor);
     }
 
     private Rectangle[] createFinalResult(double ph, double turbidity, double tdl){
