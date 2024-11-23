@@ -1,0 +1,65 @@
+/* Add Visitor Button */
+.addVisitorButton {
+    -fx-pref-width: 200px; /* Smaller width */
+    -fx-pref-height: 36px; /* Smaller height */
+    -fx-padding: 0 12px; /* Padding for text inside the button */
+    -fx-alignment: center; /* Center the text */
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: white; /* Text color */
+    -jfx-button-type: RAISED; /* Elevated style */
+    -fx-background-color: #4CAF50; /* Green background */
+    -fx-opacity: 1;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12px; /* Rounded corners */
+    -fx-background-radius: 12px; /* Rounded corners */
+}
+
+/* Hover State */
+.addVisitorButton:hover {
+    -fx-background-color: #45A049; /* Lighter green for hover */
+}
+
+/* Pressed State */
+.addVisitorButton:pressed {
+    -fx-background-color: #388E3C; /* Darker green for pressed */
+}
+
+/* Disabled State */
+.addVisitorButton:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* Cancel Button */
+.cancelButton {
+    -fx-pref-width: 200px; /* Smaller width */
+    -fx-pref-height: 36px; /* Smaller height */
+    -fx-padding: 0 12px; /* Padding for text inside the button */
+    -fx-alignment: center; /* Center the text */
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: white; /* Text color */
+    -jfx-button-type: RAISED; /* Elevated style */
+    -fx-background-color: #DE3B40; /* Red background */
+    -fx-opacity: 1;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12px; /* Rounded corners */
+    -fx-background-radius: 12px; /* Rounded corners */
+}
+
+/* Hover State */
+.cancelButton:hover {
+    -fx-background-color: #C12126; /* Lighter red for hover */
+}
+
+/* Pressed State */
+.cancelButton:pressed {
+    -fx-background-color: #AA1D22; /* Darker red for pressed */
+}
+
+/* Disabled State */
+.cancelButton:disabled {
+    -fx-opacity: 0.4;
+}
