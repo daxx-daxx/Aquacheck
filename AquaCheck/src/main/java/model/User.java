@@ -2,6 +2,7 @@ package model;
 
 import java.sql.Timestamp;
 import java.util.Date;
+import java.util.Vector;
 
 public class User {
     // Atributos
@@ -13,6 +14,7 @@ public class User {
     private String password;
     private String phone;
     private Timestamp timestamp;
+    private Vector<SensorKit> sensorsKits;
     // Métodos
     // Constructor
     public User(int id, String name, String surname, String role, String email, String password, String phone) {
@@ -24,16 +26,21 @@ public class User {
         this.password = password;
         this.phone = phone;
         this.timestamp = new Timestamp(new Date().getTime());
+        this.sensorsKits = new Vector<>();
     }
     // Método para el System.out.print
     public String toString() {
         return "User: ("+id+", "+ name +", "+surname+", "+ role +", "+email+", "+phone+", "+timestamp+")";
     }
     // Getters & Setters
+    public int getId(){return id;}
     public String getName(){
         return name;
     }
     public String getEmail(){return email;}
     public String getPassword(){return password;}
+    public Vector<SensorKit> getSensorsKits(){return sensorsKits;}
+    public String getRole(){return role;}
+    public void setSensorsKits(Vector<SensorKit> newSensorKitList){sensorsKits = newSensorKitList;}
     public void setRole(String newRole){role = newRole;}
 }

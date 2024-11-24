@@ -1,8 +1,11 @@
 package com.gui.control;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 import model.User;
 
 import java.util.Vector;
@@ -42,13 +45,54 @@ public class KitQuestionController {
             }
         }
 
-        JSonController.openNewWindow("AquaCheck","/com/gui/view/basicUser.fxml", btnSi);
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserController controller = loader.getController();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnSi.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // Método al presionar el botón 'No'
     @FXML
     public void noButtonPressed(){
-        // Actualiza tu role de client a visitorUser
+        // Mantiene tu role de visitorUser
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            VisitorUserController controller = loader.getController();
+            //controller.setEmail(email);
+            //controller.hiJohn();
+            //controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnSi.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // Métodos Getters & Setters

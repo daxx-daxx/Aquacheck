@@ -114,12 +114,17 @@ public class LoginController {
                         BasicUserController controller = loader.getController();
                         controller.setEmail(email);
                         controller.hiJohn();
+                        controller.initializeManually();
 
                         // Obtener la ventana actual (Stage)
                         Stage stage = (Stage) btnContinue.getScene().getWindow();
+                        // Le da un stylesheet a la escena
+                        stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
 
                         // Start fade-out transition
-                        JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+                        if (userFound.getRole().equals("basicUser")){JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();}
+                        else if (userFound.getRole().equals("visitorUser")){JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();}
+                        else {JSonController.createTransition(stage, "AquaCheck - Tech User", root).play();}
                     } catch (Exception e) {
                         e.printStackTrace();
                     }

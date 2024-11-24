@@ -114,14 +114,14 @@ public class SignUpController {
     @FXML
     private void signUpButtonPressed() {
         int validaciones = 0;   // Cada dato comprobado correctamente le agrega +1
-        String name = txtFieldName.getText();
-        String surname = txtFieldSurname.getText();
-        String phone = txtFieldPhone.getText();
-        String email = txtFieldEmail.getText();
-        String password = txtFieldPassword.getText();
-        String passwordConfirmation = txtFieldPasswordConfirmation.getText();
-        String visiblePassword = txtFieldVisiblePassword.getText();
-        String visiblePasswordConfirmation = txtFieldVisiblePasswordConfirmation.getText();
+        String name = txtFieldName.getText().trim();
+        String surname = txtFieldSurname.getText().trim();
+        String phone = txtFieldPhone.getText().trim();
+        String email = txtFieldEmail.getText().trim();
+        String password = txtFieldPassword.getText().trim();
+        String passwordConfirmation = txtFieldPasswordConfirmation.getText().trim();
+        String visiblePassword = txtFieldVisiblePassword.getText().trim();
+        String visiblePasswordConfirmation = txtFieldVisiblePasswordConfirmation.getText().trim();
 
         // Condición que comprueba que no hay números en el nombre y que no este vacío
         if (!name.isEmpty() & noNumbers(name)){txtFieldName.getStyleClass().remove("red-border");validaciones++;}
