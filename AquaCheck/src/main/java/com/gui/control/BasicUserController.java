@@ -78,7 +78,7 @@ public class BasicUserController {
             lblHomeWell.setText("No Sensor Kit Added");
         }
         else {
-            // Que solo aparezcan los botones si por lo menos hay 2 water sources
+            // Botones de Water Sources
             if (userFound.getSensorsKits().size() > 0) {
                 for (int i = 0; i < userFound.getSensorsKits().size(); i++) {
                     // Agrega Botones
@@ -247,14 +247,28 @@ public class BasicUserController {
         }
     }
     @FXML
-    public void changeWaterSource(Button buttonc){
-        lblHomeWell.setText(buttonc.getText());
+    public void changeWaterSource(Button buttonPressed){
+        lblHomeWell.setText(buttonPressed.getText());
 
-        // Que solo aparezcan los botones si por lo menos hay 2 water sources
+        // Busca el index
+        int index = 0;
+        do {
+            if (userFound.getSensorsKits().get(index).getName().equals(buttonPressed.getText())){
+                break;
+            }
+            index++;
+        } while (index < userFound.getSensorsKits().size());
+
+        // Botones de Water Sources
         if (userFound.getSensorsKits().size() > 0) {
             for (int i = 0; i < userFound.getSensorsKits().size(); i++) {
                 // Agrega Botones
                 Button button = new Button(userFound.getSensorsKits().get(i).getName());
+
+                // Dar estilo a los botones (Activo - No Activo)
+                if (i == index){button.getStyleClass().add("waterSourceButtonActive");}
+                else {button.getStyleClass().add("waterSourceButton");}
+
                 button.setOnAction(event -> {
                     // Carga la siguiente ventana
                     try {
@@ -282,21 +296,12 @@ public class BasicUserController {
             }
         }
 
-        // Busca el index
-        int i = 0;
-        do {
-            if (userFound.getSensorsKits().get(i).getName().equals(buttonc.getText())){
-                break;
-            }
-            i++;
-        } while (i < userFound.getSensorsKits().size());
-
         // Carga los valores del water source si es que hay
-        if (!userFound.getSensorsKits().get(i).getSensorsValues().isEmpty()) {
+        if (!userFound.getSensorsKits().get(index).getSensorsValues().isEmpty()) {
             double[] sensorValues = new double[3];
-            sensorValues[0] = userFound.getSensorsKits().get(i).getSensorsValues().get(userFound.getSensorsKits().get(i).getSensorsValues().size() - 1).getPhValue();
-            sensorValues[1] = userFound.getSensorsKits().get(i).getSensorsValues().get(userFound.getSensorsKits().get(i).getSensorsValues().size() - 1).getTurbidityValue();
-            sensorValues[2] = userFound.getSensorsKits().get(i).getSensorsValues().get(userFound.getSensorsKits().get(i).getSensorsValues().size() - 1).getTDLValue();
+            sensorValues[0] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getPhValue();
+            sensorValues[1] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getTurbidityValue();
+            sensorValues[2] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getTDLValue();
             SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
         }
         else {
