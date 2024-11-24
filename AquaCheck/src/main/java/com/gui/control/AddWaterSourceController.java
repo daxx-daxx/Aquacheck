@@ -35,8 +35,8 @@ public class AddWaterSourceController {
         // Verifica que hayas escrito algo
         if (waterSourceValue.isEmpty()){nameAlreadyExists = true;}
         // Verifica que no exista el nombre
-        for (int i = 0; i < userFound.getSensorsKits().size(); i++){
-            if (userFound.getSensorsKits().get(i).getName().toUpperCase().equals(waterSourceValue.toUpperCase())){
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+            if (userFound.getOwnedSensorsKits().get(i).getName().toUpperCase().equals(waterSourceValue.toUpperCase())){
                 nameAlreadyExists = true;
                 lblWaterSourceAlreadyExists.setVisible(true);
             }

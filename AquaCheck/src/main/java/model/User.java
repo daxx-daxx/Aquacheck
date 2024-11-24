@@ -14,7 +14,9 @@ public class User {
     private String password;
     private String phone;
     private Timestamp timestamp;
-    private Vector<SensorKit> sensorsKits;
+    private Vector<SensorKit> ownedSensorsKits;
+
+    private Vector<SensorKit> visibleSensorsKits;
     // Métodos
     // Constructor
     public User(int id, String name, String surname, String role, String email, String password, String phone) {
@@ -26,7 +28,8 @@ public class User {
         this.password = password;
         this.phone = phone;
         this.timestamp = new Timestamp(new Date().getTime());
-        this.sensorsKits = new Vector<>();
+        this.ownedSensorsKits = new Vector<>();
+        this.visibleSensorsKits = new Vector<>();
     }
     // Método para el System.out.print
     public String toString() {
@@ -39,8 +42,8 @@ public class User {
     }
     public String getEmail(){return email;}
     public String getPassword(){return password;}
-    public Vector<SensorKit> getSensorsKits(){return sensorsKits;}
+    public Vector<SensorKit> getOwnedSensorsKits(){return ownedSensorsKits;}
+    public Vector<SensorKit> getVisibleSensorsKits(){return visibleSensorsKits;}
     public String getRole(){return role;}
-    public void setSensorsKits(Vector<SensorKit> newSensorKitList){sensorsKits = newSensorKitList;}
     public void setRole(String newRole){role = newRole;}
 }

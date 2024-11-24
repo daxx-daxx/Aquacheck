@@ -68,7 +68,7 @@
                               <Insets right="75.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Manage Visitors" StackPane.alignment="CENTER_RIGHT">
+                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Manage Visitors" StackPane.alignment="CENTER_RIGHT">
                            <StackPane.margin>
                               <Insets right="175.0" />
                            </StackPane.margin>
@@ -325,7 +325,7 @@
                      <children>
                         <StackPane>
                            <children>
-                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" scaleX="1.5" scaleY="1.5" />
+                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
                               <StackPane>
                                  <children>
                                     <Circle fill="#ff2121" radius="5.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.3" />

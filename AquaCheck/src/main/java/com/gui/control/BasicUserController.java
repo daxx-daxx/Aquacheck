@@ -69,20 +69,25 @@ public class BasicUserController {
 
     private User userFound;     // Se le asigna en el hiJohn
 
+    private Vector<String> visitorsEmails;
+
     // Métodos
     // Método que se ejecuta al iniciar
     @FXML
     public void initializeManually() {
+        // Inicializa los emails de visitantes
+        visitorsEmails = new Vector<>();
+
         // Si no hay ningún water source
-        if (userFound.getSensorsKits().isEmpty()) {
+        if (userFound.getOwnedSensorsKits().isEmpty()) {
             lblHomeWell.setText("No Sensor Kit Added");
         }
         else {
             // Botones de Water Sources
-            if (userFound.getSensorsKits().size() > 0) {
-                for (int i = 0; i < userFound.getSensorsKits().size(); i++) {
+            if (userFound.getOwnedSensorsKits().size() > 0) {
+                for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                     // Agrega Botones
-                    Button button = new Button(userFound.getSensorsKits().get(i).getName());
+                    Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
                     // Dar estilo a los botones (Activo - No Activo)
                     if (i == 0){button.getStyleClass().add("waterSourceButtonActive");}
                     else {button.getStyleClass().add("waterSourceButton");}
@@ -114,18 +119,18 @@ public class BasicUserController {
                 }
             }
             // Carga el nombre del primer water source
-            lblHomeWell.setText(userFound.getSensorsKits().get(0).getName());
+            lblHomeWell.setText(userFound.getOwnedSensorsKits().get(0).getName());
             // Carga los valores del primer water source si es que hay
-            if (!userFound.getSensorsKits().get(0).getSensorsValues().isEmpty()) {
+            if (!userFound.getOwnedSensorsKits().get(0).getSensorsValues().isEmpty()) {
                 double[] sensorValues = new double[3];
-                sensorValues[0] = userFound.getSensorsKits().get(0).getSensorsValues().get(userFound.getSensorsKits().get(0).getSensorsValues().size() - 1).getPhValue();
-                sensorValues[1] = userFound.getSensorsKits().get(0).getSensorsValues().get(userFound.getSensorsKits().get(0).getSensorsValues().size() - 1).getTurbidityValue();
-                sensorValues[2] = userFound.getSensorsKits().get(0).getSensorsValues().get(userFound.getSensorsKits().get(0).getSensorsValues().size() - 1).getTDLValue();
+                sensorValues[0] = userFound.getOwnedSensorsKits().get(0).getSensorsValues().get(userFound.getOwnedSensorsKits().get(0).getSensorsValues().size() - 1).getPhValue();
+                sensorValues[1] = userFound.getOwnedSensorsKits().get(0).getSensorsValues().get(userFound.getOwnedSensorsKits().get(0).getSensorsValues().size() - 1).getTurbidityValue();
+                sensorValues[2] = userFound.getOwnedSensorsKits().get(0).getSensorsValues().get(userFound.getOwnedSensorsKits().get(0).getSensorsValues().size() - 1).getTDLValue();
                 SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
             }
             else {
                 // No hay valores en el primer sensor kit
-                SensorController.noValues(phValue, turbidityValue, tdlValue);
+                SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
             }
         }
     }
@@ -133,7 +138,7 @@ public class BasicUserController {
     @FXML
     public void addWaterSource(){
         // Revisa que tengas menos de 5 water sources, si tienes menos entra en el if
-        if (userFound.getSensorsKits().size() < 5) {
+        if (userFound.getOwnedSensorsKits().size() < 5) {
             String wellName = "Error";
             try {
                 // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -166,13 +171,13 @@ public class BasicUserController {
                 boolean idUsable;
                 // Mirada que id le corresponde
                 // Revisa si es que hay 0 sensor kits
-                if (userFound.getSensorsKits().isEmpty()){idAUsar = 1;}
+                if (userFound.getOwnedSensorsKits().isEmpty()){idAUsar = 1;}
                 else {
-                    for (int i = 1; i <= (userFound.getSensorsKits().size() + 1); i++) {
+                    for (int i = 1; i <= (userFound.getOwnedSensorsKits().size() + 1); i++) {
                         idUsable = true;
-                        for (int j = 0; j < userFound.getSensorsKits().size(); j++) {
+                        for (int j = 0; j < userFound.getOwnedSensorsKits().size(); j++) {
                             // Dividir el id usando el guion (los id's son como: 120-1)[IdUsuario - IdSensorKit]
-                            String[] parts = userFound.getSensorsKits().get(j).getId().split("-");
+                            String[] parts = userFound.getOwnedSensorsKits().get(j).getId().split("-");
                             if (Integer.parseInt(parts[1]) == i) {
                                 idUsable = false;
                                 break;
@@ -192,7 +197,7 @@ public class BasicUserController {
                 // Encuentra el usuario
                 for (int i = 0; i < usersList.size(); i++) {
                     if (usersList.get(i).getEmail().equals(userFound.getEmail())) {
-                        usersList.get(i).getSensorsKits().add(new SensorKit(idSensorKit, wellName, true));
+                        usersList.get(i).getOwnedSensorsKits().add(new SensorKit(idSensorKit, wellName));
                         JSonController.vectorToJson(usersList);
                     }
                 }
@@ -227,10 +232,15 @@ public class BasicUserController {
 
     @FXML
     public void addVisitor() {
+        String visitorEmail = "Error";
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/addVisitor.fxml"));
             Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            AddVisitorController secondaryController = loader.getController();
+            secondaryController.setUserFound(userFound);
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -242,10 +252,66 @@ public class BasicUserController {
 
             // Mostrar la ventana encima
             newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Obtener el valor del TextField de la ventana secundaria
+            visitorEmail = secondaryController.getTextFieldValue();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        if (!visitorEmail.equals("Error")){
+            visitorsEmails.add(visitorEmail);
+        }
+    }
+
+    @FXML
+    public void notifications(){
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageInvites.fxml"));
+            Parent root = loader.load();
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Notifications");
+            newStage.setScene(new Scene(root));
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void manageVisitors() {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageVisitors.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            ManageVisitorsController manageVisitorsController = loader.getController();
+            manageVisitorsController.addVisitorToVBox(visitorsEmails);
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Manage Visitors");
+            newStage.setScene(new Scene(root));
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     @FXML
     public void changeWaterSource(Button buttonPressed){
         lblHomeWell.setText(buttonPressed.getText());
@@ -253,17 +319,17 @@ public class BasicUserController {
         // Busca el index
         int index = 0;
         do {
-            if (userFound.getSensorsKits().get(index).getName().equals(buttonPressed.getText())){
+            if (userFound.getOwnedSensorsKits().get(index).getName().equals(buttonPressed.getText())){
                 break;
             }
             index++;
-        } while (index < userFound.getSensorsKits().size());
+        } while (index < userFound.getOwnedSensorsKits().size());
 
         // Botones de Water Sources
-        if (userFound.getSensorsKits().size() > 0) {
-            for (int i = 0; i < userFound.getSensorsKits().size(); i++) {
+        if (userFound.getOwnedSensorsKits().size() > 0) {
+            for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                 // Agrega Botones
-                Button button = new Button(userFound.getSensorsKits().get(i).getName());
+                Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
 
                 // Dar estilo a los botones (Activo - No Activo)
                 if (i == index){button.getStyleClass().add("waterSourceButtonActive");}
@@ -297,16 +363,16 @@ public class BasicUserController {
         }
 
         // Carga los valores del water source si es que hay
-        if (!userFound.getSensorsKits().get(index).getSensorsValues().isEmpty()) {
+        if (!userFound.getOwnedSensorsKits().get(index).getSensorsValues().isEmpty()) {
             double[] sensorValues = new double[3];
-            sensorValues[0] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getPhValue();
-            sensorValues[1] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getTurbidityValue();
-            sensorValues[2] = userFound.getSensorsKits().get(index).getSensorsValues().get(userFound.getSensorsKits().get(index).getSensorsValues().size() - 1).getTDLValue();
+            sensorValues[0] = userFound.getOwnedSensorsKits().get(index).getSensorsValues().get(userFound.getOwnedSensorsKits().get(index).getSensorsValues().size() - 1).getPhValue();
+            sensorValues[1] = userFound.getOwnedSensorsKits().get(index).getSensorsValues().get(userFound.getOwnedSensorsKits().get(index).getSensorsValues().size() - 1).getTurbidityValue();
+            sensorValues[2] = userFound.getOwnedSensorsKits().get(index).getSensorsValues().get(userFound.getOwnedSensorsKits().get(index).getSensorsValues().size() - 1).getTDLValue();
             SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
         }
         else {
             // No hay valores en el primer sensor kit
-            SensorController.noValues(phValue, turbidityValue, tdlValue);
+            SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
         }
     }
 

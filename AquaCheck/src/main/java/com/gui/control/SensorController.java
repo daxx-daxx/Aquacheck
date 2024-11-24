@@ -38,11 +38,13 @@ public class SensorController {
         assignFinalLetter(finaPercentage, finalLetter, recs);
     }
 
-    public static void noValues(Label phValue, Label turbidityValue, Label tdlValue){
+    public static void noValues(Label phValue, Label turbidityValue, Label tdlValue, Label finalLetter){
         // Actualizar etiqueta
         phValue.setText("N/A");
         turbidityValue.setText("N/A");
         tdlValue.setText("N/A");
+        finalLetter.setText("N/A");
+        finalLetter.setTextFill(Color.BLACK);
     }
 
     private static void setupSensor(StackPane arcContainer, Label valueLabel, double value, String type, Function<Double, Double> arcLengthCalculator) {
