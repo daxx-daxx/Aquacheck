@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="218.0" prefWidth="476.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.AddVisitorController">
+<AnchorPane prefHeight="218.0" prefWidth="476.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.AddVisitorController">
    <VBox alignment="CENTER" layoutX="-62.0" prefHeight="200.0" prefWidth="462.0" spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <children>
          <Label text="Add Visitor">
@@ -20,7 +16,7 @@
          </Label>
          <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
             <children>
-               <TextField fx:id="txtFieldEmail" prefHeight="33.0" prefWidth="661.0" promptText="What is their e-mail?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+               <TextField fx:id="txtFieldEmail" onAction="#addVisitor" prefHeight="33.0" prefWidth="661.0" promptText="What is their e-mail?" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                   <StackPane.margin>
                      <Insets />
                   </StackPane.margin>
@@ -35,9 +31,14 @@
                <Insets left="25.0" right="25.0" />
             </VBox.margin>
          </StackPane>
+         <Label fx:id="lblVisitorEmailIncorrect" text="No users found with test@gmail.com" textAlignment="CENTER" textFill="#ff000080" visible="false">
+            <padding>
+               <Insets bottom="-50.0" top="-50.0" />
+            </padding>
+         </Label>
       
                 <!-- Add Visitor Button -->
-          <Button fx:id="addVisitorButton" minWidth="120.0" styleClass="addVisitorButton" stylesheets="@../../../css/addVisitor.css" text="Add Visitor" />
+          <Button fx:id="btnAddVisitor" minWidth="120.0" onAction="#addVisitor" styleClass="addVisitorButton" stylesheets="@../../../css/addVisitor.css" text="Add Visitor" />
       </children>
    </VBox>
 
