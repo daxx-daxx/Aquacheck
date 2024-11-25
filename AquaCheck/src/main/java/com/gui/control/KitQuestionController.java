@@ -79,9 +79,9 @@ public class KitQuestionController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             VisitorUserController controller = loader.getController();
-            //controller.setEmail(email);
-            //controller.hiJohn();
-            //controller.initializeManually();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
             Stage stage = (Stage) btnSi.getScene().getWindow();

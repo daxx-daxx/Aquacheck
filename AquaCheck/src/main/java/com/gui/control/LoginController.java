@@ -106,25 +106,45 @@ public class LoginController {
                 if (userFound.getPassword().equals(password) || (userFound.getPassword().equals(passwordVisible))){
                     // Carga la siguiente ventana si están correctos los datos
                     try {
-                        // Cargar el contenido de la nueva ventana desde el archivo FXML
-                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
-                        Parent root = loader.load();
+                        if (userFound.getRole().equals("basicUser")){
+                            // Cargar el contenido de la nueva ventana desde el archivo FXML
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                            Parent root = loader.load();
 
-                        // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-                        BasicUserController controller = loader.getController();
-                        controller.setEmail(email);
-                        controller.hiJohn();
-                        controller.initializeManually();
+                            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                            BasicUserController controller = loader.getController();
+                            controller.setEmail(email);
+                            controller.hiJohn();
+                            controller.initializeManually();
 
-                        // Obtener la ventana actual (Stage)
-                        Stage stage = (Stage) btnContinue.getScene().getWindow();
-                        // Le da un stylesheet a la escena
-                        stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                            // Obtener la ventana actual (Stage)
+                            Stage stage = (Stage) btnContinue.getScene().getWindow();
+                            // Le da un stylesheet a la escena
+                            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                            // Start fade-out transition
+                            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+                        }
+                        else if (userFound.getRole().equals("visitorUser")){
+                            // Cargar el contenido de la nueva ventana desde el archivo FXML
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
+                            Parent root = loader.load();
 
-                        // Start fade-out transition
-                        if (userFound.getRole().equals("basicUser")){JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();}
-                        else if (userFound.getRole().equals("visitorUser")){JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();}
-                        else {JSonController.createTransition(stage, "AquaCheck - Tech User", root).play();}
+                            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                            VisitorUserController controller = loader.getController();
+                            controller.setEmail(email);
+                            controller.hiJohn();
+                            controller.initializeManually();
+
+                            // Obtener la ventana actual (Stage)
+                            Stage stage = (Stage) btnContinue.getScene().getWindow();
+                            // Le da un stylesheet a la escena
+                            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                            // Start fade-out transition
+                            JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
+                        }
+                        else {
+
+                        }
                     } catch (Exception e) {
                         e.printStackTrace();
                     }

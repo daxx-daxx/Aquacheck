@@ -1,0 +1,68 @@
+/* Botón normal */
+.jfx-button {
+    -fx-background-color: transparent; /* Fondo transparente */
+    -fx-text-fill: #565E6C; /* Texto gris */
+    -fx-font-family: 'Inter'; /* Fuente */
+    -fx-font-size: 14px; /* Tamaño de fuente */
+    -fx-font-weight: 400; /* Peso de fuente */
+    -fx-padding: 8px 20px; /* Espaciado interno */
+    -fx-border-width: 0; /* Sin bordes */
+    -fx-border-color: transparent; /* Sin bordes */
+    -fx-background-radius: 0; /* Sin bordes redondeados */
+    -fx-border-radius: 0; /* Sin bordes redondeados */
+    -fx-effect: none; /* Sin sombra */
+    -fx-focus-color: transparent; /* Sin color de foco */
+    -fx-faint-focus-color: transparent; /* Sin color de foco difuso */
+    -fx-cursor: hand; /* Cambia el cursor al pasar el mouse */
+    -fx-transition: all 0.3s ease; /* Transición suave */
+}
+
+/* Botón hover (cuando el mouse está sobre el botón) */
+.jfx-button:hover {
+    -fx-text-fill: #636AE8; /* Cambia el texto a morado al pasar el mouse */
+    -fx-background-color: transparent; /* Sin fondo */
+}
+
+/* Botón seleccionado */
+.jfx-button.selected {
+    -fx-background-color: transparent; /* Sin fondo */
+    -fx-text-fill: #636AE8; /* Texto morado */
+    -fx-font-weight: 700; /* Fuente en negrita */
+    -fx-border-width: 0; /* Sin bordes */
+    -fx-border-color: transparent; /* Sin bordes */
+    -fx-focus-color: transparent; /* Sin color de foco */
+    -fx-faint-focus-color: transparent; /* Sin color de foco difuso */
+}
+
+/* Botón seleccionado: activo (cuando se presiona) */
+.jfx-button.selected:pressed {
+    -fx-background-color: transparent; /* Sin fondo */
+    -fx-text-fill: #4A52C4; /* Texto ligeramente más oscuro */
+}
+
+/* Botón deshabilitado */
+.jfx-button:disabled {
+    -fx-background-color: transparent; /* Fondo transparente */
+    -fx-text-fill: #B0B0B0; /* Texto gris claro */
+    -fx-cursor: not-allowed; /* Cursor deshabilitado */
+    -fx-opacity: 0.6; /* Opacidad reducida */
+    -fx-focus-color: transparent; /* Sin color de foco */
+    -fx-faint-focus-color: transparent; /* Sin color de foco difuso */
+}
+
+/* Estilo para ícono Font Awesome */
+.fa-icon {
+    -fx-fill: #565E6C; /* Color inicial gris */
+    -fx-font-size: 14px; /* Tamaño del ícono, ajustable */
+    -fx-transition: all 0.3s ease; /* Transición suave para hover */
+}
+
+/* Hover: cambia el color del ícono cuando el botón está en hover */
+.fa-icon:hover {
+    -fx-fill: #636AE8; /* Cambia el color del ícono a morado */
+}
+
+/* Cuando el botón está seleccionado */
+.fa-icon-selected {
+    -fx-fill: #636AE8; /* Ícono morado */
+}

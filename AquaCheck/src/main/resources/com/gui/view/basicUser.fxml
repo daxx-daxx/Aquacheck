@@ -230,7 +230,7 @@
                                     <Insets />
                                  </VBox.margin>
                               </StackPane>
-                              <Label fx:id="finalLetter" layoutX="327.0" layoutY="25.0" text="A" textAlignment="CENTER" textFill="GREEN">
+                              <Label fx:id="finalLetter" layoutX="327.0" layoutY="25.0" text="N/A" textAlignment="CENTER">
                                  <font>
                                     <Font name="System Bold" size="36.0" />
                                  </font>

@@ -1,0 +1,206 @@
+.roleText {
+    /*-fx-font-family: "Archivo";
+    -fx-font-size: 18px;
+    -fx-line-spacing: 10px; /* En JavaFX es `line-spacing` en lugar de `line-height` */
+    /*-fx-font-weight: normal; /* JavaFX usa `normal` en lugar de `400` para peso de fuente */
+    -fx-text-fill: #9095A0;
+}
+
+.welcomeText {
+    -fx-background-color: transparent; /* Puedes añadir un color de fondo si lo necesitas */
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 20px;
+    -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-fill: #323842FF; /* Color del texto */
+}
+
+.nameText {
+    -fx-background-color: transparent; /* Si necesitas un fondo, puedes añadirlo */
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 32px;
+    -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+}
+
+.container {
+    -fx-background-color: #FFFFFFFF; /* Fondo blanco */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-effect: innershadow(gaussian, #171a1f, 1, 0.0, 0.0, 0); /* Sombra interna */
+}
+
+.levels {
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 20px;
+    -fx-line-spacing: 10px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+}
+
+.waterScoreText {
+    -fx-font-family: 'Archivo';
+    -fx-font-size: 32px;
+    -fx-line-spacing: 16px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #323842FF; /* Color del texto */
+}
+
+.result {
+    -fx-font-family: 'Inter';
+    -fx-font-size: 24px;
+    -fx-line-spacing: 12px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: bold; /* Equivalente a font-weight: 700 */
+    -fx-fill: #171A1FFF; /* Color del texto */
+}
+
+.buttonDelete {
+    -fx-background-color: #DE3B40FF; /* Fondo rojo */
+    -fx-text-fill: white; /* Color del texto */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 14px;
+    -fx-line-spacing: 8px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-padding: 0 12px; /* Padding interno */
+    -fx-min-height: 36px; /* Altura del botón */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-opacity: 1; /* Opacidad */
+    -fx-alignment: center; /* Alineación centrada */
+    -fx-effect: null; /* Si no hay sombra, puedes omitir */
+}
+
+.buttonDelete .icon {
+    -fx-fill: white; /* Color del ícono */
+    -fx-min-width: 16px; /* Ancho del ícono */
+    -fx-min-height: 16px; /* Alto del ícono */
+}
+
+/* Hover */
+.buttonDelete:hover {
+    -fx-background-color: #C12126FF; /* Color al pasar el mouse */
+}
+
+/* Pressed */
+.buttonDelete:pressed {
+    -fx-background-color: #AA1D22FF; /* Color cuando se presiona */
+}
+
+/* Disabled */
+.buttonDelete:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+}
+
+.buttonMalfunction {
+    -fx-background-color: #EA916EFF; /* Fondo color amarillo/naranja */
+    -fx-text-fill: white; /* Color del texto */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 14px;
+    -fx-line-spacing: 8px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Equivalente a font-weight: 400 */
+    -fx-padding: 0 12px; /* Padding interno */
+    -fx-min-height: 36px; /* Altura del botón */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-opacity: 1; /* Opacidad */
+    -fx-alignment: center; /* Alineación centrada */
+    -fx-effect: null; /* Si no hay sombra, puedes omitir */
+}
+
+/* Icono dentro del botón */
+.buttonMalfunction .icon {
+    -fx-fill: white; /* Color del ícono */
+    -fx-min-width: 16px; /* Ancho del ícono */
+    -fx-min-height: 16px; /* Alto del ícono */
+}
+
+/* Hover */
+.buttonMalfunction:hover {
+    -fx-background-color: #E5784CFF; /* Color al pasar el mouse */
+}
+
+/* Pressed */
+.buttonMalfunction:pressed {
+    -fx-background-color: #E1602CFF; /* Color cuando se presiona */
+}
+
+/* Disabled */
+.buttonMalfunction:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+}
+
+.buttonAddSensor {
+    -fx-background-color: #636AE8; /* Fondo morado */
+    -fx-text-fill: white; /* Color del texto */
+    -fx-font-family: 'Inter'; /* Familia de fuente */
+    -fx-font-size: 14px; /* Tamaño del texto */
+    -fx-line-spacing: 8px; /* Equivalente a line-height en CSS */
+    -fx-font-weight: normal; /* Peso de la fuente */
+    -fx-padding: 0 12px; /* Espaciado interno horizontal */
+    -fx-min-height: 36px; /* Altura mínima del botón */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-opacity: 1; /* Opacidad */
+    -fx-alignment: center; /* Alineación del texto al centro */
+    -fx-effect: null; /* Sin sombras adicionales */
+}
+
+/* Hover */
+.buttonAddSensor:hover {
+    -fx-background-color: #505CCF; /* Color al pasar el mouse */
+}
+
+/* Pressed */
+.buttonAddSensor:pressed {
+    -fx-background-color: #434EC0; /* Color cuando se presiona */
+}
+
+/* Disabled */
+.buttonAddSensor:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+}
+
+/* Normal (Unselected) State */
+.waterSourceButton {
+    -fx-background-color: #F0F4FB; /* Light blue-gray */
+    -fx-text-fill: #3C74B5; /* Dark blue text */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 12px; /* Smaller font size */
+    -fx-font-weight: bold;
+    -fx-padding: 4px 12px; /* Smaller padding */
+    -fx-min-height: 30px; /* Reduced height */
+    -fx-border-color: #3C74B5; /* Blue border */
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px; /* Rounded corners */
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-effect: null; /* No shadow */
+}
+
+/* Hover Effect for Normal State */
+.waterSourceButton:hover {
+    -fx-background-color: #E0EBF8; /* Slightly darker light blue-gray */
+}
+
+/* Selected (Active) State */
+.waterSourceButtonActive {
+    -fx-background-color: #3C74B5; /* Bold blue */
+    -fx-text-fill: #FFFFFF; /* White text */
+    -fx-font-family: 'Inter';
+    -fx-font-size: 12px; /* Smaller font size */
+    -fx-font-weight: bold;
+    -fx-padding: 4px 12px; /* Smaller padding */
+    -fx-min-height: 30px; /* Reduced height */
+    -fx-border-color: #3C74B5; /* Match background */
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px; /* Rounded corners */
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 6, 0, 0, 2); /* Subtle shadow for emphasis */
+}
+
+/* Hover Effect for Selected State */
+.waterSourceButtonActive:hover {
+    -fx-background-color: #2E5B8F; /* Darker blue for hover */
+}
+
+
+
+
