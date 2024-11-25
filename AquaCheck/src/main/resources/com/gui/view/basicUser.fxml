@@ -248,7 +248,7 @@
                   <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
                      <children>
                           <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
-                          <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
+                          <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
                         <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
                      </children>
                   </HBox>

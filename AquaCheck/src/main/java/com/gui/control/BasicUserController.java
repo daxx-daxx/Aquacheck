@@ -441,6 +441,67 @@ public class BasicUserController {
         }
     }
 
+    @FXML
+    public void deleteWaterSource(){
+        // Mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+            if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+            }
+        }
+        // Busca el index de tu usuario
+        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        int indexUser = -1;
+        for (int i = 0; i < usersList.size(); i++){
+            if (usersList.get(i).getId() == userFound.getId()){
+                indexUser = i;
+            }
+        }
+        // Busca el index del Sensor Kit dentro de tu usuario
+        int indexOwnerUserSensorKit = -1;
+        for (int i = 0; i < usersList.get(indexUser).getOwnedSensorsKits().size(); i++){
+            if (usersList.get(indexUser).getOwnedSensorsKits().get(i).getId().equals(thisSensorKit.getId())){
+                indexOwnerUserSensorKit = i;
+            }
+        }
+
+        // Elimina el Sensor Kit de tu usuario
+        usersList.get(indexUser).getOwnedSensorsKits().remove(indexOwnerUserSensorKit);
+        // Elimina el Sensor Kit de los usuarios visitantes
+        for (int i = 0; i < usersList.size(); i++){
+            for (int j = 0; j < usersList.get(i).getVisibleSensorsKits().size(); j++){
+                if (usersList.get(i).getVisibleSensorsKits().get(j).getId().equals(thisSensorKit.getId())){
+                    usersList.get(i).getVisibleSensorsKits().remove(j);
+                }
+            }
+        }
+        // Actualiza el JSon
+        JSonController.vectorToJson(usersList);
+
+        // Reinicia la ventana actual
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserController controller = loader.getController();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Método que a base de tu email encuentra tu nombre
     public void hiJohn(){
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();

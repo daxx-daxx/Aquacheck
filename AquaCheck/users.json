@@ -20,9 +20,7 @@
             "timestamp": "Nov 23, 2024, 4:57:46 AM"
           }
         ],
-        "usersEmailWithVisibleAcces": [
-          "nolose@gmail.com"
-        ]
+        "usersEmailWithVisibleAcces": []
       },
       {
         "id": "1-2",
@@ -69,38 +67,7 @@
     "phone": "123456789",
     "timestamp": "Nov 25, 2024, 2:09:42 AM",
     "ownedSensorsKits": [],
-    "visibleSensorsKits": [
-      {
-        "id": "1-1",
-        "name": "Loot Lake",
-        "sensorsValues": [
-          {
-            "phValue": 4.0,
-            "turbidityValue": 2.0,
-            "tdlValue": 2.0,
-            "timestamp": "Nov 23, 2024, 4:57:46 AM"
-          }
-        ],
-        "usersEmailWithVisibleAcces": [
-          "nolose@gmail.com"
-        ]
-      },
-      {
-        "id": "3-1",
-        "name": "Holaaa",
-        "sensorsValues": [
-          {
-            "phValue": 6.7,
-            "turbidityValue": 0.8,
-            "tdlValue": 201.0,
-            "timestamp": "Nov 25, 2024, 5:48:21 AM"
-          }
-        ],
-        "usersEmailWithVisibleAcces": [
-          "nolose@gmail.com"
-        ]
-      }
-    ]
+    "visibleSensorsKits": []
   },
   {
     "id": 3,
@@ -123,9 +90,7 @@
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           }
         ],
-        "usersEmailWithVisibleAcces": [
-          "nolose@gmail.com"
-        ]
+        "usersEmailWithVisibleAcces": []
       }
     ],
     "visibleSensorsKits": []
