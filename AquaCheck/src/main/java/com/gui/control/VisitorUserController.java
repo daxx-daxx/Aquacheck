@@ -56,6 +56,7 @@ public class VisitorUserController {
     private User userFound;     // Se le asigna en el hiJohn
 
     // Métodos
+    // Método que se ejecuta al iniciar
     public void initializeManually() {
         // Si no hay ningún water source
         if (userFound.getVisibleSensorsKits().isEmpty()) {
@@ -98,7 +99,6 @@ public class VisitorUserController {
                 // Agregar el botón al HBox
                 btnsWaterSources.getChildren().add(button);
             }
-        }
             // Carga el nombre del primer water source
             lblHomeWell.setText(userFound.getVisibleSensorsKits().get(0).getName());
 
@@ -113,6 +113,7 @@ public class VisitorUserController {
                 // No hay valores en el primer sensor kit
                 SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
             }
+        }
     }
 
     @FXML
@@ -174,6 +175,69 @@ public class VisitorUserController {
         else {
             // No hay valores en el primer sensor kit
             SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
+        }
+    }
+
+    @FXML
+    public void leaveWaterSource(){
+        // Mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        int indexThisSensorKit = -1;
+        for (int i = 0; i < userFound.getVisibleSensorsKits().size(); i++){
+            if (userFound.getVisibleSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                thisSensorKit = userFound.getVisibleSensorsKits().get(i);
+                indexThisSensorKit = i;
+            }
+        }
+        // Busca el index de tu usuario y del usuario owner
+        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        int idUsuarioOwner = Integer.parseInt(thisSensorKit.getId().split("-")[0]);
+        int indexUser = -1, indexOwnerUser = -1;
+        for (int i = 0; i < usersList.size(); i++){
+            if (usersList.get(i).getId() == userFound.getId()){
+                indexUser = i;
+            }
+            else if (usersList.get(i).getId() == idUsuarioOwner){
+                indexOwnerUser = i;
+            }
+        }
+        // Busca el index del Sensor Kit dentro del usuario owner
+        int indexOwnerUserSensorKit = -1;
+        for (int i = 0; i < usersList.get(indexOwnerUser).getOwnedSensorsKits().size(); i++){
+            if (usersList.get(indexOwnerUser).getOwnedSensorsKits().get(i).getId().equals(thisSensorKit.getId())){
+                indexOwnerUserSensorKit = i;
+            }
+        }
+
+        // Quita tu usuario del Sensor Kit como 'usersWithVisibleAcces'
+        thisSensorKit.getUsersEmailWithVisibleAcces().remove(usersList.get(indexUser).getEmail());
+
+        // Actualiza el Sensor Kit de tu usuario
+        usersList.get(indexUser).getVisibleSensorsKits().remove(indexThisSensorKit);
+        // Actualiza el Sensor Kit del usuario owner
+        usersList.get(indexOwnerUser).getOwnedSensorsKits().get(indexOwnerUserSensorKit).getUsersEmailWithVisibleAcces().remove(userFound.getEmail());
+        JSonController.vectorToJson(usersList);
+
+        // Reinicia la ventana actual
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            VisitorUserController controller = loader.getController();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

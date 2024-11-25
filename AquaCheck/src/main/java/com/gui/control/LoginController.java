@@ -143,7 +143,7 @@ public class LoginController {
                             JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
                         }
                         else {
-
+                            // Tech User
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
