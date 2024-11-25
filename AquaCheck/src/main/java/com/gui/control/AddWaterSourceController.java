@@ -48,7 +48,7 @@ public class AddWaterSourceController {
             // Cerrar la ventana
             stage.close();
         }
-        else {waterSourceValue = "Error";}
+        else {waterSourceValue = "Error";txtFieldWaterSource.getStyleClass().add("red-border");}
     }
 
     // Método para devolver el valor a la ventana principal

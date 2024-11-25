@@ -4,15 +4,14 @@
     "name": "Carlos",
     "surname": "Zambrano",
     "role": "basicUser",
-    "email": "test@gmail.com",
+    "email": "1",
     "password": "12345",
-    "phone": "123456789",
-    "timestamp": "Nov 24, 2024, 11:17:17 PM",
+    "phone": "123456798",
+    "timestamp": "Nov 25, 2024, 2:07:30 AM",
     "ownedSensorsKits": [
       {
         "id": "1-1",
         "name": "Loot Lake",
-        "isOwnedByUser": true,
         "sensorsValues": [
           {
             "phValue": 4.0,
@@ -20,12 +19,12 @@
             "tdlValue": 2.0,
             "timestamp": "Nov 23, 2024, 4:57:46 AM"
           }
-        ]
+        ],
+        "usersEmailWithVisibleAcces": []
       },
       {
         "id": "1-2",
         "name": "Swamp",
-        "isOwnedByUser": true,
         "sensorsValues": [
           {
             "phValue": 5.0,
@@ -33,12 +32,12 @@
             "tdlValue": 400.0,
             "timestamp": "Nov 23, 2024, 4:59:33 AM"
           }
-        ]
+        ],
+        "usersEmailWithVisibleAcces": []
       },
       {
-        "id": "1-5",
-        "name": "Carlo's Well",
-        "isOwnedByUser": true,
+        "id": "1-3",
+        "name": "Carlo\u0027s House",
         "sensorsValues": [
           {
             "phValue": 8.0,
@@ -46,15 +45,28 @@
             "tdlValue": 700.0,
             "timestamp": "Nov 23, 2024, 5:00:43 AM"
           }
-        ]
+        ],
+        "usersEmailWithVisibleAcces": []
       },
       {
-        "id": "1-3",
-        "name": "House",
-        "isOwnedByUser": true,
-        "sensorsValues": []
+        "id": "1-4",
+        "name": "No Sensor",
+        "sensorsValues": [],
+        "usersEmailWithVisibleAcces": []
       }
     ],
+    "visibleSensorsKits": []
+  },
+  {
+    "id": 2,
+    "name": "Pedro",
+    "surname": "Suazo",
+    "role": "visitorUser",
+    "email": "nolose@gmail.com",
+    "password": "12345",
+    "phone": "123456789",
+    "timestamp": "Nov 25, 2024, 2:09:42 AM",
+    "ownedSensorsKits": [],
     "visibleSensorsKits": []
   }
 ]

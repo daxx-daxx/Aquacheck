@@ -152,7 +152,7 @@ public class SignUpController {
         else {txtFieldEmail.getStyleClass().add("red-border");}
 
         // Condición que comprueba que la contraseña tiena al menos 5 caracteres y que las dos contraseñas coinciden
-        if (password.length() > 4 & passwordConfirmation.length() > 4 & (password.equals(passwordConfirmation) || visiblePassword.equals(visiblePasswordConfirmation))){
+        if ((password.length() > 4 || visiblePassword.length() > 4) & (password.equals(passwordConfirmation) || visiblePassword.equals(visiblePasswordConfirmation))){
             txtFieldPassword.getStyleClass().remove("red-border");
             txtFieldVisiblePassword.getStyleClass().remove("red-border");
             txtFieldPasswordConfirmation.getStyleClass().remove("red-border");

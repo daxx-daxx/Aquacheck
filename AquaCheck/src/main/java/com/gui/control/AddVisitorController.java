@@ -2,8 +2,10 @@ package com.gui.control;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import model.SensorKit;
 import model.User;
 
 import java.util.Vector;
@@ -15,7 +17,11 @@ public class AddVisitorController {
 
     @FXML
     private TextField txtFieldEmail;
-    private User userFound;
+
+    @FXML
+    private Label lblVisitorEmailIncorrect;
+
+    private SensorKit actualSensorKit;
 
     private String visitorEmail = "Error";
 
@@ -34,13 +40,31 @@ public class AddVisitorController {
             }
         }
 
-        if (!emailExists) { // Borra el !
-            // Obtener el Stage actual (ventana)
-            Stage stage = (Stage) btnAddVisitor.getScene().getWindow();
-            // Cerrar la ventana
-            stage.close();
+        if (emailExists) {
+            // Verifica que no este añadido anteriormente
+            for (int i = 0; i < actualSensorKit.getUsersEmailWithVisibleAcces().size(); i++) {
+                if (visitorEmail.equals(actualSensorKit.getUsersEmailWithVisibleAcces().get(i))){
+                    emailExists = false;
+                }
+            }
+
+            if (emailExists){
+                // Obtener el Stage actual (ventana)
+                Stage stage = (Stage) btnAddVisitor.getScene().getWindow();
+                // Cerrar la ventana
+                stage.close();
+            }
+            else {
+                lblVisitorEmailIncorrect.setText("User already added");
+                lblVisitorEmailIncorrect.setVisible(true);
+                visitorEmail = "Error";
+                txtFieldEmail.getStyleClass().add("red-border");}
         }
-        else {visitorEmail = "Error";}
+        else {
+            lblVisitorEmailIncorrect.setText("No users found with " + visitorEmail + " email");
+            lblVisitorEmailIncorrect.setVisible(true);
+            visitorEmail = "Error";
+            txtFieldEmail.getStyleClass().add("red-border");}
     }
 
     // Método para devolver el valor a la ventana principal
@@ -48,5 +72,5 @@ public class AddVisitorController {
         return visitorEmail;
     }
     // Getters & Setters
-    public void setUserFound(User userFound){this.userFound = userFound;}
+    public void setActualSensorKit(SensorKit actualSensorKit){this.actualSensorKit = actualSensorKit;}
 }

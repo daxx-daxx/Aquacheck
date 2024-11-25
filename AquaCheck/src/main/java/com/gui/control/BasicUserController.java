@@ -73,11 +73,7 @@ public class BasicUserController {
 
     // Métodos
     // Método que se ejecuta al iniciar
-    @FXML
     public void initializeManually() {
-        // Inicializa los emails de visitantes
-        visitorsEmails = new Vector<>();
-
         // Si no hay ningún water source
         if (userFound.getOwnedSensorsKits().isEmpty()) {
             lblHomeWell.setText("No Sensor Kit Added");
@@ -120,6 +116,20 @@ public class BasicUserController {
             }
             // Carga el nombre del primer water source
             lblHomeWell.setText(userFound.getOwnedSensorsKits().get(0).getName());
+
+            // Inicializa los emails de visitantes
+            visitorsEmails = new Vector<>();
+            // Añade los visitantes al vector - mira en que Sensor Kit estas
+            SensorKit thisSensorKit = null;
+            for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+                if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                    thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                }
+            }
+            if (!thisSensorKit.getUsersEmailWithVisibleAcces().isEmpty()){
+                visitorsEmails = thisSensorKit.getUsersEmailWithVisibleAcces();
+            }
+
             // Carga los valores del primer water source si es que hay
             if (!userFound.getOwnedSensorsKits().get(0).getSensorsValues().isEmpty()) {
                 double[] sensorValues = new double[3];
@@ -233,6 +243,17 @@ public class BasicUserController {
     @FXML
     public void addVisitor() {
         String visitorEmail = "Error";
+
+        // Mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        int indexThisSensorKit = -1;
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+            if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                indexThisSensorKit = i;
+            }
+        }
+
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/addVisitor.fxml"));
@@ -240,7 +261,7 @@ public class BasicUserController {
 
             // Obtener el controlador de la ventana secundaria
             AddVisitorController secondaryController = loader.getController();
-            secondaryController.setUserFound(userFound);
+            secondaryController.setActualSensorKit(thisSensorKit);
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -261,6 +282,27 @@ public class BasicUserController {
 
         if (!visitorEmail.equals("Error")){
             visitorsEmails.add(visitorEmail);
+
+            // Busca el index del usuario del email proporcionado y el index de tu usuario
+            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+            int indexVisitorUser = -1, indexUserFound = -1;
+            for (int i = 0; i < usersList.size(); i++){
+                if (usersList.get(i).getEmail().equals(visitorEmail)){
+                    indexVisitorUser = i;
+                }
+                else if (usersList.get(i).getId() == userFound.getId()){
+                    indexUserFound = i;
+                }
+            }
+
+            // Agrega el usuario al Sensor Kit como 'usersWithVisibleAcces'
+            thisSensorKit.getUsersEmailWithVisibleAcces().add(usersList.get(indexVisitorUser).getEmail());
+
+            // Actualiza el Sensor Kit del usuario owner
+            usersList.get(indexUserFound).getOwnedSensorsKits().get(indexThisSensorKit).getUsersEmailWithVisibleAcces().add(usersList.get(indexVisitorUser).getEmail());
+            // Agrega el Sensor Kit al usuario con el email proporcionado
+            usersList.get(indexVisitorUser).getVisibleSensorsKits().add(thisSensorKit);
+            JSonController.vectorToJson(usersList);
         }
     }
 
@@ -288,6 +330,14 @@ public class BasicUserController {
 
     @FXML
     public void manageVisitors() {
+        // Mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+            if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+            }
+        }
+
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageVisitors.fxml"));
@@ -296,6 +346,8 @@ public class BasicUserController {
             // Obtener el controlador de la ventana secundaria
             ManageVisitorsController manageVisitorsController = loader.getController();
             manageVisitorsController.addVisitorToVBox(visitorsEmails);
+            manageVisitorsController.setSensorKit(thisSensorKit);
+            manageVisitorsController.setUserFound(userFound);
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -360,6 +412,19 @@ public class BasicUserController {
                 // Agregar el botón al HBox
                 btnsWaterSources.getChildren().add(button);
             }
+        }
+
+        // Inicializa los emails de visitantes
+        visitorsEmails = new Vector<>();
+        // Añade los visitantes al vector - mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
+            if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
+                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+            }
+        }
+        if (!thisSensorKit.getUsersEmailWithVisibleAcces().isEmpty()){
+            visitorsEmails = thisSensorKit.getUsersEmailWithVisibleAcces();
         }
 
         // Carga los valores del water source si es que hay

@@ -8,7 +8,7 @@ public class SensorKit {
     private String name;
     private Vector<SensorsValues> sensorsValues;
 
-    private Vector<User> usersWithAcces;
+    private Vector<String> usersEmailWithVisibleAcces;
 
     // Métodos
     // Constructor
@@ -16,12 +16,16 @@ public class SensorKit {
         this.id = id;
         this.name = name;
         this.sensorsValues = new Vector<>();
-        this.usersWithAcces = new Vector<>();
+        this.usersEmailWithVisibleAcces = new Vector<>();
     }
 
     // Getters & Setters
     public String getId(){return id;}
     public String getName() {return name;}
     public Vector<SensorsValues> getSensorsValues(){return sensorsValues;}
-    public Vector<User> getUsersWithAcces(){return usersWithAcces;}
+    public Vector<String> getUsersEmailWithVisibleAcces(){
+        if (usersEmailWithVisibleAcces == null) {return new Vector<>();}
+        else {return usersEmailWithVisibleAcces;}
+    }
+    public void setUsersEmailWithVisibleAcces(Vector<String> newUsersEmailWithVisibleAcces){usersEmailWithVisibleAcces = newUsersEmailWithVisibleAcces;}
 }
