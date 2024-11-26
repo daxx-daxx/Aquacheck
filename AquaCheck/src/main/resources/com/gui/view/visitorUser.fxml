@@ -303,11 +303,11 @@
                      <children>
                         <StackPane>
                            <children>
-                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" scaleX="1.5" scaleY="1.5" />
+                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
                               <StackPane>
                                  <children>
                                     <Circle fill="#ff2121" radius="5.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.3" />
-                                    <Label text="1" textAlignment="CENTER" textFill="WHITE">
+                                    <Label onMouseClicked="#notifications" text="1" textAlignment="CENTER" textFill="WHITE">
                                        <font>
                                           <Font name="System Bold" size="8.0" />
                                        </font>
