@@ -20,6 +20,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.Invitation;
 import model.SensorKit;
 import model.SensorsValues;
 import model.User;
@@ -66,6 +67,12 @@ public class BasicUserController {
 
     @FXML
     private HBox btnsWaterSources;
+
+    @FXML
+    private StackPane notifications;
+
+    @FXML
+    private Label notificationsNumber;
 
     private User userFound;     // Se le asigna en el hiJohn
 
@@ -143,6 +150,16 @@ public class BasicUserController {
                 SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
             }
         }
+        // Carga el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
     }
 
     @FXML
@@ -246,11 +263,9 @@ public class BasicUserController {
 
         // Mira en que Sensor Kit estas
         SensorKit thisSensorKit = null;
-        int indexThisSensorKit = -1;
         for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
             if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())){
                 thisSensorKit = userFound.getOwnedSensorsKits().get(i);
-                indexThisSensorKit = i;
             }
         }
 
@@ -262,6 +277,7 @@ public class BasicUserController {
             // Obtener el controlador de la ventana secundaria
             AddVisitorController secondaryController = loader.getController();
             secondaryController.setActualSensorKit(thisSensorKit);
+            secondaryController.setYourEmail(email);
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -281,37 +297,33 @@ public class BasicUserController {
         }
 
         if (!visitorEmail.equals("Error")){
-            visitorsEmails.add(visitorEmail);
-
             // Busca el index del usuario del email proporcionado y el index de tu usuario
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-            int indexVisitorUser = -1, indexUserFound = -1;
+            int indexVisitorUser = -1;
             for (int i = 0; i < usersList.size(); i++){
                 if (usersList.get(i).getEmail().equals(visitorEmail)){
                     indexVisitorUser = i;
                 }
-                else if (usersList.get(i).getId() == userFound.getId()){
-                    indexUserFound = i;
-                }
             }
 
-            // Agrega el usuario al Sensor Kit como 'usersWithVisibleAcces'
-            thisSensorKit.getUsersEmailWithVisibleAcces().add(usersList.get(indexVisitorUser).getEmail());
-
-            // Actualiza el Sensor Kit del usuario owner
-            usersList.get(indexUserFound).getOwnedSensorsKits().get(indexThisSensorKit).getUsersEmailWithVisibleAcces().add(usersList.get(indexVisitorUser).getEmail());
-            // Agrega el Sensor Kit al usuario con el email proporcionado
-            usersList.get(indexVisitorUser).getVisibleSensorsKits().add(thisSensorKit);
+            // Agrega la invitación al usuario invitado :D
+            usersList.get(indexVisitorUser).getPendingInvitations().add(new Invitation(userFound.getId(), usersList.get(indexVisitorUser).getId(), thisSensorKit.getId()));
             JSonController.vectorToJson(usersList);
         }
     }
 
     @FXML
     public void notifications(){
+        boolean accepted = false;
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageInvites.fxml"));
             Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            ManageInvitesController secondaryController = loader.getController();
+            secondaryController.setUserFound(userFound);
+            secondaryController.addInvitationsToVBox();
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -323,8 +335,44 @@ public class BasicUserController {
 
             // Mostrar la ventana encima
             newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            accepted = secondaryController.getAccepted();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+        // Actualiza el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
+
+        // Mira si es necesario recargar la ventana para actualizar los nuevos sensores
+        if (accepted){
+            try {
+                // Cargar el contenido de la nueva ventana desde el archivo FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                Parent root = loader.load();
+
+                // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                BasicUserController controller = loader.getController();
+                controller.setEmail(email);
+                controller.hiJohn();
+                controller.initializeManually();
+
+                // Obtener la ventana actual (Stage)
+                Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+                // Le da un stylesheet a la escena
+                stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                // Start fade-out transition
+                JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -348,6 +396,7 @@ public class BasicUserController {
             manageVisitorsController.addVisitorToVBox(visitorsEmails);
             manageVisitorsController.setSensorKit(thisSensorKit);
             manageVisitorsController.setUserFound(userFound);
+            manageVisitorsController.setBasicUserController(this);
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
@@ -359,6 +408,9 @@ public class BasicUserController {
 
             // Mostrar la ventana encima
             newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Actualiza los emails de visitantes
+            visitorsEmails = manageVisitorsController.getSensorKit().getUsersEmailWithVisibleAcces();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -439,6 +491,16 @@ public class BasicUserController {
             // No hay valores en el primer sensor kit
             SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
         }
+        // Carga el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
     }
 
     @FXML
@@ -471,7 +533,7 @@ public class BasicUserController {
             delete = false;
         }
 
-        if (delete) {
+        if (delete & !userFound.getOwnedSensorsKits().isEmpty()) {
             // Mira en que Sensor Kit estas
             SensorKit thisSensorKit = null;
             for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {

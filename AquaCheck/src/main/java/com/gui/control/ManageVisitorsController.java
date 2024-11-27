@@ -1,9 +1,8 @@
 package com.gui.control;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
@@ -26,6 +25,8 @@ public class ManageVisitorsController {
     private SensorKit sensorKit;
 
     private User userFound;
+
+    private BasicUserController ba;
 
     // Métodos
     public void addVisitorToVBox(Vector<String> emails){
@@ -91,6 +92,7 @@ public class ManageVisitorsController {
                 usersList.get(i).getOwnedSensorsKits().get(sensorIndex).getUsersEmailWithVisibleAcces().remove(emailToDelete);
             }
         }
+        sensorKit.getUsersEmailWithVisibleAcces().remove(emailToDelete);
         JSonController.vectorToJson(usersList);
 
         // Lo quita del panel VBox
@@ -99,10 +101,19 @@ public class ManageVisitorsController {
 
     @FXML
     public void addVisitorPressed(){
+        // Cerrar la ventana actual
+        Stage currentStage = (Stage) btnAddVisitor.getScene().getWindow();
+        currentStage.close();
 
+        // Hilo principal (Código que afecta a la UI)
+        Platform.runLater(() -> {
+            ba.addVisitor();
+        });
     }
 
     // Getters & Setters
     public void setSensorKit(SensorKit newSensorKit){sensorKit = newSensorKit;}
     public void setUserFound(User newUser){userFound = newUser;}
+    public void setBasicUserController(BasicUserController b){ba = b;}
+    public SensorKit getSensorKit(){return sensorKit;}
 }

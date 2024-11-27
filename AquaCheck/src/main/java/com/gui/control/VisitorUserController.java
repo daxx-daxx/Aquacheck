@@ -55,6 +55,12 @@ public class VisitorUserController {
     @FXML
     private HBox btnsWaterSources;
 
+    @FXML
+    private StackPane notifications;
+
+    @FXML
+    private Label notificationsNumber;
+
     private User userFound;     // Se le asigna en el hiJohn
 
     // Métodos
@@ -116,6 +122,16 @@ public class VisitorUserController {
                 SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
             }
         }
+        // Carga el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
     }
 
     @FXML
@@ -132,39 +148,39 @@ public class VisitorUserController {
         } while (index < userFound.getVisibleSensorsKits().size());
 
         // Botones de Water Sources
-            for (int i = 0; i < userFound.getVisibleSensorsKits().size(); i++) {
-                // Agrega Botones
-                Button button = new Button(userFound.getVisibleSensorsKits().get(i).getName());
+        for (int i = 0; i < userFound.getVisibleSensorsKits().size(); i++) {
+            // Agrega Botones
+            Button button = new Button(userFound.getVisibleSensorsKits().get(i).getName());
 
-                // Dar estilo a los botones (Activo - No Activo)
-                if (i == index){button.getStyleClass().add("waterSourceButtonActive");}
-                else {button.getStyleClass().add("waterSourceButton");}
+            // Dar estilo a los botones (Activo - No Activo)
+            if (i == index){button.getStyleClass().add("waterSourceButtonActive");}
+            else {button.getStyleClass().add("waterSourceButton");}
 
-                button.setOnAction(event -> {
-                    // Carga la siguiente ventana
-                    try {
-                        // Cargar el contenido de la nueva ventana desde el archivo FXML
-                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
-                        Parent root = loader.load();
+            button.setOnAction(event -> {
+                // Carga la siguiente ventana
+                try {
+                    // Cargar el contenido de la nueva ventana desde el archivo FXML
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
+                    Parent root = loader.load();
 
-                        // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-                        VisitorUserController controller = loader.getController();
-                        controller.setEmail(email);
-                        controller.hiJohn();
-                        controller.changeWaterSource(button);
+                    // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                    VisitorUserController controller = loader.getController();
+                    controller.setEmail(email);
+                    controller.hiJohn();
+                    controller.changeWaterSource(button);
 
-                        // Obtener la ventana actual (Stage)
-                        Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
+                    // Obtener la ventana actual (Stage)
+                    Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
 
-                        // Start fade-out transition
-                        JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                });
-                // Agregar el botón al HBox
-                btnsWaterSources.getChildren().add(button);
-            }
+                    // Start fade-out transition
+                    JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            });
+            // Agregar el botón al HBox
+            btnsWaterSources.getChildren().add(button);
+        }
 
         // Carga los valores del water source si es que hay
         if (!userFound.getVisibleSensorsKits().get(index).getSensorsValues().isEmpty()) {
@@ -178,6 +194,17 @@ public class VisitorUserController {
             // No hay valores en el primer sensor kit
             SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
         }
+
+        // Carga el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
     }
 
     @FXML
@@ -210,7 +237,7 @@ public class VisitorUserController {
             remove = false;
         }
 
-        if (remove) {
+        if (remove & !userFound.getVisibleSensorsKits().isEmpty()) {
             // Mira en que Sensor Kit estas
             SensorKit thisSensorKit = null;
             int indexThisSensorKit = -1;
@@ -274,6 +301,7 @@ public class VisitorUserController {
 
     @FXML
     public void notifications(){
+        boolean accepted = false;
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageInvites.fxml"));
@@ -281,6 +309,7 @@ public class VisitorUserController {
 
             // Obtener el controlador de la ventana secundaria
             ManageInvitesController secondaryController = loader.getController();
+            secondaryController.setUserFound(userFound);
             secondaryController.addInvitationsToVBox();
 
             // Crear un nuevo Stage (ventana)
@@ -293,8 +322,44 @@ public class VisitorUserController {
 
             // Mostrar la ventana encima
             newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            accepted = secondaryController.getAccepted();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+        // Actualiza el número de notificaciones
+        if (!userFound.getPendingInvitations().isEmpty()){
+            notifications.setVisible(true);
+            // Mira si tiene menos de 10 notificaciones
+            if (userFound.getPendingInvitations().size() < 10){
+                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
+            }
+            else {notificationsNumber.setText("9+");}
+        }
+        else {notifications.setVisible(false);}
+
+        // Mira si es necesario recargar la ventana para actualizar los nuevos sensores
+        if (accepted){
+            try {
+                // Cargar el contenido de la nueva ventana desde el archivo FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
+                Parent root = loader.load();
+
+                // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                VisitorUserController controller = loader.getController();
+                controller.setEmail(email);
+                controller.hiJohn();
+                controller.initializeManually();
+
+                // Obtener la ventana actual (Stage)
+                Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
+                // Le da un stylesheet a la escena
+                stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                // Start fade-out transition
+                JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 

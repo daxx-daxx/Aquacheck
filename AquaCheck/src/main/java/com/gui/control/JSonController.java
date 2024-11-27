@@ -62,28 +62,29 @@ public class JSonController {
 
     // Método que envía un correo electrónico al String que le pases por parámetro desde la cuenta oficial de AquaCheck
     public static void sendEmail(String to, String subject, String body) {
-        // Configuración del servidor SMTP de Gmail
-        String host = "smtp.gmail.com";
-        String from = "aquacheckenterprise@gmail.com";
-        // La contraseña del correo es: iCheckWater4579Times
-        // Contraseña de app
-        String password = "chta trhq noaw bcay";
-
-        Properties properties = new Properties();
-        properties.put("mail.smtp.auth", "true");
-        properties.put("mail.smtp.starttls.enable", "true");
-        properties.put("mail.smtp.host", host);
-        properties.put("mail.smtp.port", "587");
-
-        // Crear sesión de correo
-        Session session = Session.getInstance(properties, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(from, password);
-            }
-        });
-
         try {
+            // Configuración del servidor SMTP de Gmail
+            String host = "smtp.gmail.com";
+            String from = "aquacheckenterprise@gmail.com";
+            // La contraseña del correo es: iCheckWater4579Times
+            // Contraseña de app
+            String password = "chta trhq noaw bcay";
+
+
+            Properties properties = new Properties();
+            properties.put("mail.smtp.auth", "true");
+            properties.put("mail.smtp.starttls.enable", "true");
+            properties.put("mail.smtp.host", host);
+            properties.put("mail.smtp.port", "587");
+
+            // Crear sesión de correo
+            Session session = Session.getInstance(properties, new Authenticator() {
+                @Override
+                protected PasswordAuthentication getPasswordAuthentication() {
+                    return new PasswordAuthentication(from, password);
+                }
+            });
+
             // Crear el mensaje
             Message message = new MimeMessage(session);
             message.setFrom(new InternetAddress(from));
@@ -95,7 +96,7 @@ public class JSonController {
             Transport.send(message);
             //System.out.println("Correo enviado con éxito");
         } catch (MessagingException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
         }
     }
 

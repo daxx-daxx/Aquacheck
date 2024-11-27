@@ -55,7 +55,8 @@
         "usersEmailWithVisibleAcces": []
       }
     ],
-    "visibleSensorsKits": []
+    "visibleSensorsKits": [],
+    "pendingInvitations": []
   },
   {
     "id": 2,
@@ -67,12 +68,13 @@
     "phone": "123456789",
     "timestamp": "Nov 25, 2024, 2:09:42 AM",
     "ownedSensorsKits": [],
-    "visibleSensorsKits": []
+    "visibleSensorsKits": [],
+    "pendingInvitations": []
   },
   {
     "id": 3,
     "name": "Sparky",
-    "surname": "Si",
+    "surname": "Sir",
     "role": "basicUser",
     "email": "sparks",
     "password": "12345",
@@ -93,6 +95,7 @@
         "usersEmailWithVisibleAcces": []
       }
     ],
-    "visibleSensorsKits": []
+    "visibleSensorsKits": [],
+    "pendingInvitations": []
   }
 ]
