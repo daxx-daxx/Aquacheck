@@ -62,42 +62,49 @@ public class JSonController {
 
     // Método que envía un correo electrónico al String que le pases por parámetro desde la cuenta oficial de AquaCheck
     public static void sendEmail(String to, String subject, String body) {
-        try {
-            // Configuración del servidor SMTP de Gmail
-            String host = "smtp.gmail.com";
-            String from = "aquacheckenterprise@gmail.com";
-            // La contraseña del correo es: iCheckWater4579Times
-            // Contraseña de app
-            String password = "chta trhq noaw bcay";
+        Thread emailThread = new Thread(() -> {
+            try {
+                // Configuración del servidor SMTP de Gmail
+                String host = "smtp.gmail.com";
+                String from = "aquacheckenterprise@gmail.com";
+                // La contraseña del correo es: iCheckWater4579Times
+                // Contraseña de app
+                String password = "chta trhq noaw bcay";
 
 
-            Properties properties = new Properties();
-            properties.put("mail.smtp.auth", "true");
-            properties.put("mail.smtp.starttls.enable", "true");
-            properties.put("mail.smtp.host", host);
-            properties.put("mail.smtp.port", "587");
+                Properties properties = new Properties();
+                properties.put("mail.smtp.auth", "true");
+                properties.put("mail.smtp.starttls.enable", "true");
+                properties.put("mail.smtp.host", host);
+                properties.put("mail.smtp.port", "587");
 
-            // Crear sesión de correo
-            Session session = Session.getInstance(properties, new Authenticator() {
-                @Override
-                protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(from, password);
-                }
-            });
+                // Crear sesión de correo
+                Session session = Session.getInstance(properties, new Authenticator() {
+                    @Override
+                    protected PasswordAuthentication getPasswordAuthentication() {
+                        return new PasswordAuthentication(from, password);
+                    }
+                });
 
-            // Crear el mensaje
-            Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(from));
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
-            message.setSubject(subject);
-            message.setText(body);
+                // Crear el mensaje
+                Message message = new MimeMessage(session);
+                message.setFrom(new InternetAddress(from));
+                message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+                message.setSubject(subject);
+                message.setText(body);
 
-            // Enviar el correo
-            Transport.send(message);
-            //System.out.println("Correo enviado con éxito");
-        } catch (MessagingException e) {
-            //e.printStackTrace();
-        }
+                // Enviar el correo
+                Transport.send(message);
+                //System.out.println("Correo enviado con éxito");
+            } catch (MessagingException e) {
+                //e.printStackTrace();
+            }
+        });
+        // Marcar el hilo como demonio para que no bloquee al cerrar la aplicación
+        emailThread.setDaemon(true);
+
+        // Iniciar el hilo
+        emailThread.start();
     }
 
     // Método que abre una nueva ventana

@@ -309,6 +309,8 @@ public class BasicUserController {
             // Agrega la invitación al usuario invitado :D
             usersList.get(indexVisitorUser).getPendingInvitations().add(new Invitation(userFound.getId(), usersList.get(indexVisitorUser).getId(), thisSensorKit.getId()));
             JSonController.vectorToJson(usersList);
+            // Mandarle un correo notificando la invitación al usuario invitado
+            JSonController.sendEmail(visitorEmail, userFound.getName() + " has invited you to join his well!", usersList.get(indexVisitorUser).getName() + ", " + userFound.getName() + " " + userFound.getSurname() + " has invited you to join his " + thisSensorKit.getName() + " well!");
         }
     }
 
