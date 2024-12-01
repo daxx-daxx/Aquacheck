@@ -301,7 +301,7 @@
                   </HBox>
                   <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="25.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <StackPane>
+                        <StackPane fx:id="notificationsBell">
                            <children>
                               <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
                               <StackPane fx:id="notifications">
@@ -319,8 +319,8 @@
                               </StackPane>
                            </children>
                         </StackPane>
-                        <FontAwesomeIcon fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
-                        <StackPane>
+                        <FontAwesomeIcon fx:id="configurationPane" fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
+                        <StackPane fx:id="profilePane">
                            <children>
                               <Circle fill="#636ae8" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" />
                               <FontAwesomeIcon fill="#ffffff00" glyphName="USER" stroke="WHITE" strokeWidth="1.2" />

@@ -143,7 +143,17 @@ public class LoginController {
                             JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
                         }
                         else {
-                            // Tech User
+                            // Tech User (role: technicianUser)
+                            // Cargar el contenido de la nueva ventana desde el archivo FXML
+                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/reports.fxml"));
+                            Parent root = loader.load();
+
+                            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+
+                            // Obtener la ventana actual (Stage)
+                            Stage stage = (Stage) btnContinue.getScene().getWindow();
+                            // Start fade-out transition
+                            JSonController.createTransition(stage, "AquaCheck - Tech User", root).play();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();

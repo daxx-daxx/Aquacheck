@@ -1,7 +1,9 @@
 package com.gui.control;
 
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -57,6 +59,15 @@ public class VisitorUserController {
 
     @FXML
     private StackPane notifications;
+
+    @FXML
+    private StackPane notificationsBell;
+
+    @FXML
+    private FontAwesomeIcon configurationPane;
+
+    @FXML
+    private StackPane profilePane;
 
     @FXML
     private Label notificationsNumber;
@@ -132,6 +143,14 @@ public class VisitorUserController {
             else {notificationsNumber.setText("9+");}
         }
         else {notifications.setVisible(false);}
+    }
+
+    public void initialize(){
+        // Cambia el cursor a la mano cuando estas encima de los iconos
+        notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
+        configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
+        profilePane.setOnMouseEntered(event -> profilePane.setCursor(Cursor.HAND));
+        //configurationPane.setOnMouseExited(event -> configurationPane.setCursor(Cursor.DEFAULT));
     }
 
     @FXML

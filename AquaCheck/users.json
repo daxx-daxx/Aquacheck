@@ -97,5 +97,18 @@
     ],
     "visibleSensorsKits": [],
     "pendingInvitations": []
+  },
+  {
+    "id": 4,
+    "name": "Tech",
+    "surname": "Guy",
+    "role": "technicianUser",
+    "email": "techguy",
+    "password": "12345",
+    "phone": "123456789",
+    "timestamp": "Dec 1, 2024, 12:56:18 AM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [],
+    "pendingInvitations": []
   }
 ]
