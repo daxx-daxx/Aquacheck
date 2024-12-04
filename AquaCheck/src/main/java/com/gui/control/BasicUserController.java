@@ -287,6 +287,7 @@ public class BasicUserController {
             }
         }
 
+        // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/addVisitor.fxml"));
@@ -521,6 +522,39 @@ public class BasicUserController {
             else {notificationsNumber.setText("9+");}
         }
         else {notifications.setVisible(false);}
+    }
+
+    @FXML
+    public void signOut() {
+        boolean clickedBtn = false;
+        // Carga la ventana interna - secundaria
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/signOut.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            SignOutController secondaryController = loader.getController();
+            secondaryController.setUserName(userFound.getName());
+            secondaryController.initializeManually();
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Sign Out");
+            newStage.setScene(new Scene(root));
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Obtener el valor del TextField de la ventana secundaria
+            clickedBtn = secondaryController.getClickedBtn();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnAddWaterSource);}
     }
 
     @FXML

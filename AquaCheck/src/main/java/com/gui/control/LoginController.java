@@ -1,6 +1,7 @@
 package com.gui.control;
 
 import com.jfoenix.controls.JFXButton;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -49,12 +50,20 @@ public class LoginController {
     @FXML
     private TextField txtFieldVisiblePassword; // Un TextField visible para la contraseña
 
-   private boolean eyeOpen = true;
+    @FXML
+    private Label lblCounter;
+
+    private int errorsCounter;
+
+    private boolean eyeOpen = true;
 
     // Métodos
     // Método que se ejecuta al iniciar
     @FXML
     public void initialize() {
+        // Inicializa los errores para el contador
+        errorsCounter = 0;
+
         // Agregar un listener al txtFieldEmail
         txtFieldEmail.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(true);
@@ -72,6 +81,37 @@ public class LoginController {
         });
     }
 
+    // Método que inhabilita por X segundos los TextFields
+    private void errorPause() {
+        // Deshabilita los TextFiels y Habilita el Label Contador
+        btnContinue.setDisable(true);
+        lblCounter.setVisible(true);
+
+        txtFieldEmail.setEditable(false);
+        txtFieldPassword.setEditable(false);
+
+        new Thread(() -> {
+            for (int i = 60; i >= 0; i--) {
+                int seconds = i; // Variable final para usar en la lambda
+                Platform.runLater(() -> lblCounter.setText(seconds + "s")); // Actualizar en el hilo JavaFX
+                try {
+                    Thread.sleep(1000); // Pausa de 1 segundo
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+            // Reactiva los TextFields después de los 60s y Deshabilita el Label Contador
+            Platform.runLater(() -> {
+                btnContinue.setDisable(false);
+                lblCounter.setVisible(false);
+
+                txtFieldEmail.setEditable(true);
+                txtFieldPassword.setEditable(true);
+            });
+        }).start();
+    }
+
+
     // Método que se ejecuta al presionar el botón de 'Continue'
     @FXML
     private void continueButtonPressed() {
@@ -82,6 +122,10 @@ public class LoginController {
 
         // Verifica que ninguno de los dos campos este vacío
         if (email.isEmpty() || password.isEmpty()) {
+            // Maneja los errores
+            errorsCounter++;
+            if (errorsCounter == 3){errorPause();}
+            else {lblCounter.setVisible(true);lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");}
             // Poner contorno rojo
             txtFieldEmail.getStyleClass().add("red-border");
             txtFieldPassword.getStyleClass().add("red-border");
@@ -96,6 +140,10 @@ public class LoginController {
                 }
             }
             if (userFound == null) {
+                // Maneja los errores
+                errorsCounter++;
+                if (errorsCounter == 3){errorPause();}
+                else {lblCounter.setVisible(true);lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");}
                 // Poner contorno rojo
                 txtFieldEmail.getStyleClass().add("red-border");
                 txtFieldPassword.getStyleClass().add("red-border");
@@ -160,6 +208,10 @@ public class LoginController {
                     }
                 }
                 else {
+                    // Maneja los errores
+                    errorsCounter++;
+                    if (errorsCounter == 3){errorPause();}
+                    else {lblCounter.setVisible(true);lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");}
                     // Poner contorno rojo
                     txtFieldEmail.getStyleClass().add("red-border");
                     txtFieldPassword.getStyleClass().add("red-border");
