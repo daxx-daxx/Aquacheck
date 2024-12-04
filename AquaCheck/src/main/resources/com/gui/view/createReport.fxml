@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="546.0" prefWidth="476.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.CreateReportController">
+   <VBox alignment="CENTER" layoutX="-62.0" prefHeight="344.0" prefWidth="476.0" spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <children>
+         <Label text="Create Report">
+            <font>
+               <Font name="System Bold" size="24.0" />
+            </font>
+         </Label>
+         <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+            <children>
+               <TextField prefHeight="33.0" prefWidth="661.0" promptText="Report name" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+                  <StackPane.margin>
+                     <Insets />
+                  </StackPane.margin>
+               </TextField>
+               <FontAwesomeIcon glyphName="FLAG" styleClass="font-awesome-icon">
+                  <StackPane.margin>
+                     <Insets />
+                  </StackPane.margin>
+               </FontAwesomeIcon>
+            </children>
+            <VBox.margin>
+               <Insets left="25.0" right="25.0" />
+            </VBox.margin>
+         </StackPane>
+         <HBox alignment="CENTER" spacing="65.0">
+            <children>
+               <ComboBox prefHeight="49.0" prefWidth="180.0" promptText="Category" styleClass="combo-box" stylesheets="@../../../css/resport.css" />
+               <ComboBox prefHeight="49.0" prefWidth="180.0" promptText="Department" styleClass="combo-box" stylesheets="@../../../css/resport.css" />
+            </children>
+         </HBox>
+         <TextArea fx:id="notesTextArea" prefHeight="200.0" prefWidth="400.0" promptText="Enter notes" stylesheets="@../../../css/resport.css">
+            <VBox.margin>
+               <Insets left="25.0" right="25.0" />
+            </VBox.margin></TextArea>
+         
+          <Button minWidth="120.0" styleClass="jfx-button" stylesheets="@../../../css/style.css" text="Create report">
+            <VBox.margin>
+               <Insets left="25.0" right="25.0" />
+            </VBox.margin></Button>
+      </children>
+   </VBox>
+
+</AnchorPane>

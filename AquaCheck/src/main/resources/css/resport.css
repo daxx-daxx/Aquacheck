@@ -29,20 +29,6 @@
     -fx-text-fill: #002424;
 }
 
-/* ComboBox Popup */
-.combo-box-popup {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #E0E0E0;
-    -fx-border-radius: 12px;
-}
-
-/* ComboBox List Cell */
-.combo-box .list-cell {
-    -fx-font-family: "Inter";
-    -fx-font-size: 14px;
-    -fx-text-fill: #002424;
-}
-
 /* Hover */
 .combo-box:hover {
     -fx-background-color: #FFFFFF;
@@ -54,6 +40,24 @@
     -fx-border-color: #007C7C;
 }
 
+/* Popup Styling */
+.combo-box-popup {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 12px;
+}
+
+/* List Cell Styling */
+.combo-box .list-cell {
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-text-fill: #002424;
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #E0F7F7;
+}
 /* Disabled */
 .combo-box:disabled {
     -fx-background-color: #F3F4F6;
@@ -191,3 +195,53 @@
     -fx-font-size: 14px;
     -fx-text-fill: #002424;
 }
+
+/* TextArea */
+.text-area {
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-background-color: transparent; /* Fondo transparente */
+    -fx-background-radius: 12px; /* Bordes redondeados */
+    -fx-border-color: #E0E0E0; /* Color del borde por defecto */
+    -fx-border-radius: 12px; /* Bordes redondeados */
+    -fx-border-width: 2px; /* Grosor del contorno */
+    -fx-padding: 12px; /* Espaciado interno para el texto */
+    -fx-text-fill: #002424; /* Color del texto */
+}
+
+/* Fondo interno del contenido */
+.text-area .content {
+    -fx-background-color: #F3F4F6; /* Fondo blanco */
+    -fx-background-radius: 12px; /* Bordes redondeados para el fondo */
+    -fx-padding: 12px;
+    -fx-background-insets: 0; /* Ajusta el fondo al borde */
+}
+
+/* Focused TextArea */
+.text-area:focused {
+    -fx-background-color: transparent; /* Fondo transparente */
+    -fx-border-color: #007C7C; /* Color del borde en el estado activo */
+    -fx-border-width: 2px; /* Grosor del borde en estado activo */
+    -fx-background-insets: 0; /* Asegura que el fondo no sobresalga */
+    -fx-border-radius: 12px; /* Bordes redondeados */
+}
+
+/* Hover para TextArea */
+.text-area:hover {
+    -fx-border-color: #007C7C; /* Color del borde en hover */
+}
+
+/* Ajustes adicionales para el ScrollPane */
+.text-area .scroll-pane {
+    -fx-background-color: transparent; /* Fondo del scroll transparente */
+    -fx-background-insets: 0;
+}
+
+.text-area .viewport {
+    -fx-background-radius: 12px; /* Bordes redondeados para el viewport */
+    -fx-background-color: transparent; /* Fondo transparente */
+}
+
+
+
+
