@@ -376,11 +376,11 @@ public class BasicUserController {
         if (accepted){
             try {
                 // Cargar el contenido de la nueva ventana desde el archivo FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserWaterSources.fxml"));
                 Parent root = loader.load();
 
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-                BasicUserController controller = loader.getController();
+                BasicUserWaterSourcesController controller = loader.getController();
                 controller.setEmail(email);
                 controller.hiJohn();
                 controller.initializeManually();
@@ -555,6 +555,30 @@ public class BasicUserController {
             e.printStackTrace();
         }
         if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnAddWaterSource);}
+    }
+
+    @FXML
+    public void viewWaterSources() {
+        // Carga la siguiente ventana
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserWaterSources.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserWaterSourcesController controller = loader.getController();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

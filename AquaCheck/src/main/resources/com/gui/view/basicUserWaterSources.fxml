@@ -286,7 +286,7 @@
                                     <Insets right="115.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Dashboard" />
+                              <JFXButton onAction="#viewMyDashboard" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Dashboard" />
                            </children>
                         </StackPane>
                         <StackPane layoutX="35.0" layoutY="10.0" prefHeight="39.0" prefWidth="149.0" stylesheets="@../../../css/header.css">
@@ -335,7 +335,7 @@
                            </children>
                         </StackPane>
                         <FontAwesomeIcon fx:id="configurationPane" fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
-                        <StackPane fx:id="profilePane">
+                        <StackPane fx:id="profilePane" onMouseClicked="#signOut">
                            <children>
                               <Circle fill="#636ae8" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" />
                               <FontAwesomeIcon fill="#ffffff00" glyphName="USER" stroke="WHITE" strokeWidth="1.2" />
