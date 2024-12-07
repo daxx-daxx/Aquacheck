@@ -126,6 +126,27 @@ public class JSonController {
         }
     }
 
+    // Método que comprueba que un String no tiene números
+    public static boolean noNumbers(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            if (Character.isDigit(texto.charAt(i))) {
+                return false;       // Si encuentra un número, retorna false
+            }
+        }
+        return true;                // Retorna true si no hay números
+    }
+
+    // Método que comprueba que el String son solo números o el caracter '+'
+    public static boolean onlyNumbers(String texto) {
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (!Character.isDigit(c) && c != '+') {
+                return false;       // Retorna false si encuentra un carácter distinto de dígito o '+'
+            }
+        }
+        return true;                // Retorna true si solo hay números o '+'
+    }
+
     public static FadeTransition createTransition(Stage stage, String title, Parent root){
         // Apply a fade-out transition to the current scene root
         FadeTransition fadeOut = new FadeTransition(Duration.millis(200), stage.getScene().getRoot());

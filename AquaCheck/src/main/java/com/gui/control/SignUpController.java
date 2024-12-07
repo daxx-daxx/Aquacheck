@@ -124,16 +124,31 @@ public class SignUpController {
         String visiblePasswordConfirmation = txtFieldVisiblePasswordConfirmation.getText().trim();
 
         // Condición que comprueba que no hay números en el nombre y que no este vacío
-        if (!name.isEmpty() & noNumbers(name)){txtFieldName.getStyleClass().remove("red-border");validaciones++;}
-        else {txtFieldName.getStyleClass().add("red-border");}
+        if (!name.isEmpty() & JSonController.noNumbers(name)){txtFieldName.getStyleClass().remove("red-border");validaciones++;}
+        else {
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldName.getStyleClass().contains("red-border")){
+                txtFieldName.getStyleClass().add("red-border");
+            }
+        }
 
         // Condición que comprueba que no hay números en el apellido y que no este vacío
-        if (!surname.isEmpty() & noNumbers(surname)){txtFieldSurname.getStyleClass().remove("red-border");validaciones++;}
-        else {txtFieldSurname.getStyleClass().add("red-border");}
+        if (!surname.isEmpty() & JSonController.noNumbers(surname)){txtFieldSurname.getStyleClass().remove("red-border");validaciones++;}
+        else {
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldSurname.getStyleClass().contains("red-border")){
+                txtFieldSurname.getStyleClass().add("red-border");
+            }
+        }
 
         // Condición que comprueba que el teléfono solo son números o '+' y que hay más de 7 dígitos
-        if (onlyNumbers(phone) & phone.length() > 7){txtFieldPhone.getStyleClass().remove("red-border");validaciones++;}
-        else {txtFieldPhone.getStyleClass().add("red-border");}
+        if (JSonController.onlyNumbers(phone) & phone.length() > 7){txtFieldPhone.getStyleClass().remove("red-border");validaciones++;}
+        else {
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldPhone.getStyleClass().contains("red-border")){
+                txtFieldPhone.getStyleClass().add("red-border");
+            }
+        }
 
         // Condición que comprueba que el email no este vacío y que no haya sido utilizado por otro usuario
         boolean emailUsado = false;
@@ -147,9 +162,19 @@ public class SignUpController {
                 }
             }
             if (!emailUsado){txtFieldEmail.getStyleClass().remove("red-border");validaciones++;}
-            else {txtFieldEmail.getStyleClass().add("red-border");}
+            else {
+                // Verifica que el borde rojo no haya sido agregado aún
+                if (!txtFieldEmail.getStyleClass().contains("red-border")){
+                    txtFieldEmail.getStyleClass().add("red-border");
+                }
+            }
         }
-        else {txtFieldEmail.getStyleClass().add("red-border");}
+        else {
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldEmail.getStyleClass().contains("red-border")){
+                txtFieldEmail.getStyleClass().add("red-border");
+            }
+        }
 
         // Condición que comprueba que la contraseña tiena al menos 5 caracteres y que las dos contraseñas coinciden
         if ((password.length() > 4 || visiblePassword.length() > 4) & (password.equals(passwordConfirmation) || visiblePassword.equals(visiblePasswordConfirmation))){
@@ -160,10 +185,13 @@ public class SignUpController {
             validaciones++;
         }
         else {
-            txtFieldPassword.getStyleClass().add("red-border");
-            txtFieldPasswordConfirmation.getStyleClass().add("red-border");
-            txtFieldVisiblePassword.getStyleClass().add("red-border");
-            txtFieldVisiblePasswordConfirmation.getStyleClass().add("red-border");
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldPassword.getStyleClass().contains("red-border")){
+                txtFieldPassword.getStyleClass().add("red-border");
+                txtFieldPasswordConfirmation.getStyleClass().add("red-border");
+                txtFieldVisiblePassword.getStyleClass().add("red-border");
+                txtFieldVisiblePasswordConfirmation.getStyleClass().add("red-border");
+            }
         }
 
         // Condición que comprueba que todos los datos han sido comprobados
@@ -200,27 +228,6 @@ public class SignUpController {
     @FXML
     private void logInButtonPressed() {
         JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnLogIn);
-    }
-
-    // Método que comprueba que un String no tiene números
-    public boolean noNumbers(String texto) {
-        for (int i = 0; i < texto.length(); i++) {
-            if (Character.isDigit(texto.charAt(i))) {
-                return false;       // Si encuentra un número, retorna false
-            }
-        }
-        return true;                // Retorna true si no hay números
-    }
-
-    // Método que comprueba que el String son solo números o el caracter '+'
-    public boolean onlyNumbers(String texto) {
-        for (int i = 0; i < texto.length(); i++) {
-            char c = texto.charAt(i);
-            if (!Character.isDigit(c) && c != '+') {
-                return false;       // Retorna false si encuentra un carácter distinto de dígito o '+'
-            }
-        }
-        return true;                // Retorna true si solo hay números o '+'
     }
 
     // Método que se ejecuta al presionar el botón de 'terms and conditions'

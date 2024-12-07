@@ -196,7 +196,10 @@ public class LoginController {
                             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/reports.fxml"));
                             Parent root = loader.load();
 
-                            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                            // Obtener el controlador de la ventana secundaria
+                            ReportsController secondaryController = loader.getController();
+                            secondaryController.setEmail(email);
+                            secondaryController.initializeManually();
 
                             // Obtener la ventana actual (Stage)
                             Stage stage = (Stage) btnContinue.getScene().getWindow();

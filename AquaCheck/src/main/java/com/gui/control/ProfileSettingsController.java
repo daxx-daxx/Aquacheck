@@ -1,11 +1,15 @@
 package com.gui.control;
 
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import model.User;
+
+import java.util.Vector;
 
 public class ProfileSettingsController {
-
+    // Atributos
     @FXML
     private TextField txtName;
 
@@ -22,17 +26,170 @@ public class ProfileSettingsController {
     private PasswordField txtFieldPassword;
 
     @FXML
+    private TextField txtFieldVisiblePassword;
+
+    @FXML
     private PasswordField txtFieldPasswordConfirmation;
 
     @FXML
+    private TextField txtFieldVisiblePasswordConfirmation;
+
+    private User userFound;
+
+    private boolean eyeOpen = true;
+
+    @FXML
+    private FontAwesomeIcon eyeIcon;
+
+    // Métodos
+    @FXML
     private void saveChanges() {
+        int userIndex = -1;
         String name = txtName.getText();
         String surname = txtSurname.getText();
         String email = txtEmail.getText();
         String phone = txtPhone.getText();
-        String password = txtFieldPassword.getText();
-        String passwordConfirmation = txtFieldPasswordConfirmation.getText();
 
-        // Guardar en el JSON...
+        String password = null;
+        String passwordConfirmation = null;
+        if (eyeOpen) {   // Por defecto
+            password = txtFieldPassword.getText();
+            passwordConfirmation = txtFieldPasswordConfirmation.getText();
+        }
+        else {
+            password = txtFieldVisiblePassword.getText();
+            passwordConfirmation = txtFieldVisiblePasswordConfirmation.getText();
+        }
+
+        // Encuentra el index del usuario
+        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        int i = 0;
+        do {
+            if (usersList.get(i).getId() == userFound.getId()) {
+                userIndex = i;
+                break;
+            }
+            i++;
+        } while (i < usersList.size());
+
+        // Verifica si se cambio de name y lo cambia si es válido
+        if (!name.isEmpty()){
+            if (JSonController.noNumbers(name)) {
+                usersList.get(userIndex).setName(name);
+                txtName.getStyleClass().remove("red-border");
+            } else {
+                // Verifica que el borde rojo no este ya añadido
+                if (!txtName.getStyleClass().contains("red-border")) {
+                    txtName.getStyleClass().add("red-border");
+                }
+            }
+        }
+
+        // Verifica si se cambio de surname y lo cambia si es válido
+        if (!surname.isEmpty()){
+            if (JSonController.noNumbers(surname)) {
+                usersList.get(userIndex).setSurname(surname);
+                txtSurname.getStyleClass().remove("red-border");
+            } else {
+                // Verifica que el borde rojo no este ya añadido
+                if (!txtSurname.getStyleClass().contains("red-border")) {
+                    txtSurname.getStyleClass().add("red-border");
+                }
+            }
+        }
+
+        // Verifica si se cambio de phone y lo cambia si es válido
+        if (!phone.isEmpty()){
+            if (JSonController.onlyNumbers(phone) & phone.length() > 7) {
+                usersList.get(userIndex).setPhone(phone);
+                txtPhone.getStyleClass().remove("red-border");
+            } else {
+                // Verifica que el borde rojo no este ya añadido
+                if (!txtPhone.getStyleClass().contains("red-border")) {
+                    txtPhone.getStyleClass().add("red-border");
+                }
+            }
+        }
+
+        // Verifica si se cambio de email y lo cambia si es válido
+        if (!email.isEmpty()){
+            // Condición que comprueba que el email no haya sido utilizado por otro usuario
+            boolean emailUsado = false;
+                // Verifica que el email no haya sido usado
+                for (i = 0; i < usersList.size(); i++){
+                    if (usersList.get(i).getEmail().equals(email)){
+                        emailUsado = true;
+                    }
+                }
+            if (!emailUsado) {
+                usersList.get(userIndex).setEmail(email);
+                txtEmail.getStyleClass().remove("red-border");
+            } else {
+                // Verifica que el borde rojo no este ya añadido
+                if (!txtEmail.getStyleClass().contains("red-border")) {
+                    txtEmail.getStyleClass().add("red-border");
+                }
+            }
+        }
+
+        // Verifica que ambas contraseñas sean iguales y lo cambia si es válido
+        if (!password.isEmpty() || !passwordConfirmation.isEmpty()) {
+            if (password.length() > 4 & password.equals(passwordConfirmation)) {
+                usersList.get(userIndex).setPassword(password);
+                txtFieldPassword.getStyleClass().remove("red-border");
+                txtFieldPasswordConfirmation.getStyleClass().remove("red-border");
+                txtFieldVisiblePassword.getStyleClass().remove("red-border");
+                txtFieldVisiblePasswordConfirmation.getStyleClass().remove("red-border");
+            } else {
+                // Verifica que el borde rojo no este ya añadido
+                if (!txtFieldPassword.getStyleClass().contains("red-border")) {
+                    txtFieldPassword.getStyleClass().add("red-border");
+                    txtFieldPasswordConfirmation.getStyleClass().add("red-border");
+                    txtFieldVisiblePassword.getStyleClass().add("red-border");
+                    txtFieldVisiblePasswordConfirmation.getStyleClass().add("red-border");
+                }
+            }
+        }
+
+        // Guardar en el JSON
+        JSonController.vectorToJson(usersList);
     }
+
+    // Método que se ejecuta al presionar el ícono del ojo (on mouse clicked)
+    @FXML
+    public void passwordEye() {
+        if (eyeOpen){
+            // Mostrar la contraseña como texto (en un TextField visible)
+            txtFieldPassword.setVisible(false);
+            txtFieldVisiblePassword.setText(txtFieldPassword.getText());
+            txtFieldVisiblePassword.setVisible(true);
+
+            // Mostrar la confirmación de la contraseña como texto (en un TextField visible)
+            txtFieldPasswordConfirmation.setVisible(false);
+            txtFieldVisiblePasswordConfirmation.setText(txtFieldPasswordConfirmation.getText());
+            txtFieldVisiblePasswordConfirmation.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE_SLASH");  // EYE_DROPPER
+            eyeOpen = false;
+        }
+        else {
+            // Volver a mostrar la contraseña como puntos
+            txtFieldVisiblePassword.setVisible(false);
+            txtFieldPassword.setText(txtFieldVisiblePassword.getText());
+            txtFieldPassword.setVisible(true);
+
+            // Volver a mostrar la confirmación de la contraseña como puntos
+            txtFieldVisiblePasswordConfirmation.setVisible(false);
+            txtFieldPasswordConfirmation.setText(txtFieldVisiblePasswordConfirmation.getText());
+            txtFieldPasswordConfirmation.setVisible(true);
+
+            // Icono
+            eyeIcon.setGlyphName("EYE");
+            eyeOpen = true;
+        }
+    }
+
+    // Setters & Getters
+    public void setUserFound(User newUserFound){this.userFound = newUserFound;}
 }

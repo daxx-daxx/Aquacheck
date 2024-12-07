@@ -96,7 +96,7 @@
                                 <Insets left="175.0" right="175.0" />
                             </StackPane.margin>
                         </PasswordField>
-                        <TextField fx:id="txtFieldVisiblePassword" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
+                        <TextField fx:id="txtFieldVisiblePassword" onAction="#continueButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
                             <StackPane.margin>
                                 <Insets left="175.0" right="175.0" />
                             </StackPane.margin>

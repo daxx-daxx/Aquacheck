@@ -48,5 +48,10 @@ public class User {
     public Vector<SensorKit> getVisibleSensorsKits(){return visibleSensorsKits;}
     public Vector<Invitation> getPendingInvitations(){return pendingInvitations;}
     public String getRole(){return role;}
-    public void setRole(String newRole){role = newRole;}
+    public void setRole(String newRole){this.role = newRole;}
+    public void setName(String newName){this.name = newName;}
+    public void setSurname(String newSurname){this.surname = newSurname;}
+    public void setEmail(String newEmail){this.email = newEmail;}
+    public void setPhone(String newPhone){this.phone = newPhone;}
+    public void setPassword(String newPassword){this.password = newPassword;}
 }

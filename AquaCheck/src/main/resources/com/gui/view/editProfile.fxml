@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="377.0" prefWidth="265.0" spacing="20.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.ProfileSettingsController">
+<VBox alignment="CENTER" prefHeight="377.0" prefWidth="300.0" spacing="20.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.ProfileSettingsController">
     <children>
         <Label text="Edit Profile" textAlignment="CENTER">
             <font>
@@ -19,7 +19,7 @@
         </Label>
         <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
             <children>
-                <TextField fx:id="txtName" prefHeight="40.0" prefWidth="300.0" promptText="First Name" styleClass="icon-text-field" />
+                <TextField fx:id="txtName" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="First Name" styleClass="icon-text-field" />
                 <FontAwesomeIcon glyphName="USER" styleClass="font-awesome-icon">
                     <StackPane.margin>
                         <Insets left="10.0" />
@@ -29,7 +29,7 @@
         </StackPane>
       <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
          <children>
-            <TextField fx:id="txtSurname" prefHeight="40.0" prefWidth="300.0" promptText="Surname" styleClass="icon-text-field" />
+            <TextField fx:id="txtSurname" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Surname" styleClass="icon-text-field" />
             <FontAwesomeIcon glyphName="USERS" styleClass="font-awesome-icon">
                <StackPane.margin>
                   <Insets left="8.0" />
@@ -39,7 +39,7 @@
       </StackPane>
         <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
             <children>
-                <TextField fx:id="txtEmail" prefHeight="40.0" prefWidth="300.0" promptText="Email Address" styleClass="icon-text-field" />
+                <TextField fx:id="txtEmail" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Email Address" styleClass="icon-text-field" />
                 <FontAwesomeIcon glyphName="ENVELOPE" styleClass="font-awesome-icon">
                     <StackPane.margin>
                         <Insets left="9.0" />
@@ -49,7 +49,7 @@
         </StackPane>
         <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
             <children>
-                <TextField fx:id="txtPhone" prefHeight="40.0" prefWidth="300.0" promptText="Phone Number" styleClass="icon-text-field" />
+                <TextField fx:id="txtPhone" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Phone Number" styleClass="icon-text-field" />
                 <FontAwesomeIcon glyphName="PHONE" styleClass="font-awesome-icon">
                     <StackPane.margin>
                         <Insets left="10.0" />
@@ -59,12 +59,12 @@
         </StackPane>
       <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
          <children>
-            <PasswordField fx:id="txtFieldPassword" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="172.0" promptText="New Password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+            <PasswordField fx:id="txtFieldPassword" onAction="#saveChanges" prefHeight="33.0" prefWidth="172.0" promptText="New Password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                <StackPane.margin>
                   <Insets />
                </StackPane.margin>
             </PasswordField>
-            <TextField fx:id="txtFieldVisiblePassword" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
+            <TextField fx:id="txtFieldVisiblePassword" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="New Password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
                <StackPane.margin>
                   <Insets />
                </StackPane.margin>
@@ -83,12 +83,12 @@
       </StackPane>
       <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
          <children>
-            <PasswordField fx:id="txtFieldPasswordConfirmation" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter the password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+            <PasswordField fx:id="txtFieldPasswordConfirmation" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter the password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
                <StackPane.margin>
                   <Insets />
                </StackPane.margin>
             </PasswordField>
-            <TextField fx:id="txtFieldVisiblePasswordConfirmation" onAction="#signUpButtonPressed" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter your password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
+            <TextField fx:id="txtFieldVisiblePasswordConfirmation" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter the password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
                <StackPane.margin>
                   <Insets />
                </StackPane.margin>
