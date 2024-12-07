@@ -151,7 +151,7 @@ public class LoginController {
             }
             // Si se encontró el email, verificar si es su contraseña
             else {
-                if (userFound.getPassword().equals(password) || (userFound.getPassword().equals(passwordVisible))){
+                if (JSonController.verifyPassword(password, userFound.getPassword()) || (userFound.getPassword().equals(passwordVisible))){
                     // Carga la siguiente ventana si están correctos los datos
                     try {
                         if (userFound.getRole().equals("basicUser")){

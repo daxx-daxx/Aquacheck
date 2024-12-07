@@ -135,7 +135,7 @@ public class ProfileSettingsController {
         // Verifica que ambas contraseñas sean iguales y lo cambia si es válido
         if (!password.isEmpty() || !passwordConfirmation.isEmpty()) {
             if (password.length() > 4 & password.equals(passwordConfirmation)) {
-                usersList.get(userIndex).setPassword(password);
+                usersList.get(userIndex).setPassword(JSonController.hashPassword(password));
                 txtFieldPassword.getStyleClass().remove("red-border");
                 txtFieldPasswordConfirmation.getStyleClass().remove("red-border");
                 txtFieldVisiblePassword.getStyleClass().remove("red-border");

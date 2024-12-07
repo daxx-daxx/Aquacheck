@@ -26,6 +26,7 @@ public class ForgotPasswordController {
         String email = txtFieldEmail.getText();
         String name = "";
         String password = "";
+        String newPassword = "";
         boolean userFound = false;
 
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
@@ -35,11 +36,21 @@ public class ForgotPasswordController {
             if (usersList.get(i).getEmail().equals(email)){
                 userFound = true;
                 name = usersList.get(i).getName();
-                password = usersList.get(i).getPassword();
-                JSonController.sendEmail(email, "Recover Password", "Hi " + name + ", your password is: " + password);
+                newPassword = JSonController.generateRandomString(8);
+
+                // Cambia la contraseña del usuario
+                usersList.get(i).setPassword(JSonController.hashPassword(newPassword));
+                JSonController.vectorToJson(usersList);
+
+                JSonController.sendEmail(email, "Recover Password", "Hi " + name + ", your new password is: " + newPassword);
             }
         }
-        if (!userFound){txtFieldEmail.getStyleClass().add("red-border");}
+        if (!userFound){
+            // Verifica que el borde rojo no haya sido agregado aún
+            if (!txtFieldEmail.getStyleClass().contains("red-border")) {
+                txtFieldEmail.getStyleClass().add("red-border");
+            }
+        }
         else {txtFieldEmail.getStyleClass().remove("red-border");}
     }
 

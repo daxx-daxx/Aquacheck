@@ -198,7 +198,7 @@ public class SignUpController {
         if (validaciones == 5) {
             // Actualiza la base de datos con el nuevo usuario
             // Por defecto el rol es: visitorUser, luego se puede modificar
-            usersList.add(new User(usersList.size() + 1, name, surname, "visitorUser", email, password, phone));
+            usersList.add(new User(usersList.size() + 1, name, surname, "visitorUser", email, JSonController.hashPassword(password), phone));
             JSonController.vectorToJson(usersList);
 
             // Carga la siguiente ventana si están correctos los datos

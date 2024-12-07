@@ -4,8 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import java.awt.*;
 import java.net.URI;
+import java.util.Random;
 import java.util.Vector;
 
 import java.io.FileReader;
@@ -22,11 +22,11 @@ import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import java.awt.Desktop;
-import java.net.URI;
+
+import org.mindrot.jbcrypt.BCrypt;
 
 import javafx.util.Duration;
 import model.User;
@@ -175,5 +175,29 @@ public class JSonController {
         } catch (Exception ex) {
             ex.printStackTrace();
         }
+    }
+
+    // Método que encripta la contraseña
+    public static String hashPassword(String plainPassword) {
+        return BCrypt.hashpw(plainPassword, BCrypt.gensalt());
+    }
+
+    // Método que nos dice si la contraseña que pasamos es la misma que la guardada encritada
+    public static boolean verifyPassword(String plainPassword, String hashedPassword) {
+        return BCrypt.checkpw(plainPassword, hashedPassword);
+    }
+
+    // Método que te devuelve un String (password) con X caracteres aleatorios
+    public static String generateRandomString(int nCharacters) {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder result = new StringBuilder();
+        Random random = new Random();
+
+        for (int i = 0; i < nCharacters; i++) {
+            int index = random.nextInt(characters.length());
+            result.append(characters.charAt(index));
+        }
+
+        return result.toString();
     }
 }
