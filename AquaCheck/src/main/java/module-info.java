@@ -9,7 +9,7 @@ module com.gui.view {
     requires jbcrypt;
 
     opens com.gui.view to javafx.fxml;
-    opens model to com.google.gson;
+    opens model to com.google.gson, javafx.base;
     exports com.gui.control;
     opens com.gui.control to javafx.fxml;
 }

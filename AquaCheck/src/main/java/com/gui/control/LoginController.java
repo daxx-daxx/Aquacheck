@@ -55,6 +55,8 @@ public class LoginController {
 
     private int errorsCounter;
 
+    private int waitTime = 0;  // segundos
+
     private boolean eyeOpen = true;
 
     // Métodos
@@ -90,8 +92,10 @@ public class LoginController {
         txtFieldEmail.setEditable(false);
         txtFieldPassword.setEditable(false);
 
+        // Agrega un minuto al contador
+        waitTime += 60;
         new Thread(() -> {
-            for (int i = 60; i >= 0; i--) {
+            for (int i = waitTime; i >= 0; i--) {
                 int seconds = i; // Variable final para usar en la lambda
                 Platform.runLater(() -> lblCounter.setText(seconds + "s")); // Actualizar en el hilo JavaFX
                 try {
@@ -109,15 +113,19 @@ public class LoginController {
                 txtFieldPassword.setEditable(true);
             });
         }).start();
+        // Restaura los 3 intentos
+        errorsCounter = 0;
     }
-
 
     // Método que se ejecuta al presionar el botón de 'Continue'
     @FXML
     private void continueButtonPressed() {
         String email = txtFieldEmail.getText();
-        String password = txtFieldPassword.getText();
-        String passwordVisible = txtFieldVisiblePassword.getText();
+        String password;
+        // Mira cual TextField es donde se ingreso la última contraseña
+        if (eyeOpen) {
+            password = txtFieldPassword.getText();
+        } else {password = txtFieldVisiblePassword.getText();}
         User userFound = null;
 
         // Verifica que ninguno de los dos campos este vacío
@@ -151,7 +159,7 @@ public class LoginController {
             }
             // Si se encontró el email, verificar si es su contraseña
             else {
-                if (JSonController.verifyPassword(password, userFound.getPassword()) || (userFound.getPassword().equals(passwordVisible))){
+                if (JSonController.verifyPassword(password, userFound.getPassword())) {
                     // Carga la siguiente ventana si están correctos los datos
                     try {
                         if (userFound.getRole().equals("basicUser")){

@@ -17,6 +17,7 @@ public class User {
     private Vector<SensorKit> ownedSensorsKits;
     private Vector<SensorKit> visibleSensorsKits;
     private Vector<Invitation> pendingInvitations;
+    private Vector<Report> reportList;
     // Métodos
     // Constructor
     public User(int id, String name, String surname, String role, String email, String password, String phone) {
@@ -31,6 +32,7 @@ public class User {
         this.ownedSensorsKits = new Vector<>();
         this.visibleSensorsKits = new Vector<>();
         this.pendingInvitations = new Vector<>();
+        this.reportList = new Vector<>();
     }
 
     // Método para el System.out.print
@@ -47,6 +49,7 @@ public class User {
     public Vector<SensorKit> getOwnedSensorsKits(){return ownedSensorsKits;}
     public Vector<SensorKit> getVisibleSensorsKits(){return visibleSensorsKits;}
     public Vector<Invitation> getPendingInvitations(){return pendingInvitations;}
+    public Vector<Report> getReportList(){return reportList;}
     public String getRole(){return role;}
     public void setRole(String newRole){this.role = newRole;}
     public void setName(String newName){this.name = newName;}

@@ -72,7 +72,21 @@
         ]
       }
     ],
-    "pendingInvitations": []
+    "pendingInvitations": [],
+    "reportList": [
+      {
+        "id": 1,
+        "name": "No useful data",
+        "sensorKitReported": "Loot Lake",
+        "userId": 1,
+        "status": "Open",
+        "timestamp": "Dec 8, 2024, 12:44:32 AM",
+        "department": "Maintenance",
+        "category": "Calibration",
+        "note": "Help!",
+        "selected": false
+      }
+    ]
   },
   {
     "id": 2,
@@ -85,7 +99,8 @@
     "timestamp": "Nov 25, 2024, 2:09:42 AM",
     "ownedSensorsKits": [],
     "visibleSensorsKits": [],
-    "pendingInvitations": []
+    "pendingInvitations": [],
+    "reportList": []
   },
   {
     "id": 3,
@@ -114,7 +129,21 @@
       }
     ],
     "visibleSensorsKits": [],
-    "pendingInvitations": []
+    "pendingInvitations": [],
+    "reportList": [
+      {
+        "id": 2,
+        "name": "Bomb",
+        "sensorKitReported": "Holaaa",
+        "userId": 3,
+        "status": "Open",
+        "timestamp": "Dec 8, 2024, 12:45:56 AM",
+        "department": "Emergency Response",
+        "category": "Contamination Alert",
+        "note": "I need somebody\n(Help) not just anybody\n(Help) you know I need someone, help",
+        "selected": false
+      }
+    ]
   },
   {
     "id": 4,
@@ -127,6 +156,7 @@
     "timestamp": "Dec 1, 2024, 12:56:18 AM",
     "ownedSensorsKits": [],
     "visibleSensorsKits": [],
-    "pendingInvitations": []
+    "pendingInvitations": [],
+    "reportList": []
   }
 ]

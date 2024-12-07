@@ -9,8 +9,6 @@ public class Invitation {
     private final int receiverId;
     private final String sensorKitId;
     private final Timestamp timestamp;
-    private String status; // "Pending", "Accepted", "Declined"
-
     // Métodos
     // Constructor
     public Invitation(int senderId, int receiverId, String sensorKitId) {
@@ -18,7 +16,6 @@ public class Invitation {
         this.receiverId = receiverId;
         this.sensorKitId = sensorKitId;
         this.timestamp = new Timestamp(new Date().getTime());
-        this.status = "Pending";
     }
 
     // Getters & Setters
@@ -26,6 +23,4 @@ public class Invitation {
     public int getReceiverId() { return receiverId; }
     public String getSensorKitId() { return sensorKitId; }
     public Timestamp getTimestamp() { return timestamp; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
 }

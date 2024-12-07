@@ -5,8 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import java.net.URI;
-import java.util.Random;
-import java.util.Vector;
+import java.util.*;
 
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -16,7 +15,6 @@ import java.lang.reflect.Type;
 
 import javax.mail.*;
 import javax.mail.internet.*;
-import java.util.Properties;
 
 import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
@@ -26,6 +24,8 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import java.awt.Desktop;
 
+import model.Report;
+import model.SensorKit;
 import org.mindrot.jbcrypt.BCrypt;
 
 import javafx.util.Duration;
@@ -199,5 +199,43 @@ public class JSonController {
         }
 
         return result.toString();
+    }
+
+    // Método que te devuelve un id utilizable para User
+    public static int generateUniqueIdUsers(Vector<User> usersList) {
+        Set<Integer> existingIds = new HashSet<>();
+
+        // Recorre todos los usuarios y sus Sensor Kits para recopilar los IDs existentes
+        for (User user : usersList) {
+            existingIds.add(user.getId());
+        }
+
+        // Genera un nuevo ID único
+        int id = 1; // Valor mínimo
+        while (existingIds.contains(id)) {
+            id++;
+        }
+
+        return id;
+    }
+
+    // Método que te devuelve un id utilizable para Report
+    public static int generateUniqueIdReports(Vector<User> usersList) {
+        Set<Integer> existingIds = new HashSet<>();
+
+        // Recorre todos los usuarios y sus Sensor Kits para recopilar los IDs existentes
+        for (User user : usersList) {
+            for (Report report : user.getReportList()) {
+                existingIds.add(report.getId());
+            }
+        }
+
+        // Genera un nuevo ID único
+        int id = 1; // Valor mínimo
+        while (existingIds.contains(id)) {
+            id++;
+        }
+
+        return id;
     }
 }

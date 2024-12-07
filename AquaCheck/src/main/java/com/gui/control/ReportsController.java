@@ -1,15 +1,22 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.Report;
 import model.User;
 
 import java.util.Vector;
@@ -24,6 +31,9 @@ public class ReportsController {
     private Button btnDeleteSelected;
 
     @FXML
+    private Button btnClearFilters;
+
+    @FXML
     private StackPane notificationsBell;
 
     @FXML
@@ -31,6 +41,47 @@ public class ReportsController {
 
     @FXML
     private StackPane profilePane;
+
+    @FXML
+    private TableView<Report> reportsTable;
+
+    @FXML
+    private TableColumn<Report, Boolean> selectColumn;
+
+    @FXML
+    private TableColumn<Report, String> nameColumn;
+
+    @FXML
+    private TableColumn<Report, String> sensorkitColumn;
+
+    @FXML
+    private TableColumn<Report, Integer> userIdColumn;
+
+    @FXML
+    private TableColumn<Report, String> statusColumn;
+
+    @FXML
+    private TableColumn<Report, String> dateColumn;
+
+    @FXML
+    private TableColumn<Report, String> departmentColumn;
+
+    @FXML
+    private TableColumn<Report, String> categotyColumn;
+
+    @FXML
+    private TableColumn<Report, String> noteColumn;
+
+    @FXML
+    private ComboBox<String> cbStatus;
+
+    @FXML
+    private ComboBox<String> cbCategories;
+
+    @FXML
+    private ComboBox<String> cbDepartments;
+
+    private ObservableList<Report> data;
 
     // Métodos
     public void initializeManually(){
@@ -50,7 +101,50 @@ public class ReportsController {
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
         configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
         profilePane.setOnMouseEntered(event -> profilePane.setCursor(Cursor.HAND));
-        //configurationPane.setOnMouseExited(event -> configurationPane.setCursor(Cursor.DEFAULT));
+
+        // ================= TABLA =====================================================================
+        // Configurar los ComboBox
+        cbStatus.getItems().addAll("Open", "Investigating", "Resolved", "Closed");
+        cbDepartments.getItems().addAll("Water Quality", "Maintenance", "Analysis", "Emergency Response");
+        cbCategories.getItems().addAll("Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Maintenance", "Data Trends", "Sensor Issues", "Contamination Alert");
+
+        // Configura las columnas de la tabla (s: nombreAtributoReport)
+        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selected"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        sensorkitColumn.setCellValueFactory(new PropertyValueFactory<>("sensorKitReported"));
+        userIdColumn.setCellValueFactory(new PropertyValueFactory<>("userId"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
+        departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+        categotyColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
+        noteColumn.setCellValueFactory(new PropertyValueFactory<>("note"));
+
+        data = FXCollections.observableArrayList();
+        // Agrega todos los Reports de todos los usuarios
+        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        for (int i = 0; i < usersList.size(); i++){
+            data.addAll(usersList.get(i).getReportList());
+        }
+        reportsTable.setItems(data);
+        // =============================================================================================
+    }
+
+    @FXML
+    public void clearFilters() {
+        cbStatus.setValue(null);
+        cbDepartments.setValue(null);
+        cbCategories.setValue(null);
+    }
+
+    @FXML
+    public void deleteRow(){
+        int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
+
+        // Verifica si hay una fila seleccionada
+        if (selectedIndex >= 0) {
+            data.remove(selectedIndex);
+            reportsTable.setItems(data);
+        }
     }
 
     @FXML
