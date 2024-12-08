@@ -174,7 +174,7 @@ public class ReportsController {
     }
 
     @FXML
-    public void deleteRow(){
+    public void deleteRow() {
         int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
 
         // Verifica si hay una fila seleccionada
@@ -218,7 +218,7 @@ public class ReportsController {
     }
 
     @FXML
-    public void settings(){
+    public void settings() {
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML

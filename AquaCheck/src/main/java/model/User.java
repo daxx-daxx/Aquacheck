@@ -58,4 +58,5 @@ public class User {
     public void setEmail(String newEmail) {this.email = newEmail;}
     public void setPhone(String newPhone) {this.phone = newPhone;}
     public void setPassword(String newPassword) {this.password = newPassword;}
+    public void setReportList(Vector<Report> newReportList) {reportList = newReportList;}
 }

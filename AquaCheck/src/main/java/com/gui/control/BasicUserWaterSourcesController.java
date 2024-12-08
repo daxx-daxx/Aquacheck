@@ -145,7 +145,7 @@ public class BasicUserWaterSourcesController {
         else {notifications.setVisible(false);}
     }
 
-    public void initialize(){
+    public void initialize() {
         // Cambia el cursor a la mano cuando estas encima de los iconos
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
         configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
@@ -154,7 +154,7 @@ public class BasicUserWaterSourcesController {
     }
 
     @FXML
-    public void changeWaterSource(Button buttonPressed){
+    public void changeWaterSource(Button buttonPressed) {
         lblHomeWell.setText(buttonPressed.getText());
 
         // Busca el index
@@ -458,6 +458,29 @@ public class BasicUserWaterSourcesController {
             BasicUserController controller = loader.getController();
             controller.setEmail(email);
             controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
+
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void viewMyReports() {
+        // Carga la siguiente ventana
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserReports.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserReportsController controller = loader.getController();
+            controller.setUserFound(userFound);
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)

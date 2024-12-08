@@ -306,7 +306,7 @@
                                     <Insets right="100.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
+                              <JFXButton onMouseClicked="#viewMyReports" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
                            </children>
                         </StackPane>
                      </children>
