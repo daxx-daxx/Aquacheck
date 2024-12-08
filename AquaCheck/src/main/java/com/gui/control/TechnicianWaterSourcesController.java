@@ -24,6 +24,7 @@ public class TechnicianWaterSourcesController {
             // Obtener el controlador de la ventana secundaria
             ProfileSettingsController secondaryController = loader.getController();
             secondaryController.setUserFound(userFound);
+            secondaryController.initializeManually();
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();

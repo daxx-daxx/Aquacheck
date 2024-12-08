@@ -104,9 +104,9 @@ public class ReportsController {
 
         // ================= TABLA =====================================================================
         // Configurar los ComboBox
-        cbStatus.getItems().addAll("Open", "Investigating", "Resolved", "Closed");
-        cbDepartments.getItems().addAll("Water Quality", "Maintenance", "Analysis", "Emergency Response");
-        cbCategories.getItems().addAll("Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Maintenance", "Data Trends", "Sensor Issues", "Contamination Alert");
+        cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Resolved", "Closed");
+        cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
+        cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Maintenance", "Data Trends", "Sensor Issues", "Contamination Alert");
 
         // Configura las columnas de la tabla (s: nombreAtributoReport)
         selectColumn.setCellValueFactory(new PropertyValueFactory<>("selected"));
@@ -131,9 +131,9 @@ public class ReportsController {
 
     @FXML
     public void clearFilters() {
-        cbStatus.setValue(null);
-        cbDepartments.setValue(null);
-        cbCategories.setValue(null);
+        cbStatus.setValue("All Status");
+        cbDepartments.setValue("All Departments");
+        cbCategories.setValue("All Categories");
     }
 
     @FXML
@@ -191,6 +191,7 @@ public class ReportsController {
             // Obtener el controlador de la ventana secundaria
             ProfileSettingsController secondaryController = loader.getController();
             secondaryController.setUserFound(userFound);
+            secondaryController.initializeManually();
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();

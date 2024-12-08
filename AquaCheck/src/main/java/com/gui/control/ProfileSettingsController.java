@@ -2,6 +2,7 @@ package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import model.User;
@@ -34,6 +35,9 @@ public class ProfileSettingsController {
     @FXML
     private TextField txtFieldVisiblePasswordConfirmation;
 
+    @FXML
+    private Label lblResult;
+
     private User userFound;
 
     private boolean eyeOpen = true;
@@ -42,8 +46,20 @@ public class ProfileSettingsController {
     private FontAwesomeIcon eyeIcon;
 
     // Métodos
+    public void initializeManually() {
+        // Pone los TextField's con los datos del usuario actual
+        txtName.setText(userFound.getName());
+        txtSurname.setText(userFound.getSurname());
+        txtEmail.setText(userFound.getEmail());
+        txtPhone.setText(userFound.getPhone());
+
+        // Vacía el Label
+        lblResult.setText("");
+    }
+
     @FXML
-    private void saveChanges() {
+    public void saveChanges() {
+        boolean dataUpdated = false;
         int userIndex = -1;
         String name = txtName.getText();
         String surname = txtSurname.getText();
@@ -73,10 +89,11 @@ public class ProfileSettingsController {
         } while (i < usersList.size());
 
         // Verifica si se cambio de name y lo cambia si es válido
-        if (!name.isEmpty()){
+        if (!name.isEmpty() & !name.equals(userFound.getName())) {
             if (JSonController.noNumbers(name)) {
                 usersList.get(userIndex).setName(name);
                 txtName.getStyleClass().remove("red-border");
+                dataUpdated = true;
             } else {
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtName.getStyleClass().contains("red-border")) {
@@ -86,10 +103,11 @@ public class ProfileSettingsController {
         }
 
         // Verifica si se cambio de surname y lo cambia si es válido
-        if (!surname.isEmpty()){
+        if (!surname.isEmpty() & !surname.equals(userFound.getSurname())) {
             if (JSonController.noNumbers(surname)) {
                 usersList.get(userIndex).setSurname(surname);
                 txtSurname.getStyleClass().remove("red-border");
+                dataUpdated = true;
             } else {
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtSurname.getStyleClass().contains("red-border")) {
@@ -99,10 +117,11 @@ public class ProfileSettingsController {
         }
 
         // Verifica si se cambio de phone y lo cambia si es válido
-        if (!phone.isEmpty()){
+        if (!phone.isEmpty() & !phone.equals(userFound.getPhone())) {
             if (JSonController.onlyNumbers(phone) & phone.length() > 7) {
                 usersList.get(userIndex).setPhone(phone);
                 txtPhone.getStyleClass().remove("red-border");
+                dataUpdated = true;
             } else {
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtPhone.getStyleClass().contains("red-border")) {
@@ -112,7 +131,7 @@ public class ProfileSettingsController {
         }
 
         // Verifica si se cambio de email y lo cambia si es válido
-        if (!email.isEmpty()){
+        if (!email.isEmpty() & !email.equals(userFound.getEmail())) {
             // Condición que comprueba que el email no haya sido utilizado por otro usuario
             boolean emailUsado = false;
                 // Verifica que el email no haya sido usado
@@ -124,7 +143,12 @@ public class ProfileSettingsController {
             if (!emailUsado) {
                 usersList.get(userIndex).setEmail(email);
                 txtEmail.getStyleClass().remove("red-border");
+                dataUpdated = true;
             } else {
+                // Label Resultado
+                lblResult.setText("This email address is currently registered with another account.");
+                lblResult.setStyle("-fx-text-fill: red;");
+
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtEmail.getStyleClass().contains("red-border")) {
                     txtEmail.getStyleClass().add("red-border");
@@ -140,6 +164,7 @@ public class ProfileSettingsController {
                 txtFieldPasswordConfirmation.getStyleClass().remove("red-border");
                 txtFieldVisiblePassword.getStyleClass().remove("red-border");
                 txtFieldVisiblePasswordConfirmation.getStyleClass().remove("red-border");
+                dataUpdated = true;
             } else {
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtFieldPassword.getStyleClass().contains("red-border")) {
@@ -151,8 +176,13 @@ public class ProfileSettingsController {
             }
         }
 
-        // Guardar en el JSON
-        JSonController.vectorToJson(usersList);
+        if (dataUpdated) {
+            // Label Resultado
+            lblResult.setText("Information updated successfully!");
+            lblResult.setStyle("-fx-text-fill: green;");
+            // Guardar en el JSON
+            JSonController.vectorToJson(usersList);
+        }
     }
 
     // Método que se ejecuta al presionar el ícono del ojo (on mouse clicked)

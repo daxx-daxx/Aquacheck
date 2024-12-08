@@ -41,20 +41,21 @@ public class User {
     }
 
     // Getters & Setters
-    public int getId(){return id;}
-    public String getName(){return name;}
-    public String getSurname(){return surname;}
-    public String getEmail(){return email;}
-    public String getPassword(){return password;}
-    public Vector<SensorKit> getOwnedSensorsKits(){return ownedSensorsKits;}
-    public Vector<SensorKit> getVisibleSensorsKits(){return visibleSensorsKits;}
-    public Vector<Invitation> getPendingInvitations(){return pendingInvitations;}
-    public Vector<Report> getReportList(){return reportList;}
-    public String getRole(){return role;}
-    public void setRole(String newRole){this.role = newRole;}
-    public void setName(String newName){this.name = newName;}
-    public void setSurname(String newSurname){this.surname = newSurname;}
-    public void setEmail(String newEmail){this.email = newEmail;}
-    public void setPhone(String newPhone){this.phone = newPhone;}
-    public void setPassword(String newPassword){this.password = newPassword;}
+    public int getId() {return id;}
+    public String getName() {return name;}
+    public String getSurname() {return surname;}
+    public String getPhone() {return phone;}
+    public String getEmail() {return email;}
+    public String getPassword() {return password;}
+    public Vector<SensorKit> getOwnedSensorsKits() {return ownedSensorsKits;}
+    public Vector<SensorKit> getVisibleSensorsKits() {return visibleSensorsKits;}
+    public Vector<Invitation> getPendingInvitations() {return pendingInvitations;}
+    public Vector<Report> getReportList() {return reportList;}
+    public String getRole() {return role;}
+    public void setRole(String newRole) {this.role = newRole;}
+    public void setName(String newName) {this.name = newName;}
+    public void setSurname(String newSurname) {this.surname = newSurname;}
+    public void setEmail(String newEmail) {this.email = newEmail;}
+    public void setPhone(String newPhone) {this.phone = newPhone;}
+    public void setPassword(String newPassword) {this.password = newPassword;}
 }
