@@ -30,7 +30,6 @@ public class CreateReportController {
                 "Turbidity Analysis",
                 "TDS Analysis",
                 "Calibration",
-                "Maintenance",
                 "Data Trends",
                 "Sensor Issues",
                 "Contamination Alert"

@@ -8,10 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
@@ -20,6 +17,7 @@ import model.Report;
 import model.User;
 
 import java.util.Vector;
+import java.util.stream.Collectors;
 
 public class ReportsController {
     // Atributos
@@ -32,6 +30,9 @@ public class ReportsController {
 
     @FXML
     private Button btnClearFilters;
+
+    @FXML
+    private TextField txtFieldSearch;
 
     @FXML
     private StackPane notificationsBell;
@@ -84,7 +85,7 @@ public class ReportsController {
     private ObservableList<Report> data;
 
     // Métodos
-    public void initializeManually(){
+    public void initializeManually() {
         // Encuentra el userFound
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
         userFound = null;
@@ -96,7 +97,7 @@ public class ReportsController {
         }
     }
 
-    public void initialize(){
+    public void initialize() {
         // Cambia el cursor a la mano cuando estas encima de los iconos
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
         configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
@@ -105,8 +106,8 @@ public class ReportsController {
         // ================= TABLA =====================================================================
         // Configurar los ComboBox
         cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Resolved", "Closed");
+        cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Data Trends", "Sensor Issues", "Contamination Alert");
         cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
-        cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Maintenance", "Data Trends", "Sensor Issues", "Contamination Alert");
 
         // Configura las columnas de la tabla (s: nombreAtributoReport)
         selectColumn.setCellValueFactory(new PropertyValueFactory<>("selected"));
@@ -127,13 +128,49 @@ public class ReportsController {
         }
         reportsTable.setItems(data);
         // =============================================================================================
+        // Agregar un Listener a los ComboBox's con una función
+        cbStatus.valueProperty().addListener((observable, oldValue, newValue) -> applyFilters());
+        cbCategories.valueProperty().addListener((observable, oldValue, newValue) -> applyFilters());
+        cbDepartments.valueProperty().addListener((observable, oldValue, newValue) -> applyFilters());
+        // Agregar un listener al TextField de search
+        txtFieldSearch.textProperty().addListener((observable, oldValue, newValue) -> {applyFilters();});
+    }
+
+    private void applyFilters() {
+        String selectedStatus = cbStatus.getValue();
+        String selectedCategory = cbCategories.getValue();
+        String selectedDepartment = cbDepartments.getValue();
+        String searchText = txtFieldSearch.getText().toLowerCase();
+
+        // Crear la lista filtrada a partir de los datos originales
+        ObservableList<Report> filteredData = FXCollections.observableArrayList();
+        for (Report report : data) {
+            // Filtros de Combo Box
+            boolean matchesStatus = selectedStatus == null || selectedStatus.equals("All Status") || report.getStatus().equals(selectedStatus);
+            boolean matchesCategory = selectedCategory == null || selectedCategory.equals("All Categories") || report.getCategory().equals(selectedCategory);
+            boolean matchesDepartment = selectedDepartment == null || selectedDepartment.equals("All Departments") || report.getDepartment().equals(selectedDepartment);
+
+            // Filtros de barra de Búsqueda
+            boolean matchesSearch = report.getName().toLowerCase().contains(searchText);
+
+            if (matchesStatus && matchesCategory && matchesDepartment && matchesSearch) {
+                filteredData.add(report);
+            }
+        }
+
+        // Actualiza la tabla con los datos filtrados
+        reportsTable.setItems(filteredData);
     }
 
     @FXML
     public void clearFilters() {
+        // Combo Box's
         cbStatus.setValue("All Status");
         cbDepartments.setValue("All Departments");
         cbCategories.setValue("All Categories");
+
+        // Search TextField
+        txtFieldSearch.setText("");
     }
 
     @FXML
