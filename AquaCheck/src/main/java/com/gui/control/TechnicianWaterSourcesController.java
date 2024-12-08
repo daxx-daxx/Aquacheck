@@ -1,20 +1,94 @@
 package com.gui.control;
 
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.SensorKit;
 import model.User;
+
+import java.util.Vector;
 
 public class TechnicianWaterSourcesController {
     // Atributos
+    @FXML
+    private Label lblHi;
+
+    @FXML
+    private Label lblHomeWell;
+
+    @FXML
+    private Label phValue;
+
+    @FXML
+    private Label turbidityValue;
+
+    @FXML
+    private Label tdlValue;
+
+    @FXML
+    private Label finalLetter;
+
+    @FXML
+    private StackPane phArc;
+
+    @FXML
+    private StackPane turbidityArc;
+
+    @FXML
+    private StackPane tdlArc;
+
+    @FXML
+    private StackPane totalResult;
+
+    @FXML
+    private Button btnDeleteWaterSource;
+
+    @FXML
+    private StackPane notificationsBell;
+
+    @FXML
+    private FontAwesomeIcon configurationPane;
+
+    @FXML
+    private StackPane profilePane;
+
     private User userFound;
 
     // Métodos
+    public void initializeManually(SensorKit sensorKit) {
+        // Carga el nombre del water source
+        lblHomeWell.setText(sensorKit.getName());
+
+        // Carga los valores del primer water source si es que hay
+        if (!sensorKit.getSensorsValues().isEmpty()) {
+            double[] sensorValues = new double[3];
+            sensorValues[0] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getPhValue();
+            sensorValues[1] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTurbidityValue();
+            sensorValues[2] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTDLValue();
+            SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
+        } else {
+            // No hay valores en el primer sensor kit
+            SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
+        }
+    }
+
+    public void initialize() {
+        // Cambia el cursor a la mano cuando estas encima de los iconos
+        notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
+        configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
+        profilePane.setOnMouseEntered(event -> profilePane.setCursor(Cursor.HAND));
+    }
+
     @FXML
-    public void settings(){
+    private void settings(){
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -43,4 +117,67 @@ public class TechnicianWaterSourcesController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void signOut() {
+        boolean clickedBtn = false;
+        // Carga la ventana interna - secundaria
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/signOut.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            SignOutController secondaryController = loader.getController();
+            secondaryController.setUserName(userFound.getName());
+            secondaryController.initializeManually();
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Sign Out");
+            newStage.setScene(new Scene(root));
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Obtener el valor del TextField de la ventana secundaria
+            clickedBtn = secondaryController.getClickedBtn();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnDeleteWaterSource);}
+    }
+
+    @FXML
+    public void viewReports() {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/reports.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            ReportsController secondaryController = loader.getController();
+            secondaryController.setEmail(userFound.getEmail());
+            secondaryController.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnDeleteWaterSource.getScene().getWindow();
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Technician User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método que a base de userFound encuentra tu nombre
+    public void hiJohn(){
+        String name = userFound.getName();
+        lblHi.setText("Hi, " + name);
+    }
+
+    // Getters & Setters
+    public void setUserFound(User newUserFound) {userFound = newUserFound;}
 }

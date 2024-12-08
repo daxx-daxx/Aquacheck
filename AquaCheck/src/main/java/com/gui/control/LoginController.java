@@ -212,7 +212,7 @@ public class LoginController {
                             // Obtener la ventana actual (Stage)
                             Stage stage = (Stage) btnContinue.getScene().getWindow();
                             // Start fade-out transition
-                            JSonController.createTransition(stage, "AquaCheck - Tech User", root).play();
+                            JSonController.createTransition(stage, "AquaCheck - Technician User", root).play();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();

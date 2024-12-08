@@ -14,6 +14,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Report;
+import model.SensorKit;
 import model.User;
 
 import java.util.Vector;
@@ -245,6 +246,59 @@ public class ReportsController {
             //clickedBtn = secondaryController.getClickedBtn();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void viewWaterSources() {
+        int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
+
+        // Verifica si hay una fila seleccionada
+        if (selectedIndex >= 0) {
+            // Busca el objeto SensorKit
+            SensorKit sensorKit = null;
+            int userIndex = -1;
+            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+            int i = 0;
+            do {
+                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {
+                    userIndex = i;
+                    break;
+                }
+                i++;
+            } while (i < usersList.size());
+            i = 0;
+            do {
+                if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(data.get(selectedIndex).getSensorKitReported())) {
+                    sensorKit = usersList.get(userIndex).getOwnedSensorsKits().get(i);
+                    break;
+                }
+                i++;
+            } while (i < usersList.get(userIndex).getOwnedSensorsKits().size());
+
+            // Carga la siguiente ventana
+            try {
+                // Cargar el contenido de la nueva ventana desde el archivo FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/technicianWaterSources.fxml"));
+                Parent root = loader.load();
+
+                // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                TechnicianWaterSourcesController secondaryController = loader.getController();
+                secondaryController.setUserFound(userFound);
+                secondaryController.hiJohn();
+                secondaryController.initializeManually(sensorKit);
+
+                // Obtener la ventana actual (Stage)
+                Stage stage = (Stage) btnClearFilters.getScene().getWindow();
+
+                // Start fade-out transition
+                JSonController.createTransition(stage, "AquaCheck - Technician User", root).play();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        else {
+            System.out.println("No has seleccionado una fila ventana OK");
         }
     }
 
