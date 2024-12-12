@@ -145,32 +145,27 @@
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
                   </TableView>
                   <HBox fx:id="footer" alignment="CENTER" styleClass="container" stylesheets="@../../../css/resport.css" VBox.vgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" stylesheets="@../../../css/resport.css" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Show 1 to 10 of 20 results" />
+                              <Label text="x reports" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="btnDeleteSelected" onAction="#deleteRow" styleClass="buttonDelete" text="Delete Selected" />
-                           </children>
-                           <HBox.margin>
-                              <Insets left="215.0" />
-                           </HBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="120.0" spacing="20.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Button text="«" />
-                              <Button text="1" />
-                              <Button text="2" />
-                              <Button disable="true" text="..." />
-                              <Button text="11" />
-                              <Button text="»" />
+                              <Button fx:id="btnDeleteSelected" onAction="#deleteRow" styleClass="buttonDelete" text="Close Case">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="WHITE" glyphName="ARCHIVE" scaleX="1.2" scaleY="1.2" scaleZ="1.2" translateX="-2.0" />
+                                 </graphic>
+                              </Button>
                            </children>
                         </HBox>
+                        <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="55.0" HBox.hgrow="ALWAYS" />
                      </children>
                      <padding>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
