@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import model.SensorKit;
 import model.User;
 
+import java.io.IOException;
 import java.util.Vector;
 
 public class VisitorUserController {
@@ -145,7 +146,7 @@ public class VisitorUserController {
         else {notifications.setVisible(false);}
     }
 
-    public void initialize(){
+    public void initialize() {
         // Cambia el cursor a la mano cuando estas encima de los iconos
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
         configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
@@ -154,7 +155,7 @@ public class VisitorUserController {
     }
 
     @FXML
-    public void changeWaterSource(Button buttonPressed){
+    public void changeWaterSource(Button buttonPressed) {
         lblHomeWell.setText(buttonPressed.getText());
 
         // Busca el index
@@ -260,7 +261,7 @@ public class VisitorUserController {
     }
 
     @FXML
-    public void leaveWaterSource(){
+    public void leaveWaterSource() {
         boolean remove;
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -352,7 +353,7 @@ public class VisitorUserController {
     }
 
     @FXML
-    public void notifications(){
+    public void notifications() {
         boolean accepted = false;
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -416,7 +417,7 @@ public class VisitorUserController {
     }
 
     @FXML
-    public void settings(){
+    public void settings() {
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -446,8 +447,47 @@ public class VisitorUserController {
         }
     }
 
+    @FXML
+    private void sensorKitBought() {
+        // Actualiza la base de datos cambiándole el rol de visitorUser a basicUser
+        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+
+        // Busca el index del usuario
+        int i = 0;
+        do {
+            if (usersList.get(i).getId() == userFound.getId()) {break;}
+            i++;
+        } while (i < usersList.size());
+
+        usersList.get(i).setRole("basicUser");
+
+        JSonController.vectorToJson(usersList);
+
+        // Carga la ventana de Basic User
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserController controller = loader.getController();
+            controller.setEmail(email);
+            controller.hiJohn();
+            controller.initializeManually();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Método que a base de tu email encuentra tu nombre
-    public void hiJohn(){
+    public void hiJohn() {
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
         userFound = null;
 
