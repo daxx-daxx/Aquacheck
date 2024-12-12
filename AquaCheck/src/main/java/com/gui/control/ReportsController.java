@@ -48,7 +48,7 @@ public class ReportsController {
     private TableView<Report> reportsTable;
 
     @FXML
-    private TableColumn<Report, Boolean> selectColumn;
+    private TableColumn<Report, String> visualizeColumn;
 
     @FXML
     private TableColumn<Report, String> nameColumn;
@@ -83,6 +83,9 @@ public class ReportsController {
     @FXML
     private ComboBox<String> cbDepartments;
 
+    @FXML
+    private Label lblnReports;
+
     private ObservableList<Report> data;
 
     // Métodos
@@ -110,8 +113,28 @@ public class ReportsController {
         cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Data Trends", "Sensor Issues", "Contamination Alert");
         cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
 
-        // Configura las columnas de la tabla (s: nombreAtributoReport)
-        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selected"));
+        // Configura las columna de la tabla (s: nombreAtributoReport)
+        visualizeColumn.setCellFactory(col -> new TableCell<Report, String>() {
+            private final Hyperlink hyperlink = new Hyperlink("View");
+
+            {
+                // Estilo al texto
+                hyperlink.setStyle("-fx-text-fill: gray;");
+
+                hyperlink.setOnAction(event -> {
+                    int rowIndex = getIndex();
+                    viewWaterSources(rowIndex);
+                });
+            }
+
+            // Función que maneja el cambio visual de la celda en función de su valor y estado
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : hyperlink);
+            }
+        });
+        visualizeColumn.setMaxWidth(1800);  // Ancho máximo en Px
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         sensorkitColumn.setCellValueFactory(new PropertyValueFactory<>("sensorKitReported"));
         userIdColumn.setCellValueFactory(new PropertyValueFactory<>("userId"));
@@ -128,6 +151,10 @@ public class ReportsController {
             data.addAll(usersList.get(i).getReportList());
         }
         reportsTable.setItems(data);
+
+        // Actualiza el Label de cuantas filas hay o reportes
+        if (data.size() == 1) {lblnReports.setText(data.size() + " Report");}
+        else {lblnReports.setText(data.size() + " Reports");}
         // =============================================================================================
         // Agregar un Listener a los ComboBox's con una función
         cbStatus.valueProperty().addListener((observable, oldValue, newValue) -> applyFilters());
@@ -175,13 +202,35 @@ public class ReportsController {
     }
 
     @FXML
-    public void deleteRow() {
+    public void changeStatus() {
         int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
 
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {
-            data.remove(selectedIndex);
-            reportsTable.setItems(data);
+            // Muestra en la tabla
+            data.get(selectedIndex).setStatus("Closed");
+            reportsTable.refresh();                     // Refresca la tabla para mostrar los cambios
+
+            // Actualiza el Json con el report con estado 'closed'
+            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+
+            // Encuentra el index del usuario que realizó el Report
+            int i = 0;
+            do {
+                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
+                i++;
+            } while (i < usersList.size());
+
+            // Encuentra el index del Report para modificar su status
+            int j = 0;
+            do {
+                if (usersList.get(i).getReportList().get(j).getId() == data.get(selectedIndex).getId()){break;}
+                j++;
+            } while (j < usersList.get(i).getReportList().size());
+
+            usersList.get(i).getReportList().get(j).setStatus("Closed");
+
+            JSonController.vectorToJson(usersList);
         }
     }
 
@@ -250,8 +299,8 @@ public class ReportsController {
     }
 
     @FXML
-    public void viewWaterSources() {
-        int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
+    public void viewWaterSources(int selectedIndex) {
+        //int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
 
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {

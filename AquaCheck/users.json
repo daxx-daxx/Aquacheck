@@ -83,8 +83,7 @@
         "timestamp": "Dec 8, 2024, 12:44:32 AM",
         "department": "Maintenance",
         "category": "Calibration",
-        "note": "Help!",
-        "selected": false
+        "note": "Help!"
       }
     ]
   },
@@ -140,8 +139,7 @@
         "timestamp": "Dec 8, 2024, 12:45:56 AM",
         "department": "Emergency Response",
         "category": "Contamination Alert",
-        "note": "I need somebody\n(Help) not just anybody\n(Help) you know I need someone, help",
-        "selected": false
+        "note": "I need somebody\n(Help) not just anybody\n(Help) you know I need someone, help"
       }
     ]
   },

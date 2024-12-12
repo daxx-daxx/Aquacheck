@@ -52,16 +52,6 @@
                   </HBox>
                   <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
                      <children>
-                        <StackPane layoutX="35.0" layoutY="10.0" prefHeight="39.0" prefWidth="149.0" stylesheets="@../../../css/header.css">
-                           <children>
-                              <FontAwesomeIcon glyphName="TINT" styleClass="fa-icon">
-                                 <StackPane.margin>
-                                    <Insets right="115.0" />
-                                 </StackPane.margin>
-                              </FontAwesomeIcon>
-                              <JFXButton onMouseClicked="#viewWaterSources" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="Water Sources" />
-                           </children>
-                        </StackPane>
                         <StackPane layoutX="137.0" layoutY="10.0" prefHeight="39.0" prefWidth="149.0" stylesheets="@../../../css/header.css">
                            <children>
                               <FontAwesomeIcon glyphName="FLAG" styleClass="fa-icon-selected">
@@ -132,7 +122,7 @@
                   </HBox>
                   <TableView fx:id="reportsTable" prefHeight="540.0" prefWidth="1024.0" styleClass="container" stylesheets="@../../../css/resport.css" VBox.vgrow="ALWAYS">
                      <columns>
-                        <TableColumn fx:id="selectColumn" prefWidth="50.0" text="✔" />
+                        <TableColumn fx:id="visualizeColumn" prefWidth="50.0" text="👁" />
                         <TableColumn fx:id="nameColumn" prefWidth="180.0" text="Report Name" />
                         <TableColumn fx:id="sensorkitColumn" prefWidth="180.0" text="Sensor Kit" />
                         <TableColumn fx:id="userIdColumn" prefWidth="100.0" text="User ID" />
@@ -153,12 +143,12 @@
                      <children>
                         <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="x reports" />
+                              <Label fx:id="lblnReports" text="x reports" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="btnDeleteSelected" onAction="#deleteRow" styleClass="buttonDelete" text="Close Case">
+                              <Button fx:id="btnDeleteSelected" onAction="#changeStatus" styleClass="buttonDelete" text="Close Case">
                                  <graphic>
                                     <FontAwesomeIcon fill="WHITE" glyphName="ARCHIVE" scaleX="1.2" scaleY="1.2" scaleZ="1.2" translateX="-2.0" />
                                  </graphic>

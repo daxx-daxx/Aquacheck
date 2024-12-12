@@ -23,8 +23,6 @@ public class Report {
 
     private final String note;
 
-    private Boolean selected;
-
     // Métodos
     // Constructor
     public Report(int id, String name, String sensorKitReported, int userId, String status, String department, String category, String note){
@@ -37,7 +35,6 @@ public class Report {
         this.department = department;
         this.category = category;
         this.note = note;
-        this.selected = (false);
     }
 
     // Getters & Setters
@@ -50,7 +47,6 @@ public class Report {
     public String getDepartment() {return department;}
     public String getCategory() {return category;}
     public String getNote() {return note;}
-    public boolean getSelected() {return selected;}
 
-    public void setSelected(boolean newSelected) {this.selected = newSelected;}
+    public void setStatus(String newStatus) {this.status = newStatus;}
 }

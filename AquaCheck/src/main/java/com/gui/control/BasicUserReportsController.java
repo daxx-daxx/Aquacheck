@@ -45,9 +45,6 @@ public class BasicUserReportsController {
     private TableView<Report> reportsTable;
 
     @FXML
-    private TableColumn<Report, Boolean> selectColumn;
-
-    @FXML
     private TableColumn<Report, String> nameColumn;
 
     @FXML
@@ -77,6 +74,9 @@ public class BasicUserReportsController {
     @FXML
     private ComboBox<String> cbDepartments;
 
+    @FXML
+    private Label lblnReports;
+
     private ObservableList<Report> data;
 
     private User userFound;
@@ -103,7 +103,6 @@ public class BasicUserReportsController {
         cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
 
         // Configura las columnas de la tabla (s: nombreAtributoReport)
-        selectColumn.setCellValueFactory(new PropertyValueFactory<>("selected"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         sensorkitColumn.setCellValueFactory(new PropertyValueFactory<>("sensorKitReported"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -117,6 +116,10 @@ public class BasicUserReportsController {
         data.addAll(userFound.getReportList());
 
         reportsTable.setItems(data);
+
+        // Actualiza el Label de cuantas filas hay o reportes
+        if (data.size() == 1) {lblnReports.setText(data.size() + " Report");}
+        else {lblnReports.setText(data.size() + " Reports");}
         // =============================================================================================
         // Agregar un Listener a los ComboBox's con una función
         cbStatus.valueProperty().addListener((observable, oldValue, newValue) -> applyFilters());
@@ -178,6 +181,10 @@ public class BasicUserReportsController {
         if (selectedIndex >= 0) {
             data.remove(selectedIndex);
             reportsTable.setItems(data);
+
+            // Actualiza el Label de cuantas filas hay o reportes
+            if (data.size() == 1) {lblnReports.setText(data.size() + " Report");}
+            else {lblnReports.setText(data.size() + " Reports");}
 
             // Actualiza el Json sin el report borrado
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
