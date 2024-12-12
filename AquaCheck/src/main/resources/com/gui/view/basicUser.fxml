@@ -79,6 +79,11 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
+                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="History Toggle" StackPane.alignment="CENTER_RIGHT">
+                           <StackPane.margin>
+                              <Insets right="307.5" />
+                           </StackPane.margin>
+                        </Button>
                      </children>
                   </StackPane>
                   <HBox alignment="CENTER" prefHeight="157.0" prefWidth="703.0" spacing="75.0" VBox.vgrow="ALWAYS">
