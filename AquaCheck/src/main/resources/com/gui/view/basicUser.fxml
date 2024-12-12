@@ -79,9 +79,9 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="History Toggle" StackPane.alignment="CENTER_RIGHT">
+                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="History Toggle" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
-                              <Insets right="307.5" />
+                              <Insets left="75.0" />
                            </StackPane.margin>
                         </Button>
                      </children>
