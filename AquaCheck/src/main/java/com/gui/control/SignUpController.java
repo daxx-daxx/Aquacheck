@@ -1,22 +1,16 @@
 package com.gui.control;
 
-import com.jfoenix.controls.JFXButton;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import com.google.gson.Gson;
 import java.util.Vector;
 
 import model.User;
@@ -62,6 +56,18 @@ public class SignUpController {
     @FXML
     private FontAwesomeIcon eyeIcon;
 
+    @FXML
+    private HBox passwordStrengthBox;
+
+    @FXML
+    private Rectangle bar1;
+
+    @FXML
+    private Rectangle bar2;
+
+    @FXML
+    private Rectangle bar3;
+
     private boolean eyeOpen = true;
 
     // Métodos
@@ -92,6 +98,7 @@ public class SignUpController {
         txtFieldPassword.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
+            updatePasswordStrength(newValue);
         });
         // Agregar un listener al txtFieldPasswordConfirmation
         txtFieldPasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -102,6 +109,7 @@ public class SignUpController {
         txtFieldVisiblePassword.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
+            updatePasswordStrength(newValue);
         });
         // Agregar un listener al txtFieldVisiblePasswordConfirmation
         txtFieldVisiblePasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -275,5 +283,37 @@ public class SignUpController {
             eyeIcon.setGlyphName("EYE");
             eyeOpen = true;
         }
+    }
+
+    private void updatePasswordStrength(String password) {
+        passwordStrengthBox.setVisible(true);
+        int strength = calculatePasswordStrength(password);
+
+        // Color por default: roojo
+        bar1.setFill(javafx.scene.paint.Color.RED);
+        bar2.setVisible(false);
+        bar3.setVisible(false);
+
+        // Actyaliza los colores basado en el nivel de 'strength'
+        if (strength == 1) {
+            bar1.setFill(javafx.scene.paint.Color.YELLOW);
+            bar2.setFill(javafx.scene.paint.Color.YELLOW);
+            bar2.setVisible(true);
+        } else if (strength == 2) {
+            bar1.setFill(javafx.scene.paint.Color.GREEN);
+            bar2.setFill(javafx.scene.paint.Color.GREEN);
+            bar3.setFill(javafx.scene.paint.Color.GREEN);
+            bar2.setVisible(true);
+            bar3.setVisible(true);
+        }
+    }
+
+    private int calculatePasswordStrength(String password) {
+        int strength = 0;
+        // Mínimo 8 caracteres
+        if (password.length() >= 8) strength++;
+        // Chequea si contiene algún caracter especial
+        if (password.matches(".*[!¡¿?@#$€%^&*♥()\\[\\]].*")) strength++;
+        return strength;
     }
 }

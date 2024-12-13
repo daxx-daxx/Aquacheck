@@ -39,6 +39,9 @@ public class LoginController {
     private Button btnSignUp;
 
     @FXML
+    private Button btnForgotPswd;
+
+    @FXML
     private ImageView octopusEmail;
 
     @FXML
@@ -88,33 +91,46 @@ public class LoginController {
         // Deshabilita los TextFiels y Habilita el Label Contador
         btnContinue.setDisable(true);
         lblCounter.setVisible(true);
+        txtFieldVisiblePassword.setDisable(true);
+        btnSignUp.setDisable(true);
+        btnForgotPswd.setDisable(true);
 
         txtFieldEmail.setEditable(false);
         txtFieldPassword.setEditable(false);
 
         // Agrega un minuto al contador
-        waitTime += 60;
-        new Thread(() -> {
-            for (int i = waitTime; i >= 0; i--) {
-                int seconds = i; // Variable final para usar en la lambda
-                Platform.runLater(() -> lblCounter.setText(seconds + "s")); // Actualizar en el hilo JavaFX
-                try {
-                    Thread.sleep(1000); // Pausa de 1 segundo
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-            // Reactiva los TextFields después de los 60s y Deshabilita el Label Contador
-            Platform.runLater(() -> {
-                btnContinue.setDisable(false);
-                lblCounter.setVisible(false);
+        if (waitTime == 0) {waitTime += 60;}          // Intento 01 - 1m
+        else if (waitTime == 60) {waitTime += 120;}   // Intento 02 - 3m
+        else if (waitTime == 180) {waitTime = -1;}    // Intento 03 - For ever & ever
 
-                txtFieldEmail.setEditable(true);
-                txtFieldPassword.setEditable(true);
-            });
-        }).start();
-        // Restaura los 3 intentos
-        errorsCounter = 0;
+        if (waitTime != -1) {
+            new Thread(() -> {
+                for (int i = waitTime; i >= 0; i--) {
+                    int seconds = i; // Variable final para usar en la lambda
+                    Platform.runLater(() -> lblCounter.setText(seconds + "s")); // Actualizar en el hilo JavaFX
+                    try {
+                        Thread.sleep(1000); // Pausa de 1 segundo
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                // Reactiva los TextFields después de los 60s y Deshabilita el Label Contador
+                Platform.runLater(() -> {
+                    btnContinue.setDisable(false);
+                    lblCounter.setVisible(false);
+                    txtFieldVisiblePassword.setDisable(false);
+                    btnSignUp.setDisable(false);
+                    btnForgotPswd.setDisable(false);
+
+                    txtFieldEmail.setEditable(true);
+                    txtFieldPassword.setEditable(true);
+                });
+            }).start();
+            // Restaura los 3 intentos
+            errorsCounter = 0;
+        } else {
+            lblCounter.setText("Too many attempts. You are now permanently locked out. Contact administrator.");
+        }
     }
 
     // Método que se ejecuta al presionar el botón de 'Continue'
@@ -132,7 +148,7 @@ public class LoginController {
         if (email.isEmpty() || password.isEmpty()) {
             // Maneja los errores
             errorsCounter++;
-            if (errorsCounter == 3){errorPause();}
+            if (errorsCounter == 3) {errorPause();}
             else {lblCounter.setVisible(true);lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");}
             // Poner contorno rojo
             txtFieldEmail.getStyleClass().add("red-border");
