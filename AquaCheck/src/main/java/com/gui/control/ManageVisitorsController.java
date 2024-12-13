@@ -28,6 +28,8 @@ public class ManageVisitorsController {
 
     private BasicUserController ba;
 
+    private BasicUserHistoryController ba2;
+
     // Métodos
     public void addVisitorToVBox(Vector<String> emails){
         if (emails != null) {
@@ -106,14 +108,21 @@ public class ManageVisitorsController {
         currentStage.close();
 
         // Hilo principal (Código que afecta a la UI)
-        Platform.runLater(() -> {
-            ba.addVisitor();
-        });
+        if (ba != null) {
+            Platform.runLater(() -> {
+                ba.addVisitor();
+            });
+        } else if (ba2 != null) {
+            Platform.runLater(() -> {
+                ba2.addVisitor();
+            });
+        }
     }
 
     // Getters & Setters
     public void setSensorKit(SensorKit newSensorKit){sensorKit = newSensorKit;}
     public void setUserFound(User newUser){userFound = newUser;}
     public void setBasicUserController(BasicUserController b){ba = b;}
+    public void setBasicUserHistoryController(BasicUserHistoryController b){ba2 = b;}
     public SensorKit getSensorKit(){return sensorKit;}
 }

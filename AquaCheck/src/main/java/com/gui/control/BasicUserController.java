@@ -178,7 +178,6 @@ public class BasicUserController {
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
         configurationPane.setOnMouseEntered(event -> configurationPane.setCursor(Cursor.HAND));
         profilePane.setOnMouseEntered(event -> profilePane.setCursor(Cursor.HAND));
-        //configurationPane.setOnMouseExited(event -> configurationPane.setCursor(Cursor.DEFAULT));
     }
 
     @FXML
@@ -691,9 +690,9 @@ public class BasicUserController {
             Parent root = loader.load();
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-            BasicUserReportsController controller = loader.getController();
-            controller.setUserFound(userFound);
-            controller.initializeManually();
+            BasicUserReportsController secondaryController = loader.getController();
+            secondaryController.setUserFound(userFound);
+            secondaryController.initializeManually();
 
             // Obtener la ventana actual (Stage)
             Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
@@ -793,6 +792,44 @@ public class BasicUserController {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    @FXML
+    private void viewHistoryYesterday() {
+        if (!btnsWaterSources.getChildren().isEmpty()) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("Yesterday", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    private void viewHistory(String timeInterval, Button btnPressed) {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserHistory.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserHistoryController secondaryController = loader.getController();
+            secondaryController.setTimeInterval(timeInterval);
+            secondaryController.setEmail(email);
+            secondaryController.hiJohn();
+            secondaryController.changeWaterSource(btnPressed);
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+        e.printStackTrace();
         }
     }
 
