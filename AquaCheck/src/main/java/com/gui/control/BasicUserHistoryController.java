@@ -1,25 +1,22 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 
-import java.util.Objects;
 import java.util.Vector;
 
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.*;
@@ -58,6 +55,18 @@ public class BasicUserHistoryController {
     @FXML
     private Label notificationsNumber;
 
+    @FXML
+    private StackPane phArc;
+
+    @FXML
+    private StackPane turbidityArc;
+
+    @FXML
+    private StackPane tdlArc;
+
+    @FXML
+    private StackPane totalResult;
+
     private User userFound;     // Se le asigna en el hiJohn
 
     private Vector<String> visitorsEmails;
@@ -66,88 +75,6 @@ public class BasicUserHistoryController {
 
     // Métodos
     // Método que se ejecuta al iniciar
-    public void initializeManually() {
-        // Si no hay ningún water source
-        if (userFound.getOwnedSensorsKits().isEmpty()) {
-            lblHomeWell.setText("No Sensor Kit Added");
-        } else {
-            // Botones de Water Sources
-            if (!userFound.getOwnedSensorsKits().isEmpty()) {
-                for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
-                    // Agrega Botones
-                    Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
-                    // Dar estilo a los botones (Activo - No Activo)
-                    if (i == 0) {
-                        button.getStyleClass().add("waterSourceButtonActive");
-                    } else {
-                        button.getStyleClass().add("waterSourceButton");
-                    }
-
-                    button.setOnAction(event -> {
-                        // Carga la siguiente ventana
-                        try {
-                            // Cargar el contenido de la nueva ventana desde el archivo FXML
-                            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserHistory.fxml"));
-                            Parent root = loader.load();
-
-                            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-                            BasicUserHistoryController secondaryController = loader.getController();
-                            secondaryController.setTimeInterval(timeInterval);
-                            secondaryController.setEmail(email);
-                            secondaryController.hiJohn();
-                            secondaryController.changeWaterSource(button);
-
-
-                            // Obtener la ventana actual (Stage)
-                            Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
-
-                            // Start fade-out transition
-                            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-                    });
-                    // Agregar el botón al HBox
-                    btnsWaterSources.getChildren().add(button);
-                }
-            }
-            // Carga el nombre del primer water source
-            lblHomeWell.setText(userFound.getOwnedSensorsKits().get(0).getName());
-
-            // Carga los gráficos lineales
-            //
-            //
-            //
-            //
-            //
-
-            // Inicializa los emails de visitantes
-            visitorsEmails = new Vector<>();
-            // Añade los visitantes al vector - mira en que Sensor Kit estas
-            SensorKit thisSensorKit = null;
-            for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
-                if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                    thisSensorKit = userFound.getOwnedSensorsKits().get(i);
-                }
-            }
-            if (!thisSensorKit.getUsersEmailWithVisibleAcces().isEmpty()) {
-                visitorsEmails = thisSensorKit.getUsersEmailWithVisibleAcces();
-            }
-        }
-        // Carga el número de notificaciones
-        if (!userFound.getPendingInvitations().isEmpty()) {
-            notifications.setVisible(true);
-            // Mira si tiene menos de 10 notificaciones
-            if (userFound.getPendingInvitations().size() < 10) {
-                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
-            } else {
-                notificationsNumber.setText("9+");
-            }
-        } else {
-            notifications.setVisible(false);
-        }
-    }
-
     public void initialize() {
         // Cambia el cursor a la mano cuando estas encima de los iconos
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
@@ -155,6 +82,71 @@ public class BasicUserHistoryController {
         profilePane.setOnMouseEntered(event -> profilePane.setCursor(Cursor.HAND));
     }
 
+    private LineChart<Number, Number> drawLinealGraph(String whatImDrawing) {
+        // Ejes del gráfico
+        NumberAxis xAxis = new NumberAxis(1, 100, 1);
+        NumberAxis yAxis = null;
+
+        if (whatImDrawing.equals("ph")) {
+            yAxis = new NumberAxis(1, 14, 1);       // Rango del 1 a 14 e incremento de 1
+            yAxis.setLabel("Ph Values");
+        }
+        else if (whatImDrawing.equals("turbidity")) {
+            yAxis = new NumberAxis(0, 5, 1);
+            yAxis.setLabel("Turbidity Values");
+        }
+        else if (whatImDrawing.equals("tdl")) {
+            yAxis = new NumberAxis(0, 1200, 100);
+            yAxis.setLabel("TDL Values");
+        }
+        else {
+            yAxis = new NumberAxis(0, 100, 10);
+        }
+
+        // Ocultar la línea del eje X y los valores
+        xAxis.setTickLabelsVisible(false);      // Ocultar valores del eje X
+        xAxis.setTickMarkVisible(false);        // Ocultar las marcas del eje X
+        xAxis.setOpacity(0);                    // Hacer el eje X invisible
+
+        // Crear el gráfico
+        LineChart<Number, Number> lineChart = new LineChart<>(xAxis, yAxis);
+        //lineChart.setTitle("Lineal Graph");
+
+        // Quitar el fondo del gráfico
+        lineChart.setStyle("-fx-background-color: transparent;");
+        lineChart.lookup(".chart-plot-background").setStyle("-fx-background-color: transparent;");   // Fondo del área de ploteo
+        lineChart.setHorizontalGridLinesVisible(false);                                                 // Quitar líneas de cuadrícula horizontal
+        lineChart.setVerticalGridLinesVisible(false);                                                   // Quitar líneas de cuadrícula vertical
+
+        // Serie de datos
+        XYChart.Series<Number, Number> series = new XYChart.Series<>();
+        series.setName("Datos");
+
+        // Agregar datos a la serie
+        for (int i = 1; i <= 100; i++) {
+            series.getData().add(new XYChart.Data<>(i, Math.floor(Math.random() * 14) + 1));
+        }
+
+        // Cambiar el color de la línea
+        Platform.runLater(() -> {
+            lineChart.lookup(".series0").setStyle("-fx-stroke: gray; -fx-stroke-width: 3px;");
+        });
+
+        // Listener para esperar la creación de nodos
+        series.getData().forEach(data -> {
+            data.nodeProperty().addListener((observable, oldValue, newValue) -> {
+                if (newValue != null) {
+                    // Oculta el nodo del punto (círculos)
+                    newValue.setVisible(false);
+                }
+            });
+        });
+
+        // Agregar la serie al gráfico
+        lineChart.getData().add(series);
+
+        return lineChart;
+    }
     @FXML
     public void addWaterSource() {
         // Revisa que tengas menos de 5 water sources, si tienes menos entra en el if
@@ -429,7 +421,7 @@ public class BasicUserHistoryController {
         } while (index < userFound.getOwnedSensorsKits().size());
 
         // Botones de Water Sources
-        if (userFound.getOwnedSensorsKits().size() > 0) {
+        if (!userFound.getOwnedSensorsKits().isEmpty()) {
             for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                 // Agrega Botones
                 Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
@@ -468,6 +460,12 @@ public class BasicUserHistoryController {
                 btnsWaterSources.getChildren().add(button);
             }
         }
+
+        // Carga los gráficos lineales
+        phArc.getChildren().add(drawLinealGraph("ph"));
+        turbidityArc.getChildren().add(drawLinealGraph("turbidity"));
+        tdlArc.getChildren().add(drawLinealGraph("tdl"));
+        totalResult.getChildren().add(drawLinealGraph("finalResult"));
 
         // Inicializa los emails de visitantes
         visitorsEmails = new Vector<>();

@@ -98,7 +98,13 @@ public class SignUpController {
         txtFieldPassword.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
-            updatePasswordStrength(newValue);
+
+            if (!newValue.isEmpty()) {
+                passwordStrengthBox.setVisible(true);
+                updatePasswordStrength(newValue);
+            } else {
+                passwordStrengthBox.setVisible(false);
+            }
         });
         // Agregar un listener al txtFieldPasswordConfirmation
         txtFieldPasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -109,7 +115,13 @@ public class SignUpController {
         txtFieldVisiblePassword.textProperty().addListener((observable, oldValue, newValue) -> {
             octopusEmail.setVisible(false);
             octopusPassword.setVisible(true);
-            updatePasswordStrength(newValue);
+
+            if (!newValue.isEmpty()) {
+                passwordStrengthBox.setVisible(true);
+                updatePasswordStrength(newValue);
+            } else {
+                passwordStrengthBox.setVisible(false);
+            }
         });
         // Agregar un listener al txtFieldVisiblePasswordConfirmation
         txtFieldVisiblePasswordConfirmation.textProperty().addListener((observable, oldValue, newValue) -> {

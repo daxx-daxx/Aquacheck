@@ -1,9 +1,7 @@
 package com.gui.control;
 
-import com.jfoenix.controls.JFXButton;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
-import javafx.beans.binding.Bindings;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -11,17 +9,12 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import com.google.gson.Gson;
 import java.util.Vector;
-import java.util.Properties;
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 
+import javafx.util.Duration;
 import model.User;
 
 public class LoginController {
@@ -154,6 +147,7 @@ public class LoginController {
             txtFieldEmail.getStyleClass().add("red-border");
             txtFieldPassword.getStyleClass().add("red-border");
             txtFieldVisiblePassword.getStyleClass().add("red-border");
+            shakeForm();
         } else {
             // Pasa el Json a un Vector
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
@@ -172,6 +166,7 @@ public class LoginController {
                 txtFieldEmail.getStyleClass().add("red-border");
                 txtFieldPassword.getStyleClass().add("red-border");
                 txtFieldVisiblePassword.getStyleClass().add("red-border");
+                shakeForm();
             }
             // Si se encontró el email, verificar si es su contraseña
             else {
@@ -237,12 +232,16 @@ public class LoginController {
                 else {
                     // Maneja los errores
                     errorsCounter++;
-                    if (errorsCounter == 3){errorPause();}
-                    else {lblCounter.setVisible(true);lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");}
+                    if (errorsCounter == 3) {errorPause();}
+                    else {
+                        lblCounter.setVisible(true);
+                        lblCounter.setText("Incorrect Credentials " +  (3 - errorsCounter) + " Attempts Left");
+                    }
                     // Poner contorno rojo
                     txtFieldEmail.getStyleClass().add("red-border");
                     txtFieldPassword.getStyleClass().add("red-border");
                     txtFieldVisiblePassword.getStyleClass().add("red-border");
+                    shakeForm();
                 }
             }
         }
@@ -270,6 +269,16 @@ public class LoginController {
     @FXML
     public void privacyPolicy() {
         JSonController.openLink("https://sites.google.com/view/aquacheck-privacy-policy/inicio");
+    }
+
+    // Método para añadir el efecto de sacudida
+    private void shakeForm() {
+        TranslateTransition transition = new TranslateTransition(Duration.millis(50), txtFieldPassword.getParent());
+        transition.setFromX(0);
+        transition.setByX(10);
+        transition.setCycleCount(6);
+        transition.setAutoReverse(true);
+        transition.play();
     }
 
     // Método que se ejecuta al presionar el ícono del ojo (on mouse clicked)
