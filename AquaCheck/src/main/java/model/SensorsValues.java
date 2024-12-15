@@ -23,4 +23,5 @@ public class SensorsValues {
     public double getPhValue() {return phValue;}
     public double getTurbidityValue() {return turbidityValue;}
     public double getTDLValue() {return tdlValue;}
+    public Timestamp getTimestamp() {return timestamp;}
 }

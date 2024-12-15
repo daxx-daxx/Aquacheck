@@ -148,12 +148,12 @@
                         </HBox>
                         <HBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Button fx:id="btnDeleteSelected" onAction="#changeStatus" styleClass="buttonInvestigate" text="Investigate Case">
+                              <Button fx:id="btnInvestigatingCase" onAction="#changeStatus2" styleClass="buttonInvestigate" text="Investigate Case">
                                  <graphic>
                                     <FontAwesomeIcon fill="WHITE" glyphName="SEARCH" scaleX="1.2" scaleY="1.2" scaleZ="1.2" translateX="-2.0" />
                                  </graphic>
                               </Button>
-                              <Button fx:id="btnDeleteSelected1" onAction="#changeStatus" styleClass="buttonDelete" text="Close Case">
+                              <Button fx:id="btnCloseCase" onAction="#changeStatus" styleClass="buttonDelete" text="Close Case">
                                  <graphic>
                                     <FontAwesomeIcon fill="WHITE" glyphName="ARCHIVE" scaleX="1.2" scaleY="1.2" scaleZ="1.2" translateX="-2.0" />
                                  </graphic>

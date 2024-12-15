@@ -98,7 +98,7 @@ public class BasicUserReportsController {
 
         // ================= TABLA =====================================================================
         // Configurar los ComboBox
-        cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Resolved", "Closed");
+        cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Closed");
         cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Data Trends", "Sensor Issues", "Contamination Alert");
         cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
 

@@ -1,6 +1,8 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -31,6 +33,9 @@ public class ReportsController {
 
     @FXML
     private Button btnClearFilters;
+
+    @FXML
+    private Button btnInvestigatingCase;
 
     @FXML
     private TextField txtFieldSearch;
@@ -109,7 +114,7 @@ public class ReportsController {
 
         // ================= TABLA =====================================================================
         // Configurar los ComboBox
-        cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Resolved", "Closed");
+        cbStatus.getItems().addAll("All Status" , "Open", "Investigating", "Closed");
         cbCategories.getItems().addAll("All Categories" , "Ph Analysis", "Turbidity Analysis", "TDS Analysis", "Calibration", "Data Trends", "Sensor Issues", "Contamination Alert");
         cbDepartments.getItems().addAll("All Departments" , "Water Quality", "Maintenance", "Analysis", "Emergency Response");
 
@@ -151,6 +156,20 @@ public class ReportsController {
             data.addAll(usersList.get(i).getReportList());
         }
         reportsTable.setItems(data);
+
+        // Añadir un listener para cuando se seleccione una fila
+        reportsTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Report>() {
+            @Override
+            public void changed(ObservableValue<? extends Report> observable, Report oldValue, Report newValue) {
+                if (newValue != null) {
+                    // Obtener el índice de la fila seleccionada
+                    int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
+                    if (data.get(selectedIndex).getStatus().equals("Investigating")) {
+                        btnInvestigatingCase.setDisable(true);
+                    } else {btnInvestigatingCase.setDisable(false);}
+                }
+            }
+        });
 
         // Actualiza el Label de cuantas filas hay o reportes
         if (data.size() == 1) {lblnReports.setText(data.size() + " Report");}
@@ -229,6 +248,39 @@ public class ReportsController {
             } while (j < usersList.get(i).getReportList().size());
 
             usersList.get(i).getReportList().get(j).setStatus("Closed");
+
+            JSonController.vectorToJson(usersList);
+        }
+    }
+
+    @FXML
+    public void changeStatus2() {
+        int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
+
+        // Verifica si hay una fila seleccionada
+        if (selectedIndex >= 0) {
+            // Muestra en la tabla
+            data.get(selectedIndex).setStatus("Investigating");
+            reportsTable.refresh();                     // Refresca la tabla para mostrar los cambios
+
+            // Actualiza el Json con el report con estado 'Investigating'
+            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+
+            // Encuentra el index del usuario que realizó el Report
+            int i = 0;
+            do {
+                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
+                i++;
+            } while (i < usersList.size());
+
+            // Encuentra el index del Report para modificar su status
+            int j = 0;
+            do {
+                if (usersList.get(i).getReportList().get(j).getId() == data.get(selectedIndex).getId()){break;}
+                j++;
+            } while (j < usersList.get(i).getReportList().size());
+
+            usersList.get(i).getReportList().get(j).setStatus("Investigating");
 
             JSonController.vectorToJson(usersList);
         }
@@ -345,9 +397,6 @@ public class ReportsController {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }
-        else {
-            System.out.println("No has seleccionado una fila ventana OK");
         }
     }
 

@@ -15,6 +15,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
+import java.sql.Timestamp;
+import java.util.Calendar;
 import java.util.Vector;
 
 import javafx.stage.Modality;
@@ -67,7 +69,7 @@ public class BasicUserHistoryController {
     @FXML
     private StackPane totalResult;
 
-    private User userFound;     // Se le asigna en el hiJohn
+    private User userFound;         // Se le asigna en el hiJohn
 
     private Vector<String> visitorsEmails;
 
@@ -84,7 +86,8 @@ public class BasicUserHistoryController {
 
     private LineChart<Number, Number> drawLinealGraph(String whatImDrawing) {
         // Ejes del gráfico
-        NumberAxis xAxis = new NumberAxis(1, 100, 1);
+        NumberAxis xAxis = new NumberAxis();
+        xAxis.setAutoRanging(true);
         NumberAxis yAxis = null;
 
         if (whatImDrawing.equals("ph")) {
@@ -105,8 +108,8 @@ public class BasicUserHistoryController {
 
         // Ocultar la línea del eje X y los valores
         xAxis.setTickLabelsVisible(false);      // Ocultar valores del eje X
-        xAxis.setTickMarkVisible(false);        // Ocultar las marcas del eje X
-        xAxis.setOpacity(0);                    // Hacer el eje X invisible
+        //xAxis.setTickMarkVisible(false);        // Ocultar las marcas del eje X
+        //xAxis.setOpacity(0);                    // Hacer el eje X invisible
 
         // Crear el gráfico
         LineChart<Number, Number> lineChart = new LineChart<>(xAxis, yAxis);
@@ -120,11 +123,109 @@ public class BasicUserHistoryController {
 
         // Serie de datos
         XYChart.Series<Number, Number> series = new XYChart.Series<>();
-        series.setName("Datos");
+        series.setName("Data");
 
         // Agregar datos a la serie
-        for (int i = 1; i <= 100; i++) {
-            series.getData().add(new XYChart.Data<>(i, Math.floor(Math.random() * 14) + 1));
+        // TipoElemento variable : Colección
+        // Encuentra el SensorKit con el que estamos trabajando
+        SensorKit thisSensorKit = null;
+        for (SensorKit sensorKit : userFound.getOwnedSensorsKits()) {
+            if (sensorKit.getName().equals(lblHomeWell.getText())) {
+                thisSensorKit = sensorKit;
+            }
+        }
+
+        Vector<SensorsValues> sensorValues= thisSensorKit.getSensorsValues();
+        Calendar calendar = Calendar.getInstance();
+        Timestamp intervalStart = null;
+        int graphPosition = 0;
+
+        // Mira el tiempo
+        if (timeInterval.equals("Yesterday")) {
+            // Obtener la fecha de ayer
+            calendar.add(Calendar.DAY_OF_YEAR, - 1);  // Retroceder un día
+            calendar.set(Calendar.HOUR_OF_DAY, 0);           // Medianoche de ayer
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        } else if (timeInterval.equals("7D")) {
+            calendar.add(Calendar.DAY_OF_YEAR, - 7);
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        } else if (timeInterval.equals("30D")) {
+            calendar.add(Calendar.DAY_OF_YEAR, - 30);
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        } else if (timeInterval.equals("3M")) {
+            calendar.add(Calendar.MONTH, - 3);        // Retroceder 3 meses
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        } else if (timeInterval.equals("6M")) {
+            calendar.add(Calendar.MONTH, - 6);
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        } else if (timeInterval.equals("12M")) {
+            calendar.add(Calendar.YEAR, - 1);         // Retroceder 1 año
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            intervalStart = new Timestamp(calendar.getTimeInMillis());
+        }
+
+        // =========================== PH =========================================================
+        if (whatImDrawing.equals("ph")) {
+            for (int i = 0; i < sensorValues.size(); i++) {
+                // Revisa si el timestamp es de timeInterval
+                if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
+                    series.getData().add(new XYChart.Data<>(graphPosition, sensorValues.get(i).getPhValue()));
+                    graphPosition++;
+                }
+            }
+        }
+        // =========================== TURBIDITY ==================================================
+        else if (whatImDrawing.equals("turbidity")) {
+            for (int i = 0; i < sensorValues.size(); i++) {
+                // Revisa si el timestamp es de timeInterval
+                if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
+                    series.getData().add(new XYChart.Data<>(graphPosition, sensorValues.get(i).getTurbidityValue()));
+                    graphPosition++;
+                }
+            }
+        }
+        // =========================== TDL ========================================================
+        else if (whatImDrawing.equals("tdl")) {
+            for (int i = 0; i < sensorValues.size(); i++) {
+                // Revisa si el timestamp es de timeInterval
+                if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
+                    series.getData().add(new XYChart.Data<>(graphPosition, sensorValues.get(i).getTDLValue()));
+                    graphPosition++;
+                }
+            }
+        }
+        // =========================== RESULT =====================================================
+        else if (whatImDrawing.equals("finalResult")) {
+            for (int i = 0; i < sensorValues.size(); i++) {
+                // Revisa si el timestamp es de timeInterval
+                if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
+                    double r = calculateFinalResult(sensorValues.get(i).getPhValue(), sensorValues.get(i).getTurbidityValue(), sensorValues.get(i).getTDLValue());
+                    series.getData().add(new XYChart.Data<>(graphPosition, r));
+                    graphPosition++;
+                }
+            }
         }
 
         // Cambiar el color de la línea
@@ -147,6 +248,53 @@ public class BasicUserHistoryController {
 
         return lineChart;
     }
+
+    // Método que nos calcula el resultado final (0-100%) a base de ph, turbidity y tdl
+    private static double calculateFinalResult(double ph, double turbidity, double tdl) {
+        double percentage = 0;
+
+        // Pesos iniciales
+        double phWeight = 0.5;              // 50% por defecto
+        double turbidityWeight = 0.25;      // 25% por defecto
+        double tdlWeight = 0.25;            // 25% por defecto
+
+        // Aumentar el peso de turbidez o TDL si están en 'riesgo'
+        if (turbidity > 2) {                    // Turbidez en riesgo
+            turbidityWeight += 0.15;            // Incrementar peso
+            phWeight -= 0.1;                    // Reducir peso del pH
+            tdlWeight -= 0.05;                  // Reducir peso del TDL
+        }
+        if (tdl > 400) {                        // TDL en riesgo
+            tdlWeight += 0.15;                  // Incrementar peso
+            phWeight -= 0.1;                    // Reducir peso del pH
+            turbidityWeight -= 0.05;            // Reducir peso de la turbidez
+        }
+
+        // Chequea que el ph, turbidez y tdl esten en valores potables o automáticamente obtiene la peor calificación
+        if (ph < 5 || ph > 9.5 || turbidity > 3 || tdl > 800){
+            percentage = 5;
+        } else {
+            percentage = (calculatePhArcLength(ph) / 180 * 100 * phWeight) + (calculateTurbidityArcLength(turbidity) / 180 * 100 * turbidityWeight) + (calculateTDLArcLength(tdl) / 180 * 100 * tdlWeight);
+        }
+        return percentage;
+    }
+
+    private static double calculatePhArcLength(double phValue) {
+        // Si el pH es 7, el arco es 180 grados
+        // A medida que el pH se aleja de 7, el arco disminuye
+        double distanceFromIdeal = Math.abs(phValue - 7);  // Distancia al valor ideal de pH (7)
+        return Math.max(0, ((7 - distanceFromIdeal) / 7) * 180);  // Max para que si sale valor negativo, tome el 0
+    }
+    private static double calculateTurbidityArcLength(double turbidityValue) {
+        // Mientras menos sea la turbidad, más longitud de arco tendrá
+        return ((5 - turbidityValue) / 5) * 180; // 180 grados es el arco máximo
+    }
+
+    private static double calculateTDLArcLength(double tdlValue) {
+        // Mientras menos sea tdl, más longitud de arco tendrá
+        return ((1200 - tdlValue) / 1200) * 180; // 180 grados es el arco máximo
+    }
+
     @FXML
     public void addWaterSource() {
         // Revisa que tengas menos de 5 water sources, si tienes menos entra en el if

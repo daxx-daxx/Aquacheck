@@ -14,13 +14,117 @@
         "name": "Loot Lake",
         "sensorsValues": [
           {
-            "phValue": 4.0,
+            "phValue": 5.0,
+            "turbidityValue": 2.1,
+            "tdlValue": 88.0,
+            "timestamp": "Jan 21, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.1,
+            "turbidityValue": 2.6,
+            "tdlValue": 28.0,
+            "timestamp": "Feb 8, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.9,
+            "turbidityValue": 2.8,
+            "tdlValue": 35.0,
+            "timestamp": "Feb 29, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 2.6,
+            "tdlValue": 90.0,
+            "timestamp": "Mar 1, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.1,
+            "turbidityValue": 1.8,
+            "tdlValue": 36.0,
+            "timestamp": "Mar 21, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.5,
+            "turbidityValue": 2.7,
+            "tdlValue": 97.0,
+            "timestamp": "Mar 30, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 1.8,
+            "tdlValue": 73.0,
+            "timestamp": "Apr 19, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 2.1,
+            "tdlValue": 40.0,
+            "timestamp": "May 18, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 66.0,
+            "timestamp": "Jun 14, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 2.1,
+            "tdlValue": 9.0,
+            "timestamp": "Jun 15, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.5,
+            "turbidityValue": 1.6,
+            "tdlValue": 61.0,
+            "timestamp": "Jun 28, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.2,
+            "turbidityValue": 2.1,
+            "tdlValue": 77.0,
+            "timestamp": "Jul 22, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
             "turbidityValue": 2.0,
-            "tdlValue": 2.0,
-            "timestamp": "Nov 23, 2024, 4:57:46 AM"
+            "tdlValue": 27.0,
+            "timestamp": "Aug 7, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 1.5,
+            "tdlValue": 88.0,
+            "timestamp": "Aug 30, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.8,
+            "turbidityValue": 1.7,
+            "tdlValue": 77.0,
+            "timestamp": "Sep 24, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.0,
+            "turbidityValue": 2.3,
+            "tdlValue": 40.0,
+            "timestamp": "Dec 14, 2024, 12:12:30 AM"
+          },
+          {
+            "phValue": 6.0,
+            "turbidityValue": 2.5,
+            "tdlValue": 50.0,
+            "timestamp": "Dec 14, 2024, 7:42:08 PM"
+          },
+          {
+            "phValue": 5.7,
+            "turbidityValue": 2.6,
+            "tdlValue": 80.0,
+            "timestamp": "Dec 14, 2024, 10:34:51 PM"
           }
         ],
-        "usersEmailWithVisibleAcces": []
+        "usersEmailWithVisibleAcces": [
+          "nolose@gmail.com"
+        ]
       },
       {
         "id": "1-2",
@@ -31,6 +135,66 @@
             "turbidityValue": 1.2,
             "tdlValue": 400.0,
             "timestamp": "Nov 23, 2024, 4:59:33 AM"
+          },
+          {
+            "phValue": 4.0,
+            "turbidityValue": 2.0,
+            "tdlValue": 2.0,
+            "timestamp": "Nov 23, 2024, 4:57:46 AM"
+          },
+          {
+            "phValue": 5.0,
+            "turbidityValue": 2.3,
+            "tdlValue": 40.0,
+            "timestamp": "Dec 14, 2024, 12:12:30 AM"
+          },
+          {
+            "phValue": 6.0,
+            "turbidityValue": 2.5,
+            "tdlValue": 50.0,
+            "timestamp": "Dec 14, 2024, 7:42:08 PM"
+          },
+          {
+            "phValue": 5.7,
+            "turbidityValue": 2.6,
+            "tdlValue": 80.0,
+            "timestamp": "Dec 14, 2024, 10:34:51 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 3.1,
+            "tdlValue": 120.0,
+            "timestamp": "Dec 15, 2024, 1:15:22 AM"
+          },
+          {
+            "phValue": 6.5,
+            "turbidityValue": 3.4,
+            "tdlValue": 110.0,
+            "timestamp": "Dec 15, 2024, 6:05:30 AM"
+          },
+          {
+            "phValue": 5.5,
+            "turbidityValue": 3.2,
+            "tdlValue": 90.0,
+            "timestamp": "Dec 15, 2024, 8:45:12 AM"
+          },
+          {
+            "phValue": 6.2,
+            "turbidityValue": 2.8,
+            "tdlValue": 75.0,
+            "timestamp": "Dec 15, 2024, 3:30:50 PM"
+          },
+          {
+            "phValue": 4.5,
+            "turbidityValue": 2.1,
+            "tdlValue": 60.0,
+            "timestamp": "Dec 15, 2024, 9:22:45 PM"
+          },
+          {
+            "phValue": 5.2,
+            "turbidityValue": 2.7,
+            "tdlValue": 45.0,
+            "timestamp": "Dec 16, 2024, 11:10:13 AM"
           }
         ],
         "usersEmailWithVisibleAcces": []
@@ -97,7 +261,125 @@
     "phone": "123456789",
     "timestamp": "Nov 25, 2024, 2:09:42 AM",
     "ownedSensorsKits": [],
-    "visibleSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "1-1",
+        "name": "Loot Lake",
+        "sensorsValues": [
+          {
+            "phValue": 5.0,
+            "turbidityValue": 2.1,
+            "tdlValue": 88.0,
+            "timestamp": "Jan 21, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.1,
+            "turbidityValue": 2.6,
+            "tdlValue": 28.0,
+            "timestamp": "Feb 8, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.9,
+            "turbidityValue": 2.8,
+            "tdlValue": 35.0,
+            "timestamp": "Feb 29, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 2.6,
+            "tdlValue": 90.0,
+            "timestamp": "Mar 1, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.1,
+            "turbidityValue": 1.8,
+            "tdlValue": 36.0,
+            "timestamp": "Mar 21, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.5,
+            "turbidityValue": 2.7,
+            "tdlValue": 97.0,
+            "timestamp": "Mar 30, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 1.8,
+            "tdlValue": 73.0,
+            "timestamp": "Apr 19, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 2.1,
+            "tdlValue": 40.0,
+            "timestamp": "May 18, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 66.0,
+            "timestamp": "Jun 14, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 2.1,
+            "tdlValue": 9.0,
+            "timestamp": "Jun 15, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.5,
+            "turbidityValue": 1.6,
+            "tdlValue": 61.0,
+            "timestamp": "Jun 28, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 4.2,
+            "turbidityValue": 2.1,
+            "tdlValue": 77.0,
+            "timestamp": "Jul 22, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 2.0,
+            "tdlValue": 27.0,
+            "timestamp": "Aug 7, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 1.5,
+            "tdlValue": 88.0,
+            "timestamp": "Aug 30, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.8,
+            "turbidityValue": 1.7,
+            "tdlValue": 77.0,
+            "timestamp": "Sep 24, 2024, 12:00:00 AM"
+          },
+          {
+            "phValue": 5.0,
+            "turbidityValue": 2.3,
+            "tdlValue": 40.0,
+            "timestamp": "Dec 14, 2024, 12:12:30 AM"
+          },
+          {
+            "phValue": 6.0,
+            "turbidityValue": 2.5,
+            "tdlValue": 50.0,
+            "timestamp": "Dec 14, 2024, 7:42:08 PM"
+          },
+          {
+            "phValue": 5.7,
+            "turbidityValue": 2.6,
+            "tdlValue": 80.0,
+            "timestamp": "Dec 14, 2024, 10:34:51 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "nolose@gmail.com"
+        ]
+      }
+    ],
     "pendingInvitations": [],
     "reportList": []
   },

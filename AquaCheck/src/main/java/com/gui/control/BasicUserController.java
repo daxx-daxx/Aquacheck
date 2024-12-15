@@ -94,7 +94,7 @@ public class BasicUserController {
             lblHomeWell.setText("No Sensor Kit Added");
         } else {
             // Botones de Water Sources
-            if (userFound.getOwnedSensorsKits().size() > 0) {
+            if (!userFound.getOwnedSensorsKits().isEmpty()) {
                 for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                     // Agrega Botones
                     Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
@@ -705,7 +705,7 @@ public class BasicUserController {
     }
 
     @FXML
-    public void deleteWaterSource(){
+    public void deleteWaterSource() {
         boolean delete;
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -802,13 +802,14 @@ public class BasicUserController {
             do {
                 Button button = (Button) btnsWaterSources.getChildren().get(i);
                 if (button.getText().equals(lblHomeWell.getText())) {
-                    viewHistory("Yesterday", button);
+                    viewHistory("12M", button);
                 }
                 i++;
             } while (i < btnsWaterSources.getChildren().size());
         }
     }
 
+    // timeInterval: Yesterday, 7D, 30D, 3M, 6M, 12M
     private void viewHistory(String timeInterval, Button btnPressed) {
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
