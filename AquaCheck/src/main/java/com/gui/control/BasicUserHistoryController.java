@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.chart.LineChart;
@@ -104,12 +105,13 @@ public class BasicUserHistoryController {
         }
         else {
             yAxis = new NumberAxis(0, 100, 10);
+            yAxis.setLabel("Quality Index (%)");
         }
 
         // Ocultar la línea del eje X y los valores
         xAxis.setTickLabelsVisible(false);      // Ocultar valores del eje X
-        //xAxis.setTickMarkVisible(false);        // Ocultar las marcas del eje X
-        //xAxis.setOpacity(0);                    // Hacer el eje X invisible
+        xAxis.setTickMarkVisible(false);        // Ocultar las marcas del eje X
+        xAxis.setOpacity(0);                    // Hacer el eje X invisible
 
         // Crear el gráfico
         LineChart<Number, Number> lineChart = new LineChart<>(xAxis, yAxis);
@@ -120,6 +122,7 @@ public class BasicUserHistoryController {
         lineChart.lookup(".chart-plot-background").setStyle("-fx-background-color: transparent;");   // Fondo del área de ploteo
         lineChart.setHorizontalGridLinesVisible(false);                                                 // Quitar líneas de cuadrícula horizontal
         lineChart.setVerticalGridLinesVisible(false);                                                   // Quitar líneas de cuadrícula vertical
+        lineChart.setHorizontalZeroLineVisible(false);
 
         // Serie de datos
         XYChart.Series<Number, Number> series = new XYChart.Series<>();

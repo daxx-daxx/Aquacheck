@@ -407,6 +407,12 @@
         "usersEmailWithVisibleAcces": [
           "1"
         ]
+      },
+      {
+        "id": "3-2",
+        "name": "Amazonas",
+        "sensorsValues": [],
+        "usersEmailWithVisibleAcces": []
       }
     ],
     "visibleSensorsKits": [],
