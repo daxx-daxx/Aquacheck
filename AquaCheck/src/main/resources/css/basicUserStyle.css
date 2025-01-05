@@ -157,6 +157,35 @@
     -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
 }
 
+.buttonTransparent {
+    -fx-background-color: transparent; /* Sin fondo */
+    -fx-text-fill: #7E7EAB; /* Color del texto (gris-azulado) */
+    -fx-font-family: 'Inter'; /* Familia de fuente */
+    -fx-font-size: 14px; /* Tamaño del texto */
+    -fx-font-weight: normal; /* Peso de la fuente */
+    -fx-padding: 0 12px; /* Espaciado interno horizontal */
+    -fx-min-height: 36px; /* Altura mínima */
+    -fx-border-radius: 6px; /* Bordes redondeados */
+    -fx-alignment: center; /* Alineación del texto */
+    -fx-cursor: hand; /* Cursor de mano al pasar */
+}
+
+/* Hover */
+.buttonTransparent:hover {
+    -fx-text-fill: #636AE8; /* Color morado al pasar el mouse */
+}
+
+/* Pressed */
+.buttonTransparent:pressed {
+    -fx-text-fill: #505CCF; /* Color morado oscuro al presionar */
+}
+
+/* Disabled */
+.buttonTransparent:disabled {
+    -fx-opacity: 0.4; /* Opacidad cuando está deshabilitado */
+    -fx-cursor: default; /* Cursor por defecto */
+}
+
 /* Normal (Unselected) State */
 .waterSourceButton {
     -fx-background-color: #F0F4FB; /* Light blue-gray */
