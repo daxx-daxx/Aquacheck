@@ -80,7 +80,7 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button fx:id="btnToday" mnemonicParsing="false" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Today" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btnLatest" mnemonicParsing="false" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Latest" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="75.0" />
                            </StackPane.margin>
