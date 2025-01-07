@@ -208,6 +208,18 @@
             "turbidityValue": 2.5,
             "tdlValue": 700.0,
             "timestamp": "Nov 23, 2024, 5:00:43 AM"
+          },
+          {
+            "phValue": 5.2,
+            "turbidityValue": 2.7,
+            "tdlValue": 45.0,
+            "timestamp": "Dec 16, 2024, 11:10:13 AM"
+          },
+          {
+            "phValue": 5.7,
+            "turbidityValue": 2.9,
+            "tdlValue": 45.0,
+            "timestamp": "Dec 21, 2024, 5:12:20 PM"
           }
         ],
         "usersEmailWithVisibleAcces": []
@@ -442,6 +454,1251 @@
     "timestamp": "Dec 1, 2024, 12:56:18 AM",
     "ownedSensorsKits": [],
     "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 5,
+    "name": "Patrick",
+    "surname": "Bateman",
+    "role": "basicUser",
+    "email": "patrickb@gmail.com",
+    "password": "$2a$10$02dmRnU5TEIh07aQY.scAep7EniaMuJKUgdB.B/rauBYj0hoEnBFa",
+    "phone": "348569436",
+    "timestamp": "Jan 7, 2025, 6:39:27 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "5-1",
+        "name": "Pierce \u0026 Pierce",
+        "sensorsValues": [
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.9,
+            "tdlValue": 198.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.7,
+            "tdlValue": 205.2,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 202.3,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.7,
+            "tdlValue": 200.8,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.9,
+            "tdlValue": 199.6,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.8,
+            "tdlValue": 203.7,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.7,
+            "tdlValue": 201.1,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.8,
+            "tdlValue": 198.9,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.9,
+            "tdlValue": 200.2,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.7,
+            "tdlValue": 202.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 201.0,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.9,
+            "tdlValue": 203.5,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "paulAllen@gmail.com"
+        ]
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 6,
+    "name": "George",
+    "surname": "Lucas",
+    "role": "basicUser",
+    "email": "georgelucas@gmail.com",
+    "password": "$2a$10$1MKoKhkdL4ImjQtXd5T3w.fGac07RJXJKTU0JuP3Wmw2AVMZTTdz2",
+    "phone": "456123789",
+    "timestamp": "Jan 7, 2025, 6:43:20 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "6-1",
+        "name": "Tatooine",
+        "sensorsValues": [
+          {
+            "phValue": 5.2,
+            "turbidityValue": 3.5,
+            "tdlValue": 150.3,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 7.1,
+            "turbidityValue": 4.2,
+            "tdlValue": 135.6,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 4.8,
+            "turbidityValue": 3.8,
+            "tdlValue": 170.2,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 5.5,
+            "turbidityValue": 5.1,
+            "tdlValue": 160.8,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 6.2,
+            "turbidityValue": 4.6,
+            "tdlValue": 142.3,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 5.7,
+            "turbidityValue": 3.9,
+            "tdlValue": 155.4,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 4.1,
+            "tdlValue": 150.9,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 5.8,
+            "turbidityValue": 5.0,
+            "tdlValue": 148.7,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 6.4,
+            "turbidityValue": 3.7,
+            "tdlValue": 152.1,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 5.6,
+            "turbidityValue": 4.5,
+            "tdlValue": 138.4,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 6.1,
+            "turbidityValue": 4.8,
+            "tdlValue": 141.5,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 5.3,
+            "turbidityValue": 5.2,
+            "tdlValue": 133.8,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": []
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 7,
+    "name": "Jake",
+    "surname": "Sully",
+    "role": "basicUser",
+    "email": "jakeSully@gmail.com",
+    "password": "$2a$10$wCSQZaj4XMuh1S5ayulPK.Ny8mj2md36gkycaye0k/iO1Bn6QgTue",
+    "phone": "589674859",
+    "timestamp": "Jan 7, 2025, 6:45:47 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "7-1",
+        "name": "Pandora",
+        "sensorsValues": [
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.3,
+            "tdlValue": 210.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 208.9,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 0.4,
+            "tdlValue": 212.1,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 7.6,
+            "turbidityValue": 0.3,
+            "tdlValue": 207.3,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 0.5,
+            "tdlValue": 209.8,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.4,
+            "tdlValue": 211.5,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.7,
+            "turbidityValue": 0.3,
+            "tdlValue": 210.2,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 208.4,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.6,
+            "turbidityValue": 0.3,
+            "tdlValue": 211.0,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 0.4,
+            "tdlValue": 210.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.5,
+            "tdlValue": 208.7,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 209.4,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "neytiri@gmail.com"
+        ]
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 8,
+    "name": "Sherlock",
+    "surname": "Holmes",
+    "role": "basicUser",
+    "email": "sherlock3@gmail.com",
+    "password": "$2a$10$3D77YXqLKbOtNjlRmSZbA.0U7YGWD4XEx8.uhthZ6H2EFoK5ToiJ.",
+    "phone": "369854268",
+    "timestamp": "Jan 7, 2025, 6:51:15 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "8-1",
+        "name": "221B Baker Street",
+        "sensorsValues": [
+          {
+            "phValue": 5.1,
+            "turbidityValue": 1.2,
+            "tdlValue": 120.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 8.2,
+            "turbidityValue": 6.7,
+            "tdlValue": 155.8,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 4.7,
+            "turbidityValue": 8.0,
+            "tdlValue": 180.3,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.1,
+            "turbidityValue": 3.5,
+            "tdlValue": 145.2,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 9.1,
+            "turbidityValue": 2.0,
+            "tdlValue": 190.1,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 5.3,
+            "turbidityValue": 7.8,
+            "tdlValue": 168.7,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 4.3,
+            "tdlValue": 182.9,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 1.6,
+            "tdlValue": 175.4,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 9.2,
+            "tdlValue": 160.8,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 5.5,
+            "tdlValue": 150.0,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 6.5,
+            "turbidityValue": 0.9,
+            "tdlValue": 198.2,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.9,
+            "turbidityValue": 2.8,
+            "tdlValue": 210.4,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "erickPuente@gmail.com"
+        ]
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 9,
+    "name": "Erick",
+    "surname": "De la puente",
+    "role": "visitorUser",
+    "email": "erickPuente@gmail.com",
+    "password": "$2a$10$khgbBBXnyoiARv0fzGFRielR0VwnOeUEqif0Mino/pVXDs7yJZzl.",
+    "phone": "564379790",
+    "timestamp": "Jan 7, 2025, 6:56:38 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "8-1",
+        "name": "221B Baker Street",
+        "sensorsValues": [
+          {
+            "phValue": 5.1,
+            "turbidityValue": 1.2,
+            "tdlValue": 120.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 8.2,
+            "turbidityValue": 6.7,
+            "tdlValue": 155.8,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 4.7,
+            "turbidityValue": 8.0,
+            "tdlValue": 180.3,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.1,
+            "turbidityValue": 3.5,
+            "tdlValue": 145.2,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 9.1,
+            "turbidityValue": 2.0,
+            "tdlValue": 190.1,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 5.3,
+            "turbidityValue": 7.8,
+            "tdlValue": 168.7,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 4.3,
+            "tdlValue": 182.9,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 1.6,
+            "tdlValue": 175.4,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 4.9,
+            "turbidityValue": 9.2,
+            "tdlValue": 160.8,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 5.5,
+            "tdlValue": 150.0,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 6.5,
+            "turbidityValue": 0.9,
+            "tdlValue": 198.2,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.9,
+            "turbidityValue": 2.8,
+            "tdlValue": 210.4,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "erickPuente@gmail.com"
+        ]
+      }
+    ],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 10,
+    "name": "Neytiri",
+    "surname": "Something",
+    "role": "visitorUser",
+    "email": "neytiri@gmail.com",
+    "password": "$2a$10$VZm8JgeDz0.q3uZ/wYfQLuN0sJvVshYQwmbj42Pcw0FFuvkLRhTdi",
+    "phone": "543678986",
+    "timestamp": "Jan 7, 2025, 6:58:44 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "7-1",
+        "name": "Pandora",
+        "sensorsValues": [
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.3,
+            "tdlValue": 210.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 208.9,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 0.4,
+            "tdlValue": 212.1,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 7.6,
+            "turbidityValue": 0.3,
+            "tdlValue": 207.3,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 0.5,
+            "tdlValue": 209.8,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.4,
+            "tdlValue": 211.5,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.7,
+            "turbidityValue": 0.3,
+            "tdlValue": 210.2,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 208.4,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.6,
+            "turbidityValue": 0.3,
+            "tdlValue": 211.0,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 0.4,
+            "tdlValue": 210.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 0.5,
+            "tdlValue": 208.7,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 0.2,
+            "tdlValue": 209.4,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "neytiri@gmail.com"
+        ]
+      }
+    ],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 11,
+    "name": "Paul",
+    "surname": "Allen",
+    "role": "visitorUser",
+    "email": "paulAllen@gmail.com",
+    "password": "$2a$10$RHYGZ1KpSxqnv0vNsA5H9ureusQ2ijAweeyW3OP8yNNilT3b3KGC2",
+    "phone": "548967845",
+    "timestamp": "Jan 7, 2025, 7:00:14 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "5-1",
+        "name": "Pierce \u0026 Pierce",
+        "sensorsValues": [
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.9,
+            "tdlValue": 198.5,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.7,
+            "tdlValue": 205.2,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 202.3,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.7,
+            "tdlValue": 200.8,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.9,
+            "tdlValue": 199.6,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.8,
+            "tdlValue": 203.7,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.7,
+            "tdlValue": 201.1,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.8,
+            "tdlValue": 198.9,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.9,
+            "tdlValue": 200.2,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 0.7,
+            "tdlValue": 202.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 201.0,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 0.9,
+            "tdlValue": 203.5,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "paulAllen@gmail.com"
+        ]
+      }
+    ],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 12,
+    "name": "Barry",
+    "surname": "Allen",
+    "role": "basicUser",
+    "email": "barryAllen@gmail.com",
+    "password": "$2a$10$9.3.L02t39S1YUWjiqoDzu5bHTeGBwsXiSK3qXLealfqLW9/poEdW",
+    "phone": "548965723",
+    "timestamp": "Jan 7, 2025, 7:01:40 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "12-1",
+        "name": "Star Lab Floor 1",
+        "sensorsValues": [
+          {
+            "phValue": 5.4,
+            "turbidityValue": 2.1,
+            "tdlValue": 175.3,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 8.3,
+            "turbidityValue": 5.6,
+            "tdlValue": 163.2,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 6.0,
+            "turbidityValue": 1.9,
+            "tdlValue": 178.7,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 3.8,
+            "tdlValue": 195.6,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 9.0,
+            "turbidityValue": 2.4,
+            "tdlValue": 190.2,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 4.8,
+            "turbidityValue": 7.2,
+            "tdlValue": 167.5,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.7,
+            "turbidityValue": 1.8,
+            "tdlValue": 184.4,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 4.5,
+            "tdlValue": 198.1,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 4.6,
+            "turbidityValue": 6.9,
+            "tdlValue": 160.4,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 8.0,
+            "turbidityValue": 2.3,
+            "tdlValue": 187.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 5.5,
+            "turbidityValue": 3.7,
+            "tdlValue": 191.8,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.1,
+            "turbidityValue": 1.5,
+            "tdlValue": 202.0,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "fakeFrank@gmail.com"
+        ]
+      },
+      {
+        "id": "12-2",
+        "name": "Star Lab Secret Floor",
+        "sensorsValues": [
+          {
+            "phValue": 6.8,
+            "turbidityValue": 3.2,
+            "tdlValue": 178.1,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 5.3,
+            "turbidityValue": 6.1,
+            "tdlValue": 155.9,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 4.8,
+            "tdlValue": 192.5,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.4,
+            "turbidityValue": 5.2,
+            "tdlValue": 182.0,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 8.1,
+            "turbidityValue": 2.7,
+            "tdlValue": 199.4,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 5.9,
+            "turbidityValue": 7.5,
+            "tdlValue": 170.3,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 2.6,
+            "tdlValue": 185.7,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 4.5,
+            "turbidityValue": 8.3,
+            "tdlValue": 160.2,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 3.1,
+            "tdlValue": 194.8,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 4.0,
+            "tdlValue": 181.4,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 5.0,
+            "turbidityValue": 5.8,
+            "tdlValue": 168.5,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 190.1,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "cisco@starlabs.com"
+        ]
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 13,
+    "name": "Cisco",
+    "surname": "Ramon",
+    "role": "visitorUser",
+    "email": "cisco@starlabs.com",
+    "password": "$2a$10$irSwnmqRbENdHvdjufHld.CXCCIyhvJ4V7Oqq3WOUuP4L0TvkqaQK",
+    "phone": "245968453",
+    "timestamp": "Jan 7, 2025, 7:03:59 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "12-2",
+        "name": "Star Lab Secret Floor",
+        "sensorsValues": [
+          {
+            "phValue": 6.8,
+            "turbidityValue": 3.2,
+            "tdlValue": 178.1,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 5.3,
+            "turbidityValue": 6.1,
+            "tdlValue": 155.9,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 4.8,
+            "tdlValue": 192.5,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.4,
+            "turbidityValue": 5.2,
+            "tdlValue": 182.0,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 8.1,
+            "turbidityValue": 2.7,
+            "tdlValue": 199.4,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 5.9,
+            "turbidityValue": 7.5,
+            "tdlValue": 170.3,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 2.6,
+            "tdlValue": 185.7,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 4.5,
+            "turbidityValue": 8.3,
+            "tdlValue": 160.2,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 3.1,
+            "tdlValue": 194.8,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 4.0,
+            "tdlValue": 181.4,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 5.0,
+            "turbidityValue": 5.8,
+            "tdlValue": 168.5,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 190.1,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "cisco@starlabs.com"
+        ]
+      }
+    ],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 14,
+    "name": "Frank W",
+    "surname": "Abagnale Jr",
+    "role": "visitorUser",
+    "email": "fakeFrank@gmail.com",
+    "password": "$2a$10$UbzyO1JlNq3C6BIoWRR4me/bmCZ2GObAt9NKklRd.ehR4U.mQaEuq",
+    "phone": "156358496",
+    "timestamp": "Jan 7, 2025, 7:05:41 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "12-1",
+        "name": "Star Lab Floor 1",
+        "sensorsValues": [
+          {
+            "phValue": 5.4,
+            "turbidityValue": 2.1,
+            "tdlValue": 175.3,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 8.3,
+            "turbidityValue": 5.6,
+            "tdlValue": 163.2,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 6.0,
+            "turbidityValue": 1.9,
+            "tdlValue": 178.7,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 3.8,
+            "tdlValue": 195.6,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 9.0,
+            "turbidityValue": 2.4,
+            "tdlValue": 190.2,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 4.8,
+            "turbidityValue": 7.2,
+            "tdlValue": 167.5,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 7.7,
+            "turbidityValue": 1.8,
+            "tdlValue": 184.4,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 6.3,
+            "turbidityValue": 4.5,
+            "tdlValue": 198.1,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 4.6,
+            "turbidityValue": 6.9,
+            "tdlValue": 160.4,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 8.0,
+            "turbidityValue": 2.3,
+            "tdlValue": 187.9,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 5.5,
+            "turbidityValue": 3.7,
+            "tdlValue": 191.8,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.1,
+            "turbidityValue": 1.5,
+            "tdlValue": 202.0,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "fakeFrank@gmail.com"
+        ]
+      }
+    ],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 15,
+    "name": "Robert",
+    "surname": "Oppenheimer",
+    "role": "technicianUser",
+    "email": "oppenheimer@losAlamos.com",
+    "password": "$2a$10$Wg8jTO9a4qn0F47OMdTzVujo.VNiN0NDlWDtNVnSByAtwnziDQkFu",
+    "phone": "996587456",
+    "timestamp": "Jan 7, 2025, 7:08:55 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 16,
+    "name": "Profesor Hubert",
+    "surname": "Farnsworth",
+    "role": "basicUser",
+    "email": "profesorHubert@futurama.com",
+    "password": "$2a$10$o/mTok8NGu8UtBImarkXjO.TDjd3zFz5eCdtLGpkqE9uGLJ.b6ixu",
+    "phone": "617856935",
+    "timestamp": "Jan 7, 2025, 7:11:15 PM",
+    "ownedSensorsKits": [
+      {
+        "id": "16-1",
+        "name": "Planet Express Ship",
+        "sensorsValues": [
+          {
+            "phValue": 7.1,
+            "turbidityValue": 2.0,
+            "tdlValue": 198.2,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 1.5,
+            "tdlValue": 190.3,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 3.2,
+            "tdlValue": 185.6,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 193.5,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 8.0,
+            "turbidityValue": 2.5,
+            "tdlValue": 189.8,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 1.2,
+            "tdlValue": 187.4,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 3.0,
+            "tdlValue": 182.1,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 195.0,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 1.7,
+            "tdlValue": 180.3,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.9,
+            "tdlValue": 188.6,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 7.8,
+            "turbidityValue": 3.3,
+            "tdlValue": 192.7,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 2.0,
+            "tdlValue": 184.9,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "leela@planetExpress@gmail.com"
+        ]
+      }
+    ],
+    "visibleSensorsKits": [],
+    "pendingInvitations": [],
+    "reportList": []
+  },
+  {
+    "id": 17,
+    "name": "Turanga",
+    "surname": "Leela",
+    "role": "visitorUser",
+    "email": "leela@planetExpress@gmail.com",
+    "password": "$2a$10$jS3797bF6uDSoxx85mdhF.Ge.W9v7BUdRYleZPdQpYBECLabWErGS",
+    "phone": "685472169",
+    "timestamp": "Jan 7, 2025, 7:12:46 PM",
+    "ownedSensorsKits": [],
+    "visibleSensorsKits": [
+      {
+        "id": "16-1",
+        "name": "Planet Express Ship",
+        "sensorsValues": [
+          {
+            "phValue": 7.1,
+            "turbidityValue": 2.0,
+            "tdlValue": 198.2,
+            "timestamp": "Jan 14, 2024, 6:15:10 AM"
+          },
+          {
+            "phValue": 6.9,
+            "turbidityValue": 1.5,
+            "tdlValue": 190.3,
+            "timestamp": "Feb 10, 2024, 7:45:30 PM"
+          },
+          {
+            "phValue": 7.5,
+            "turbidityValue": 3.2,
+            "tdlValue": 185.6,
+            "timestamp": "Mar 18, 2024, 3:20:45 PM"
+          },
+          {
+            "phValue": 6.7,
+            "turbidityValue": 0.8,
+            "tdlValue": 193.5,
+            "timestamp": "Apr 22, 2024, 11:05:50 AM"
+          },
+          {
+            "phValue": 8.0,
+            "turbidityValue": 2.5,
+            "tdlValue": 189.8,
+            "timestamp": "May 5, 2024, 9:35:12 AM"
+          },
+          {
+            "phValue": 7.3,
+            "turbidityValue": 1.2,
+            "tdlValue": 187.4,
+            "timestamp": "Jun 12, 2024, 4:50:18 PM"
+          },
+          {
+            "phValue": 6.8,
+            "turbidityValue": 3.0,
+            "tdlValue": 182.1,
+            "timestamp": "Jul 8, 2024, 2:22:34 AM"
+          },
+          {
+            "phValue": 7.4,
+            "turbidityValue": 2.2,
+            "tdlValue": 195.0,
+            "timestamp": "Aug 20, 2024, 6:18:45 PM"
+          },
+          {
+            "phValue": 7.0,
+            "turbidityValue": 1.7,
+            "tdlValue": 180.3,
+            "timestamp": "Sep 3, 2024, 8:40:25 AM"
+          },
+          {
+            "phValue": 6.6,
+            "turbidityValue": 0.9,
+            "tdlValue": 188.6,
+            "timestamp": "Oct 15, 2024, 10:05:55 AM"
+          },
+          {
+            "phValue": 7.8,
+            "turbidityValue": 3.3,
+            "tdlValue": 192.7,
+            "timestamp": "Nov 25, 2024, 5:48:21 AM"
+          },
+          {
+            "phValue": 7.2,
+            "turbidityValue": 2.0,
+            "tdlValue": 184.9,
+            "timestamp": "Dec 30, 2024, 11:10:08 PM"
+          }
+        ],
+        "usersEmailWithVisibleAcces": [
+          "leela@planetExpress@gmail.com"
+        ]
+      }
+    ],
     "pendingInvitations": [],
     "reportList": []
   }

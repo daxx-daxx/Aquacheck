@@ -13,6 +13,7 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
@@ -38,10 +39,10 @@ public class BasicUserHistoryController {
     private Button btnAddWaterSource;
 
     @FXML
-    private Button btnAddVisitor;
+    private HBox btnsWaterSources;
 
     @FXML
-    private HBox btnsWaterSources;
+    private StackPane btnsTimeIntervals;
 
     @FXML
     private StackPane notifications;
@@ -69,6 +70,19 @@ public class BasicUserHistoryController {
 
     @FXML
     private StackPane totalResult;
+
+    @FXML
+    private Separator separator1;
+    @FXML
+    private Separator separator2;
+    @FXML
+    private Separator separator3;
+    @FXML
+    private Separator separator4;
+    @FXML
+    private Separator separator5;
+    @FXML
+    private Separator separator6;
 
     private User userFound;         // Se le asigna en el hiJohn
 
@@ -597,6 +611,7 @@ public class BasicUserHistoryController {
                         secondaryController.setEmail(email);
                         secondaryController.hiJohn();
                         secondaryController.changeWaterSource(button);
+                        secondaryController.changeColorTimeInterval();
 
                         // Obtener la ventana actual (Stage)
                         Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
@@ -958,6 +973,133 @@ public class BasicUserHistoryController {
         String name = userFound.getName();
         lblHi.setText("Hi, " + name);
         //lblHomeWell.setText(name + "'s Home Well");
+    }
+
+    public void changeColorTimeInterval() {
+        Button btnThisTimeInterval = (Button) btnsTimeIntervals.lookup("#btn" + timeInterval);
+
+        if (btnThisTimeInterval != null) {
+            btnThisTimeInterval.getStyleClass().remove("buttonTransparent");
+            btnThisTimeInterval.getStyleClass().add("buttonAddSensor");
+
+            // Deshabilitar separadores
+            if (timeInterval.equals("Yesterday")) {separator1.setVisible(false);separator2.setVisible(false);}
+            else if (timeInterval.equals("7D")) {separator2.setVisible(false);separator3.setVisible(false);}
+            else if (timeInterval.equals("30D")) {separator3.setVisible(false);separator4.setVisible(false);}
+            else if (timeInterval.equals("3M")) {separator4.setVisible(false);separator5.setVisible(false);}
+            else if (timeInterval.equals("6M")) {separator5.setVisible(false);separator6.setVisible(false);}
+            else if (timeInterval.equals("12M")) {separator6.setVisible(false);}
+        }
+    }
+
+    @FXML
+    private void viewHistoryYesterday() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("Yesterday")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("Yesterday", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    @FXML
+    private void viewHistory7D() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("7D")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("7D", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    @FXML
+    private void viewHistory30D() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("30D")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("30D", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    @FXML
+    private void viewHistory3M() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("3M")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("3M", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    @FXML
+    private void viewHistory6M() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("6M")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("6M", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    @FXML
+    private void viewHistory12M() {
+        if (!btnsWaterSources.getChildren().isEmpty() && !timeInterval.equals("12M")) {
+            int i = 0;
+            do {
+                Button button = (Button) btnsWaterSources.getChildren().get(i);
+                if (button.getText().equals(lblHomeWell.getText())) {
+                    viewHistory("12M", button);
+                }
+                i++;
+            } while (i < btnsWaterSources.getChildren().size());
+        }
+    }
+
+    // timeInterval: Yesterday, 7D, 30D, 3M, 6M, 12M
+    private void viewHistory(String timeInterval, Button btnPressed) {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUserHistory.fxml"));
+            Parent root = loader.load();
+
+            // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+            BasicUserHistoryController secondaryController = loader.getController();
+            secondaryController.setTimeInterval(timeInterval);
+            secondaryController.setEmail(email);
+            secondaryController.hiJohn();
+            secondaryController.changeWaterSource(btnPressed);
+            secondaryController.changeColorTimeInterval();
+
+            // Obtener la ventana actual (Stage)
+            Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+            // Le da un stylesheet a la escena
+            stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+            // Start fade-out transition
+            JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // Getters & Setters

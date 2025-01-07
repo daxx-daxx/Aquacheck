@@ -59,7 +59,7 @@
                         <Insets left="75.0" top="10.0" />
                      </VBox.margin>
                   </VBox>
-                  <StackPane VBox.vgrow="ALWAYS">
+                  <StackPane fx:id="btnsTimeIntervals" VBox.vgrow="ALWAYS">
                      <VBox.margin>
                         <Insets top="-20.0" />
                      </VBox.margin>
@@ -80,67 +80,67 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Today" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btnToday" mnemonicParsing="false" onAction="#returnFromViewHistory" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Today" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="75.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Yesterday" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btnYesterday" mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Yesterday" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="140.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="7 D" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btn7D" mnemonicParsing="false" onAction="#viewHistory7D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="7 D" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="215.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="30 D" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btn30D" mnemonicParsing="false" onAction="#viewHistory30D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="30 D" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="250.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="3 M" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btn3M" mnemonicParsing="false" onAction="#viewHistory3M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="3 M" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="290.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="6 M" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btn6M" mnemonicParsing="false" onAction="#viewHistory6M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="6 M" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="325.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="12 M" StackPane.alignment="CENTER_LEFT">
+                        <Button fx:id="btn12M" mnemonicParsing="false" onAction="#viewHistory12M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="12 M" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="360.0" />
                            </StackPane.margin>
                         </Button>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" visible="false" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator1" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="135.0" />
                            </StackPane.margin>
                         </Separator>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator2" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="215.0" />
                            </StackPane.margin>
                         </Separator>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator3" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="250.0" />
                            </StackPane.margin>
                         </Separator>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator4" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="292.0" />
                            </StackPane.margin>
                         </Separator>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator5" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="327.0" />
                            </StackPane.margin>
                         </Separator>
-                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                        <Separator fx:id="separator6" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
                               <Insets left="362.0" />
                            </StackPane.margin>
