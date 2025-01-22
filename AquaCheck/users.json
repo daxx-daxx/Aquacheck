@@ -435,7 +435,7 @@
         "name": "Bomb",
         "sensorKitReported": "Holaaa",
         "userId": 3,
-        "status": "Open",
+        "status": "Closed",
         "timestamp": "Dec 8, 2024, 12:45:56 AM",
         "department": "Emergency Response",
         "category": "Contamination Alert",

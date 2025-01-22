@@ -29,9 +29,6 @@ public class ReportsController {
     private User userFound;
 
     @FXML
-    private Button btnDeleteSelected;
-
-    @FXML
     private Button btnClearFilters;
 
     @FXML
@@ -164,7 +161,7 @@ public class ReportsController {
                 if (newValue != null) {
                     // Obtener el índice de la fila seleccionada
                     int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
-                    if (data.get(selectedIndex).getStatus().equals("Investigating")) {
+                    if (reportsTable.getItems().get(selectedIndex).getStatus().equals("Closed")) {
                         btnInvestigatingCase.setDisable(true);
                     } else {btnInvestigatingCase.setDisable(false);}
                 }
@@ -316,7 +313,7 @@ public class ReportsController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnDeleteSelected);}
+        if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnClearFilters);}
     }
 
     @FXML
@@ -356,13 +353,16 @@ public class ReportsController {
 
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {
+            Report selectedReport = reportsTable.getItems().get(selectedIndex);
+            int userId = selectedReport.getUserId();
+
             // Busca el objeto SensorKit
             SensorKit sensorKit = null;
             int userIndex = -1;
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
             int i = 0;
             do {
-                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {
+                if (usersList.get(i).getId() == userId) {
                     userIndex = i;
                     break;
                 }
@@ -370,7 +370,7 @@ public class ReportsController {
             } while (i < usersList.size());
             i = 0;
             do {
-                if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(data.get(selectedIndex).getSensorKitReported())) {
+                if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(selectedReport.getSensorKitReported())) {
                     sensorKit = usersList.get(userIndex).getOwnedSensorsKits().get(i);
                     break;
                 }
