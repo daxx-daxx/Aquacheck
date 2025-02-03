@@ -16,109 +16,109 @@
           {
             "phValue": 5.0,
             "turbidityValue": 2.1,
-            "tdlValue": 88.0,
+            "tdsValue": 88.0,
             "timestamp": "Jan 21, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.1,
             "turbidityValue": 2.6,
-            "tdlValue": 28.0,
+            "tdsValue": 28.0,
             "timestamp": "Feb 8, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.9,
             "turbidityValue": 2.8,
-            "tdlValue": 35.0,
+            "tdsValue": 35.0,
             "timestamp": "Feb 29, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.6,
-            "tdlValue": 90.0,
+            "tdsValue": 90.0,
             "timestamp": "Mar 1, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.1,
             "turbidityValue": 1.8,
-            "tdlValue": 36.0,
+            "tdsValue": 36.0,
             "timestamp": "Mar 21, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.5,
             "turbidityValue": 2.7,
-            "tdlValue": 97.0,
+            "tdsValue": 97.0,
             "timestamp": "Mar 30, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 1.8,
-            "tdlValue": 73.0,
+            "tdsValue": 73.0,
             "timestamp": "Apr 19, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 2.1,
-            "tdlValue": 40.0,
+            "tdsValue": 40.0,
             "timestamp": "May 18, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.4,
             "turbidityValue": 2.2,
-            "tdlValue": 66.0,
+            "tdsValue": 66.0,
             "timestamp": "Jun 14, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.1,
-            "tdlValue": 9.0,
+            "tdsValue": 9.0,
             "timestamp": "Jun 15, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.5,
             "turbidityValue": 1.6,
-            "tdlValue": 61.0,
+            "tdsValue": 61.0,
             "timestamp": "Jun 28, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.2,
             "turbidityValue": 2.1,
-            "tdlValue": 77.0,
+            "tdsValue": 77.0,
             "timestamp": "Jul 22, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.0,
-            "tdlValue": 27.0,
+            "tdsValue": 27.0,
             "timestamp": "Aug 7, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 1.5,
-            "tdlValue": 88.0,
+            "tdsValue": 88.0,
             "timestamp": "Aug 30, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.8,
             "turbidityValue": 1.7,
-            "tdlValue": 77.0,
+            "tdsValue": 77.0,
             "timestamp": "Sep 24, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.0,
             "turbidityValue": 2.3,
-            "tdlValue": 40.0,
+            "tdsValue": 40.0,
             "timestamp": "Dec 14, 2024, 12:12:30 AM"
           },
           {
             "phValue": 6.0,
             "turbidityValue": 2.5,
-            "tdlValue": 50.0,
+            "tdsValue": 50.0,
             "timestamp": "Dec 14, 2024, 7:42:08 PM"
           },
           {
             "phValue": 5.7,
             "turbidityValue": 2.6,
-            "tdlValue": 80.0,
+            "tdsValue": 80.0,
             "timestamp": "Dec 14, 2024, 10:34:51 PM"
           }
         ],
@@ -133,67 +133,67 @@
           {
             "phValue": 5.0,
             "turbidityValue": 1.2,
-            "tdlValue": 400.0,
+            "tdsValue": 400.0,
             "timestamp": "Nov 23, 2024, 4:59:33 AM"
           },
           {
             "phValue": 4.0,
             "turbidityValue": 2.0,
-            "tdlValue": 2.0,
+            "tdsValue": 2.0,
             "timestamp": "Nov 23, 2024, 4:57:46 AM"
           },
           {
             "phValue": 5.0,
             "turbidityValue": 2.3,
-            "tdlValue": 40.0,
+            "tdsValue": 40.0,
             "timestamp": "Dec 14, 2024, 12:12:30 AM"
           },
           {
             "phValue": 6.0,
             "turbidityValue": 2.5,
-            "tdlValue": 50.0,
+            "tdsValue": 50.0,
             "timestamp": "Dec 14, 2024, 7:42:08 PM"
           },
           {
             "phValue": 5.7,
             "turbidityValue": 2.6,
-            "tdlValue": 80.0,
+            "tdsValue": 80.0,
             "timestamp": "Dec 14, 2024, 10:34:51 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 3.1,
-            "tdlValue": 120.0,
+            "tdsValue": 120.0,
             "timestamp": "Dec 15, 2024, 1:15:22 AM"
           },
           {
             "phValue": 6.5,
             "turbidityValue": 3.4,
-            "tdlValue": 110.0,
+            "tdsValue": 110.0,
             "timestamp": "Dec 15, 2024, 6:05:30 AM"
           },
           {
             "phValue": 5.5,
             "turbidityValue": 3.2,
-            "tdlValue": 90.0,
+            "tdsValue": 90.0,
             "timestamp": "Dec 15, 2024, 8:45:12 AM"
           },
           {
             "phValue": 6.2,
             "turbidityValue": 2.8,
-            "tdlValue": 75.0,
+            "tdsValue": 75.0,
             "timestamp": "Dec 15, 2024, 3:30:50 PM"
           },
           {
             "phValue": 4.5,
             "turbidityValue": 2.1,
-            "tdlValue": 60.0,
+            "tdsValue": 60.0,
             "timestamp": "Dec 15, 2024, 9:22:45 PM"
           },
           {
             "phValue": 5.2,
             "turbidityValue": 2.7,
-            "tdlValue": 45.0,
+            "tdsValue": 45.0,
             "timestamp": "Dec 16, 2024, 11:10:13 AM"
           }
         ],
@@ -206,19 +206,19 @@
           {
             "phValue": 8.0,
             "turbidityValue": 2.5,
-            "tdlValue": 700.0,
+            "tdsValue": 700.0,
             "timestamp": "Nov 23, 2024, 5:00:43 AM"
           },
           {
             "phValue": 5.2,
             "turbidityValue": 2.7,
-            "tdlValue": 45.0,
+            "tdsValue": 45.0,
             "timestamp": "Dec 16, 2024, 11:10:13 AM"
           },
           {
             "phValue": 5.7,
             "turbidityValue": 2.9,
-            "tdlValue": 45.0,
+            "tdsValue": 45.0,
             "timestamp": "Dec 21, 2024, 5:12:20 PM"
           }
         ],
@@ -239,7 +239,7 @@
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 201.0,
+            "tdsValue": 201.0,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           }
         ],
@@ -281,109 +281,109 @@
           {
             "phValue": 5.0,
             "turbidityValue": 2.1,
-            "tdlValue": 88.0,
+            "tdsValue": 88.0,
             "timestamp": "Jan 21, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.1,
             "turbidityValue": 2.6,
-            "tdlValue": 28.0,
+            "tdsValue": 28.0,
             "timestamp": "Feb 8, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.9,
             "turbidityValue": 2.8,
-            "tdlValue": 35.0,
+            "tdsValue": 35.0,
             "timestamp": "Feb 29, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.6,
-            "tdlValue": 90.0,
+            "tdsValue": 90.0,
             "timestamp": "Mar 1, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.1,
             "turbidityValue": 1.8,
-            "tdlValue": 36.0,
+            "tdsValue": 36.0,
             "timestamp": "Mar 21, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.5,
             "turbidityValue": 2.7,
-            "tdlValue": 97.0,
+            "tdsValue": 97.0,
             "timestamp": "Mar 30, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 1.8,
-            "tdlValue": 73.0,
+            "tdsValue": 73.0,
             "timestamp": "Apr 19, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 2.1,
-            "tdlValue": 40.0,
+            "tdsValue": 40.0,
             "timestamp": "May 18, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.4,
             "turbidityValue": 2.2,
-            "tdlValue": 66.0,
+            "tdsValue": 66.0,
             "timestamp": "Jun 14, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.1,
-            "tdlValue": 9.0,
+            "tdsValue": 9.0,
             "timestamp": "Jun 15, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.5,
             "turbidityValue": 1.6,
-            "tdlValue": 61.0,
+            "tdsValue": 61.0,
             "timestamp": "Jun 28, 2024, 12:00:00 AM"
           },
           {
             "phValue": 4.2,
             "turbidityValue": 2.1,
-            "tdlValue": 77.0,
+            "tdsValue": 77.0,
             "timestamp": "Jul 22, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 2.0,
-            "tdlValue": 27.0,
+            "tdsValue": 27.0,
             "timestamp": "Aug 7, 2024, 12:00:00 AM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 1.5,
-            "tdlValue": 88.0,
+            "tdsValue": 88.0,
             "timestamp": "Aug 30, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.8,
             "turbidityValue": 1.7,
-            "tdlValue": 77.0,
+            "tdsValue": 77.0,
             "timestamp": "Sep 24, 2024, 12:00:00 AM"
           },
           {
             "phValue": 5.0,
             "turbidityValue": 2.3,
-            "tdlValue": 40.0,
+            "tdsValue": 40.0,
             "timestamp": "Dec 14, 2024, 12:12:30 AM"
           },
           {
             "phValue": 6.0,
             "turbidityValue": 2.5,
-            "tdlValue": 50.0,
+            "tdsValue": 50.0,
             "timestamp": "Dec 14, 2024, 7:42:08 PM"
           },
           {
             "phValue": 5.7,
             "turbidityValue": 2.6,
-            "tdlValue": 80.0,
+            "tdsValue": 80.0,
             "timestamp": "Dec 14, 2024, 10:34:51 PM"
           }
         ],
@@ -412,7 +412,7 @@
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 201.0,
+            "tdsValue": 201.0,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           }
         ],
@@ -474,73 +474,73 @@
           {
             "phValue": 6.8,
             "turbidityValue": 0.9,
-            "tdlValue": 198.5,
+            "tdsValue": 198.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.7,
-            "tdlValue": 205.2,
+            "tdsValue": 205.2,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 202.3,
+            "tdsValue": 202.3,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.7,
-            "tdlValue": 200.8,
+            "tdsValue": 200.8,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 0.9,
-            "tdlValue": 199.6,
+            "tdsValue": 199.6,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.8,
-            "tdlValue": 203.7,
+            "tdsValue": 203.7,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.7,
-            "tdlValue": 201.1,
+            "tdsValue": 201.1,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.8,
-            "tdlValue": 198.9,
+            "tdsValue": 198.9,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.9,
-            "tdlValue": 200.2,
+            "tdsValue": 200.2,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 0.7,
-            "tdlValue": 202.9,
+            "tdsValue": 202.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 201.0,
+            "tdsValue": 201.0,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.9,
-            "tdlValue": 203.5,
+            "tdsValue": 203.5,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -570,73 +570,73 @@
           {
             "phValue": 5.2,
             "turbidityValue": 3.5,
-            "tdlValue": 150.3,
+            "tdsValue": 150.3,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 7.1,
             "turbidityValue": 4.2,
-            "tdlValue": 135.6,
+            "tdsValue": 135.6,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 4.8,
             "turbidityValue": 3.8,
-            "tdlValue": 170.2,
+            "tdsValue": 170.2,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 5.5,
-            "turbidityValue": 5.1,
-            "tdlValue": 160.8,
+            "turbidityValue": 5.0,
+            "tdsValue": 160.8,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 6.2,
             "turbidityValue": 4.6,
-            "tdlValue": 142.3,
+            "tdsValue": 142.3,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 5.7,
             "turbidityValue": 3.9,
-            "tdlValue": 155.4,
+            "tdsValue": 155.4,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 4.1,
-            "tdlValue": 150.9,
+            "tdsValue": 150.9,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 5.8,
             "turbidityValue": 5.0,
-            "tdlValue": 148.7,
+            "tdsValue": 148.7,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 6.4,
             "turbidityValue": 3.7,
-            "tdlValue": 152.1,
+            "tdsValue": 152.1,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 5.6,
             "turbidityValue": 4.5,
-            "tdlValue": 138.4,
+            "tdsValue": 138.4,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 6.1,
             "turbidityValue": 4.8,
-            "tdlValue": 141.5,
+            "tdsValue": 141.5,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 5.3,
-            "turbidityValue": 5.2,
-            "tdlValue": 133.8,
+            "turbidityValue": 5.0,
+            "tdsValue": 133.8,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -664,73 +664,73 @@
           {
             "phValue": 7.3,
             "turbidityValue": 0.3,
-            "tdlValue": 210.5,
+            "tdsValue": 210.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 208.9,
+            "tdsValue": 208.9,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 0.4,
-            "tdlValue": 212.1,
+            "tdsValue": 212.1,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 7.6,
             "turbidityValue": 0.3,
-            "tdlValue": 207.3,
+            "tdsValue": 207.3,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 0.5,
-            "tdlValue": 209.8,
+            "tdsValue": 209.8,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 0.4,
-            "tdlValue": 211.5,
+            "tdsValue": 211.5,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.7,
             "turbidityValue": 0.3,
-            "tdlValue": 210.2,
+            "tdsValue": 210.2,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 208.4,
+            "tdsValue": 208.4,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.6,
             "turbidityValue": 0.3,
-            "tdlValue": 211.0,
+            "tdsValue": 211.0,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 0.4,
-            "tdlValue": 210.9,
+            "tdsValue": 210.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 0.5,
-            "tdlValue": 208.7,
+            "tdsValue": 208.7,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 209.4,
+            "tdsValue": 209.4,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -760,73 +760,73 @@
           {
             "phValue": 5.1,
             "turbidityValue": 1.2,
-            "tdlValue": 120.5,
+            "tdsValue": 120.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 8.2,
             "turbidityValue": 6.7,
-            "tdlValue": 155.8,
+            "tdsValue": 155.8,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 4.7,
             "turbidityValue": 8.0,
-            "tdlValue": 180.3,
+            "tdsValue": 180.3,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.1,
             "turbidityValue": 3.5,
-            "tdlValue": 145.2,
+            "tdsValue": 145.2,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 9.1,
             "turbidityValue": 2.0,
-            "tdlValue": 190.1,
+            "tdsValue": 190.1,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 5.3,
             "turbidityValue": 7.8,
-            "tdlValue": 168.7,
+            "tdsValue": 168.7,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 4.3,
-            "tdlValue": 182.9,
+            "tdsValue": 182.9,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 1.6,
-            "tdlValue": 175.4,
+            "tdsValue": 175.4,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 9.2,
-            "tdlValue": 160.8,
+            "tdsValue": 160.8,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 5.5,
-            "tdlValue": 150.0,
+            "tdsValue": 150.0,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 6.5,
             "turbidityValue": 0.9,
-            "tdlValue": 198.2,
+            "tdsValue": 198.2,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.9,
             "turbidityValue": 2.8,
-            "tdlValue": 210.4,
+            "tdsValue": 210.4,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -857,73 +857,73 @@
           {
             "phValue": 5.1,
             "turbidityValue": 1.2,
-            "tdlValue": 120.5,
+            "tdsValue": 120.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 8.2,
             "turbidityValue": 6.7,
-            "tdlValue": 155.8,
+            "tdsValue": 155.8,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 4.7,
             "turbidityValue": 8.0,
-            "tdlValue": 180.3,
+            "tdsValue": 180.3,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.1,
             "turbidityValue": 3.5,
-            "tdlValue": 145.2,
+            "tdsValue": 145.2,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 9.1,
             "turbidityValue": 2.0,
-            "tdlValue": 190.1,
+            "tdsValue": 190.1,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 5.3,
             "turbidityValue": 7.8,
-            "tdlValue": 168.7,
+            "tdsValue": 168.7,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 4.3,
-            "tdlValue": 182.9,
+            "tdsValue": 182.9,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 1.6,
-            "tdlValue": 175.4,
+            "tdsValue": 175.4,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 4.9,
             "turbidityValue": 9.2,
-            "tdlValue": 160.8,
+            "tdsValue": 160.8,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 5.5,
-            "tdlValue": 150.0,
+            "tdsValue": 150.0,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 6.5,
             "turbidityValue": 0.9,
-            "tdlValue": 198.2,
+            "tdsValue": 198.2,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.9,
             "turbidityValue": 2.8,
-            "tdlValue": 210.4,
+            "tdsValue": 210.4,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -953,73 +953,73 @@
           {
             "phValue": 7.3,
             "turbidityValue": 0.3,
-            "tdlValue": 210.5,
+            "tdsValue": 210.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 208.9,
+            "tdsValue": 208.9,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 0.4,
-            "tdlValue": 212.1,
+            "tdsValue": 212.1,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 7.6,
             "turbidityValue": 0.3,
-            "tdlValue": 207.3,
+            "tdsValue": 207.3,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 0.5,
-            "tdlValue": 209.8,
+            "tdsValue": 209.8,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 0.4,
-            "tdlValue": 211.5,
+            "tdsValue": 211.5,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.7,
             "turbidityValue": 0.3,
-            "tdlValue": 210.2,
+            "tdsValue": 210.2,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 208.4,
+            "tdsValue": 208.4,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.6,
             "turbidityValue": 0.3,
-            "tdlValue": 211.0,
+            "tdsValue": 211.0,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 0.4,
-            "tdlValue": 210.9,
+            "tdsValue": 210.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 0.5,
-            "tdlValue": 208.7,
+            "tdsValue": 208.7,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 0.2,
-            "tdlValue": 209.4,
+            "tdsValue": 209.4,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1049,73 +1049,73 @@
           {
             "phValue": 6.8,
             "turbidityValue": 0.9,
-            "tdlValue": 198.5,
+            "tdsValue": 198.5,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.7,
-            "tdlValue": 205.2,
+            "tdsValue": 205.2,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 202.3,
+            "tdsValue": 202.3,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.7,
-            "tdlValue": 200.8,
+            "tdsValue": 200.8,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 0.9,
-            "tdlValue": 199.6,
+            "tdsValue": 199.6,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.8,
-            "tdlValue": 203.7,
+            "tdsValue": 203.7,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.7,
-            "tdlValue": 201.1,
+            "tdsValue": 201.1,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.8,
-            "tdlValue": 198.9,
+            "tdsValue": 198.9,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.9,
-            "tdlValue": 200.2,
+            "tdsValue": 200.2,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 0.7,
-            "tdlValue": 202.9,
+            "tdsValue": 202.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 201.0,
+            "tdsValue": 201.0,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 0.9,
-            "tdlValue": 203.5,
+            "tdsValue": 203.5,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1144,73 +1144,73 @@
           {
             "phValue": 5.4,
             "turbidityValue": 2.1,
-            "tdlValue": 175.3,
+            "tdsValue": 175.3,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 8.3,
             "turbidityValue": 5.6,
-            "tdlValue": 163.2,
+            "tdsValue": 163.2,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 6.0,
             "turbidityValue": 1.9,
-            "tdlValue": 178.7,
+            "tdsValue": 178.7,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 3.8,
-            "tdlValue": 195.6,
+            "tdsValue": 195.6,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 9.0,
             "turbidityValue": 2.4,
-            "tdlValue": 190.2,
+            "tdsValue": 190.2,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 4.8,
             "turbidityValue": 7.2,
-            "tdlValue": 167.5,
+            "tdsValue": 167.5,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.7,
             "turbidityValue": 1.8,
-            "tdlValue": 184.4,
+            "tdsValue": 184.4,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 4.5,
-            "tdlValue": 198.1,
+            "tdsValue": 198.1,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 4.6,
             "turbidityValue": 6.9,
-            "tdlValue": 160.4,
+            "tdsValue": 160.4,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 8.0,
             "turbidityValue": 2.3,
-            "tdlValue": 187.9,
+            "tdsValue": 187.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 5.5,
             "turbidityValue": 3.7,
-            "tdlValue": 191.8,
+            "tdsValue": 191.8,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.1,
             "turbidityValue": 1.5,
-            "tdlValue": 202.0,
+            "tdsValue": 202.0,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1225,73 +1225,73 @@
           {
             "phValue": 6.8,
             "turbidityValue": 3.2,
-            "tdlValue": 178.1,
+            "tdsValue": 178.1,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 5.3,
             "turbidityValue": 6.1,
-            "tdlValue": 155.9,
+            "tdsValue": 155.9,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 4.8,
-            "tdlValue": 192.5,
+            "tdsValue": 192.5,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.4,
             "turbidityValue": 5.2,
-            "tdlValue": 182.0,
+            "tdsValue": 182.0,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 8.1,
             "turbidityValue": 2.7,
-            "tdlValue": 199.4,
+            "tdsValue": 199.4,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 5.9,
             "turbidityValue": 7.5,
-            "tdlValue": 170.3,
+            "tdsValue": 170.3,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 2.6,
-            "tdlValue": 185.7,
+            "tdsValue": 185.7,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 4.5,
             "turbidityValue": 8.3,
-            "tdlValue": 160.2,
+            "tdsValue": 160.2,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 3.1,
-            "tdlValue": 194.8,
+            "tdsValue": 194.8,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 4.0,
-            "tdlValue": 181.4,
+            "tdsValue": 181.4,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 5.0,
             "turbidityValue": 5.8,
-            "tdlValue": 168.5,
+            "tdsValue": 168.5,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 2.2,
-            "tdlValue": 190.1,
+            "tdsValue": 190.1,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1322,73 +1322,73 @@
           {
             "phValue": 6.8,
             "turbidityValue": 3.2,
-            "tdlValue": 178.1,
+            "tdsValue": 178.1,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 5.3,
             "turbidityValue": 6.1,
-            "tdlValue": 155.9,
+            "tdsValue": 155.9,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 4.8,
-            "tdlValue": 192.5,
+            "tdsValue": 192.5,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.4,
             "turbidityValue": 5.2,
-            "tdlValue": 182.0,
+            "tdsValue": 182.0,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 8.1,
             "turbidityValue": 2.7,
-            "tdlValue": 199.4,
+            "tdsValue": 199.4,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 5.9,
             "turbidityValue": 7.5,
-            "tdlValue": 170.3,
+            "tdsValue": 170.3,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 2.6,
-            "tdlValue": 185.7,
+            "tdsValue": 185.7,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 4.5,
             "turbidityValue": 8.3,
-            "tdlValue": 160.2,
+            "tdsValue": 160.2,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 3.1,
-            "tdlValue": 194.8,
+            "tdsValue": 194.8,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 4.0,
-            "tdlValue": 181.4,
+            "tdsValue": 181.4,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 5.0,
             "turbidityValue": 5.8,
-            "tdlValue": 168.5,
+            "tdsValue": 168.5,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 2.2,
-            "tdlValue": 190.1,
+            "tdsValue": 190.1,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1418,73 +1418,73 @@
           {
             "phValue": 5.4,
             "turbidityValue": 2.1,
-            "tdlValue": 175.3,
+            "tdsValue": 175.3,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 8.3,
             "turbidityValue": 5.6,
-            "tdlValue": 163.2,
+            "tdsValue": 163.2,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 6.0,
             "turbidityValue": 1.9,
-            "tdlValue": 178.7,
+            "tdsValue": 178.7,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 3.8,
-            "tdlValue": 195.6,
+            "tdsValue": 195.6,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 9.0,
             "turbidityValue": 2.4,
-            "tdlValue": 190.2,
+            "tdsValue": 190.2,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 4.8,
             "turbidityValue": 7.2,
-            "tdlValue": 167.5,
+            "tdsValue": 167.5,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 7.7,
             "turbidityValue": 1.8,
-            "tdlValue": 184.4,
+            "tdsValue": 184.4,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 6.3,
             "turbidityValue": 4.5,
-            "tdlValue": 198.1,
+            "tdsValue": 198.1,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 4.6,
             "turbidityValue": 6.9,
-            "tdlValue": 160.4,
+            "tdsValue": 160.4,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 8.0,
             "turbidityValue": 2.3,
-            "tdlValue": 187.9,
+            "tdsValue": 187.9,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 5.5,
             "turbidityValue": 3.7,
-            "tdlValue": 191.8,
+            "tdsValue": 191.8,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.1,
             "turbidityValue": 1.5,
-            "tdlValue": 202.0,
+            "tdsValue": 202.0,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1527,73 +1527,73 @@
           {
             "phValue": 7.1,
             "turbidityValue": 2.0,
-            "tdlValue": 198.2,
+            "tdsValue": 198.2,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 1.5,
-            "tdlValue": 190.3,
+            "tdsValue": 190.3,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 3.2,
-            "tdlValue": 185.6,
+            "tdsValue": 185.6,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 193.5,
+            "tdsValue": 193.5,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 8.0,
             "turbidityValue": 2.5,
-            "tdlValue": 189.8,
+            "tdsValue": 189.8,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 1.2,
-            "tdlValue": 187.4,
+            "tdsValue": 187.4,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 3.0,
-            "tdlValue": 182.1,
+            "tdsValue": 182.1,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 2.2,
-            "tdlValue": 195.0,
+            "tdsValue": 195.0,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 1.7,
-            "tdlValue": 180.3,
+            "tdsValue": 180.3,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.9,
-            "tdlValue": 188.6,
+            "tdsValue": 188.6,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 7.8,
             "turbidityValue": 3.3,
-            "tdlValue": 192.7,
+            "tdsValue": 192.7,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 2.0,
-            "tdlValue": 184.9,
+            "tdsValue": 184.9,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],
@@ -1624,73 +1624,73 @@
           {
             "phValue": 7.1,
             "turbidityValue": 2.0,
-            "tdlValue": 198.2,
+            "tdsValue": 198.2,
             "timestamp": "Jan 14, 2024, 6:15:10 AM"
           },
           {
             "phValue": 6.9,
             "turbidityValue": 1.5,
-            "tdlValue": 190.3,
+            "tdsValue": 190.3,
             "timestamp": "Feb 10, 2024, 7:45:30 PM"
           },
           {
             "phValue": 7.5,
             "turbidityValue": 3.2,
-            "tdlValue": 185.6,
+            "tdsValue": 185.6,
             "timestamp": "Mar 18, 2024, 3:20:45 PM"
           },
           {
             "phValue": 6.7,
             "turbidityValue": 0.8,
-            "tdlValue": 193.5,
+            "tdsValue": 193.5,
             "timestamp": "Apr 22, 2024, 11:05:50 AM"
           },
           {
             "phValue": 8.0,
             "turbidityValue": 2.5,
-            "tdlValue": 189.8,
+            "tdsValue": 189.8,
             "timestamp": "May 5, 2024, 9:35:12 AM"
           },
           {
             "phValue": 7.3,
             "turbidityValue": 1.2,
-            "tdlValue": 187.4,
+            "tdsValue": 187.4,
             "timestamp": "Jun 12, 2024, 4:50:18 PM"
           },
           {
             "phValue": 6.8,
             "turbidityValue": 3.0,
-            "tdlValue": 182.1,
+            "tdsValue": 182.1,
             "timestamp": "Jul 8, 2024, 2:22:34 AM"
           },
           {
             "phValue": 7.4,
             "turbidityValue": 2.2,
-            "tdlValue": 195.0,
+            "tdsValue": 195.0,
             "timestamp": "Aug 20, 2024, 6:18:45 PM"
           },
           {
             "phValue": 7.0,
             "turbidityValue": 1.7,
-            "tdlValue": 180.3,
+            "tdsValue": 180.3,
             "timestamp": "Sep 3, 2024, 8:40:25 AM"
           },
           {
             "phValue": 6.6,
             "turbidityValue": 0.9,
-            "tdlValue": 188.6,
+            "tdsValue": 188.6,
             "timestamp": "Oct 15, 2024, 10:05:55 AM"
           },
           {
             "phValue": 7.8,
             "turbidityValue": 3.3,
-            "tdlValue": 192.7,
+            "tdsValue": 192.7,
             "timestamp": "Nov 25, 2024, 5:48:21 AM"
           },
           {
             "phValue": 7.2,
             "turbidityValue": 2.0,
-            "tdlValue": 184.9,
+            "tdsValue": 184.9,
             "timestamp": "Dec 30, 2024, 11:10:08 PM"
           }
         ],

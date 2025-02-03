@@ -15,9 +15,9 @@ import java.util.function.Function;
 
 public class SensorController {
     public static void initialiceSensors(double[] sensorValues, StackPane phArc, StackPane turbidityArc, StackPane tdlArc, StackPane totalResult, Label finalLetter, Label phValue, Label turbidityValue, Label tdlValue) {
-        double ph = sensorValues[0];                      // 0 a 14 - 7 es óptimo
-        double turbidity = sensorValues[1];               // 0 a 5 NTU - Mientras menos es mejor
-        double tdl = sensorValues[2];                     // 0 a 1200 mg/L - Mientras menos es mejor
+        double ph = sensorValues[0];                      // 0 a 14               - 7 es óptimo
+        double turbidity = sensorValues[1];               // 0 a 5 NTU            - Mientras menos es mejor
+        double tds = sensorValues[2];                     // 0 a 1200 mg/L = 1ppm - Mientras menos es mejor
 
         // Inicializar cada sensor
         // PH
@@ -27,10 +27,10 @@ public class SensorController {
         setupSensor(turbidityArc, turbidityValue, turbidity, "turbidity", SensorController::calculateTurbidityArcLength);
 
         // TDL
-        setupSensor(tdlArc, tdlValue, tdl, "tdl", SensorController::calculateTDLArcLength);
+        setupSensor(tdlArc, tdlValue, tds, "tds", SensorController::calculateTDLArcLength);
 
         // TOTAL RESULT
-        double finaPercentage = calculateFinalResult(ph, turbidity, tdl);
+        double finaPercentage = calculateFinalResult(ph, turbidity, tds);
         Rectangle[] recs = createTwoRectangles(finaPercentage);
         Group totalResultRectsGroup = new Group(recs[0], recs[1]);
         totalResult.getChildren().add(totalResultRectsGroup);
@@ -128,7 +128,7 @@ public class SensorController {
                     fullColor = Color.RED;
                 }
                 break;
-            case "tdl":
+            case "tds":
                 /*
                   Seguro: mg/L 0 - 200
                   Moderadamente Seguro: mg/L 201 - 400

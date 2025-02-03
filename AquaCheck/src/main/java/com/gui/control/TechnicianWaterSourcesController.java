@@ -31,7 +31,7 @@ public class TechnicianWaterSourcesController {
     private Label turbidityValue;
 
     @FXML
-    private Label tdlValue;
+    private Label tdsValue;
 
     @FXML
     private Label finalLetter;
@@ -43,7 +43,7 @@ public class TechnicianWaterSourcesController {
     private StackPane turbidityArc;
 
     @FXML
-    private StackPane tdlArc;
+    private StackPane tdsArc;
 
     @FXML
     private StackPane totalResult;
@@ -72,11 +72,11 @@ public class TechnicianWaterSourcesController {
             double[] sensorValues = new double[3];
             sensorValues[0] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getPhValue();
             sensorValues[1] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTurbidityValue();
-            sensorValues[2] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTDLValue();
-            SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
+            sensorValues[2] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTDSValue();
+            SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdsArc, totalResult, finalLetter, phValue, turbidityValue, tdsValue);
         } else {
             // No hay valores en el primer sensor kit
-            SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
+            SensorController.noValues(phValue, turbidityValue, tdsValue, finalLetter);
         }
     }
 

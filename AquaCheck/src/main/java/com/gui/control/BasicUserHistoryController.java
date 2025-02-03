@@ -66,7 +66,7 @@ public class BasicUserHistoryController {
     private StackPane turbidityArc;
 
     @FXML
-    private StackPane tdlArc;
+    private StackPane tdsArc;
 
     @FXML
     private StackPane totalResult;
@@ -113,9 +113,9 @@ public class BasicUserHistoryController {
             yAxis = new NumberAxis(0, 5, 1);
             yAxis.setLabel("Turbidity Values");
         }
-        else if (whatImDrawing.equals("tdl")) {
+        else if (whatImDrawing.equals("tds")) {
             yAxis = new NumberAxis(0, 1200, 100);
-            yAxis.setLabel("TDL Values");
+            yAxis.setLabel("TDS Values");
         }
         else {
             yAxis = new NumberAxis(0, 100, 10);
@@ -223,12 +223,12 @@ public class BasicUserHistoryController {
                 }
             }
         }
-        // =========================== TDL ========================================================
-        else if (whatImDrawing.equals("tdl")) {
+        // =========================== TDS ========================================================
+        else if (whatImDrawing.equals("tds")) {
             for (int i = 0; i < sensorValues.size(); i++) {
                 // Revisa si el timestamp es de timeInterval
                 if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
-                    series.getData().add(new XYChart.Data<>(graphPosition, sensorValues.get(i).getTDLValue()));
+                    series.getData().add(new XYChart.Data<>(graphPosition, sensorValues.get(i).getTDSValue()));
                     graphPosition++;
                 }
             }
@@ -238,7 +238,7 @@ public class BasicUserHistoryController {
             for (int i = 0; i < sensorValues.size(); i++) {
                 // Revisa si el timestamp es de timeInterval
                 if (sensorValues.get(i).getTimestamp().after(intervalStart)) {
-                    double r = calculateFinalResult(sensorValues.get(i).getPhValue(), sensorValues.get(i).getTurbidityValue(), sensorValues.get(i).getTDLValue());
+                    double r = calculateFinalResult(sensorValues.get(i).getPhValue(), sensorValues.get(i).getTurbidityValue(), sensorValues.get(i).getTDSValue());
                     series.getData().add(new XYChart.Data<>(graphPosition, r));
                     graphPosition++;
                 }
@@ -266,32 +266,32 @@ public class BasicUserHistoryController {
         return lineChart;
     }
 
-    // Método que nos calcula el resultado final (0-100%) a base de ph, turbidity y tdl
-    private static double calculateFinalResult(double ph, double turbidity, double tdl) {
+    // Método que nos calcula el resultado final (0-100%) a base de ph, turbidity y tds
+    private static double calculateFinalResult(double ph, double turbidity, double tds) {
         double percentage = 0;
 
         // Pesos iniciales
         double phWeight = 0.5;              // 50% por defecto
         double turbidityWeight = 0.25;      // 25% por defecto
-        double tdlWeight = 0.25;            // 25% por defecto
+        double tdsWeight = 0.25;            // 25% por defecto
 
-        // Aumentar el peso de turbidez o TDL si están en 'riesgo'
+        // Aumentar el peso de turbidez o TDS si están en 'riesgo'
         if (turbidity > 2) {                    // Turbidez en riesgo
             turbidityWeight += 0.15;            // Incrementar peso
             phWeight -= 0.1;                    // Reducir peso del pH
-            tdlWeight -= 0.05;                  // Reducir peso del TDL
+            tdsWeight -= 0.05;                  // Reducir peso del TDS
         }
-        if (tdl > 400) {                        // TDL en riesgo
-            tdlWeight += 0.15;                  // Incrementar peso
+        if (tds > 400) {                        // TDS en riesgo
+            tdsWeight += 0.15;                  // Incrementar peso
             phWeight -= 0.1;                    // Reducir peso del pH
             turbidityWeight -= 0.05;            // Reducir peso de la turbidez
         }
 
-        // Chequea que el ph, turbidez y tdl esten en valores potables o automáticamente obtiene la peor calificación
-        if (ph < 5 || ph > 9.5 || turbidity > 3 || tdl > 800){
+        // Chequea que el ph, turbidez y tds esten en valores potables o automáticamente obtiene la peor calificación
+        if (ph < 5 || ph > 9.5 || turbidity > 3 || tds > 800){
             percentage = 5;
         } else {
-            percentage = (calculatePhArcLength(ph) / 180 * 100 * phWeight) + (calculateTurbidityArcLength(turbidity) / 180 * 100 * turbidityWeight) + (calculateTDLArcLength(tdl) / 180 * 100 * tdlWeight);
+            percentage = (calculatePhArcLength(ph) / 180 * 100 * phWeight) + (calculateTurbidityArcLength(turbidity) / 180 * 100 * turbidityWeight) + (calculateTDSArcLength(tds) / 180 * 100 * tdsWeight);
         }
         return percentage;
     }
@@ -307,9 +307,9 @@ public class BasicUserHistoryController {
         return ((5 - turbidityValue) / 5) * 180; // 180 grados es el arco máximo
     }
 
-    private static double calculateTDLArcLength(double tdlValue) {
-        // Mientras menos sea tdl, más longitud de arco tendrá
-        return ((1200 - tdlValue) / 1200) * 180; // 180 grados es el arco máximo
+    private static double calculateTDSArcLength(double tdsValue) {
+        // Mientras menos sea tds, más longitud de arco tendrá
+        return ((1200 - tdsValue) / 1200) * 180; // 180 grados es el arco máximo
     }
 
     @FXML
@@ -630,7 +630,7 @@ public class BasicUserHistoryController {
         // Carga los gráficos lineales
         phArc.getChildren().add(drawLinealGraph("ph"));
         turbidityArc.getChildren().add(drawLinealGraph("turbidity"));
-        tdlArc.getChildren().add(drawLinealGraph("tdl"));
+        tdsArc.getChildren().add(drawLinealGraph("tds"));
         totalResult.getChildren().add(drawLinealGraph("finalResult"));
 
         // Inicializa los emails de visitantes

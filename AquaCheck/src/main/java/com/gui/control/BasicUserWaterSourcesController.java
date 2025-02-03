@@ -34,7 +34,7 @@ public class BasicUserWaterSourcesController {
     private Label turbidityValue;
 
     @FXML
-    private Label tdlValue;
+    private Label tdsValue;
 
     @FXML
     private Label finalLetter;
@@ -46,7 +46,7 @@ public class BasicUserWaterSourcesController {
     private StackPane turbidityArc;
 
     @FXML
-    private StackPane tdlArc;
+    private StackPane tdsArc;
 
     @FXML
     private StackPane totalResult;
@@ -126,11 +126,11 @@ public class BasicUserWaterSourcesController {
                 double[] sensorValues = new double[3];
                 sensorValues[0] = userFound.getVisibleSensorsKits().get(0).getSensorsValues().get(userFound.getVisibleSensorsKits().get(0).getSensorsValues().size() - 1).getPhValue();
                 sensorValues[1] = userFound.getVisibleSensorsKits().get(0).getSensorsValues().get(userFound.getVisibleSensorsKits().get(0).getSensorsValues().size() - 1).getTurbidityValue();
-                sensorValues[2] = userFound.getVisibleSensorsKits().get(0).getSensorsValues().get(userFound.getVisibleSensorsKits().get(0).getSensorsValues().size() - 1).getTDLValue();
-                SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
+                sensorValues[2] = userFound.getVisibleSensorsKits().get(0).getSensorsValues().get(userFound.getVisibleSensorsKits().get(0).getSensorsValues().size() - 1).getTDSValue();
+                SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdsArc, totalResult, finalLetter, phValue, turbidityValue, tdsValue);
             } else {
                 // No hay valores en el primer sensor kit
-                SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
+                SensorController.noValues(phValue, turbidityValue, tdsValue, finalLetter);
             }
         }
         // Carga el número de notificaciones
@@ -206,12 +206,12 @@ public class BasicUserWaterSourcesController {
             double[] sensorValues = new double[3];
             sensorValues[0] = userFound.getVisibleSensorsKits().get(index).getSensorsValues().get(userFound.getVisibleSensorsKits().get(index).getSensorsValues().size() - 1).getPhValue();
             sensorValues[1] = userFound.getVisibleSensorsKits().get(index).getSensorsValues().get(userFound.getVisibleSensorsKits().get(index).getSensorsValues().size() - 1).getTurbidityValue();
-            sensorValues[2] = userFound.getVisibleSensorsKits().get(index).getSensorsValues().get(userFound.getVisibleSensorsKits().get(index).getSensorsValues().size() - 1).getTDLValue();
-            SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdlArc, totalResult, finalLetter, phValue, turbidityValue, tdlValue);
+            sensorValues[2] = userFound.getVisibleSensorsKits().get(index).getSensorsValues().get(userFound.getVisibleSensorsKits().get(index).getSensorsValues().size() - 1).getTDSValue();
+            SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdsArc, totalResult, finalLetter, phValue, turbidityValue, tdsValue);
         }
         else {
             // No hay valores en el primer sensor kit
-            SensorController.noValues(phValue, turbidityValue, tdlValue, finalLetter);
+            SensorController.noValues(phValue, turbidityValue, tdsValue, finalLetter);
         }
 
         // Carga el número de notificaciones
