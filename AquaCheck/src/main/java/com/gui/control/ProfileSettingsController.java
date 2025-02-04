@@ -9,6 +9,8 @@ import model.User;
 
 import java.util.Vector;
 
+import static com.gui.control.JSonController.hasInvalidCharacters;
+
 public class ProfileSettingsController {
     // Atributos
     @FXML
@@ -63,7 +65,7 @@ public class ProfileSettingsController {
         int userIndex = -1;
         String name = txtName.getText();
         String surname = txtSurname.getText();
-        String email = txtEmail.getText();
+        String email = txtEmail.getText().toLowerCase();
         String phone = txtPhone.getText();
 
         String password = null;
@@ -132,26 +134,51 @@ public class ProfileSettingsController {
 
         // Verifica si se cambio de email y lo cambia si es válido
         if (!email.isEmpty() & !email.equals(userFound.getEmail())) {
-            // Condición que comprueba que el email no haya sido utilizado por otro usuario
-            boolean emailUsado = false;
-                // Verifica que el email no haya sido usado
-                for (i = 0; i < usersList.size(); i++){
-                    if (usersList.get(i).getEmail().equals(email)){
-                        emailUsado = true;
-                    }
-                }
-            if (!emailUsado) {
-                usersList.get(userIndex).setEmail(email);
-                txtEmail.getStyleClass().remove("red-border");
-                dataUpdated = true;
-            } else {
+            // Condición que comprueba que incluye el caracter '@'
+            if (email.indexOf('@') == -1) {
                 // Label Resultado
-                lblResult.setText("This email address is currently registered with another account.");
+                lblResult.setText("Missing '@' in the email address.");
                 lblResult.setStyle("-fx-text-fill: red;");
 
                 // Verifica que el borde rojo no este ya añadido
                 if (!txtEmail.getStyleClass().contains("red-border")) {
                     txtEmail.getStyleClass().add("red-border");
+                }
+            }
+            else {
+                if (hasInvalidCharacters(email)) {
+                    // Label Resultado
+                    lblResult.setText("The email address contains invalid characters.");
+                    lblResult.setStyle("-fx-text-fill: red;");
+
+                    // Verifica que el borde rojo no este ya añadido
+                    if (!txtEmail.getStyleClass().contains("red-border")) {
+                        txtEmail.getStyleClass().add("red-border");
+                    }
+                }
+                else {
+                    // Condición que comprueba que el email no haya sido utilizado por otro usuario
+                    boolean emailUsado = false;
+                    // Verifica que el email no haya sido usado
+                    for (i = 0; i < usersList.size(); i++) {
+                        if (usersList.get(i).getEmail().equals(email)) {
+                            emailUsado = true;
+                        }
+                    }
+                    if (!emailUsado) {
+                        usersList.get(userIndex).setEmail(email);
+                        txtEmail.getStyleClass().remove("red-border");
+                        dataUpdated = true;
+                    } else {
+                        // Label Resultado
+                        lblResult.setText("This email address is currently registered with another account.");
+                        lblResult.setStyle("-fx-text-fill: red;");
+
+                        // Verifica que el borde rojo no este ya añadido
+                        if (!txtEmail.getStyleClass().contains("red-border")) {
+                            txtEmail.getStyleClass().add("red-border");
+                        }
+                    }
                 }
             }
         }

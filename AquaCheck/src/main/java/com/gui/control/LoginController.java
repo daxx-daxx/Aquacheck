@@ -129,7 +129,7 @@ public class LoginController {
     // Método que se ejecuta al presionar el botón de 'Continue'
     @FXML
     private void continueButtonPressed() {
-        String email = txtFieldEmail.getText();
+        String email = txtFieldEmail.getText().toLowerCase();
         String password;
         // Mira cual TextField es donde se ingreso la última contraseña
         if (eyeOpen) {
@@ -153,7 +153,7 @@ public class LoginController {
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
             // Verifica que el email existe
             for (int i = 0; i < usersList.size(); i++){
-                if (usersList.get(i).getEmail().equals(email)){
+                if (usersList.get(i).getEmail().equals(email)) {
                     userFound = usersList.get(i);
                 }
             }

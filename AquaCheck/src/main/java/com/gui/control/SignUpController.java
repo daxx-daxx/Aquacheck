@@ -137,7 +137,7 @@ public class SignUpController {
         String name = txtFieldName.getText().trim();
         String surname = txtFieldSurname.getText().trim();
         String phone = txtFieldPhone.getText().trim();
-        String email = txtFieldEmail.getText().trim();
+        String email = txtFieldEmail.getText().trim().toLowerCase();
         String password = txtFieldPassword.getText().trim();
         String passwordConfirmation = txtFieldPasswordConfirmation.getText().trim();
         String visiblePassword = txtFieldVisiblePassword.getText().trim();
@@ -170,18 +170,18 @@ public class SignUpController {
             }
         }
 
-        // Condición que comprueba que el email no este vacío y que no haya sido utilizado por otro usuario
+        // Condición que comprueba que el email no este vacío, que tenga '@' y que no haya sido utilizado por otro usuario
         boolean emailUsado = false;
         // Pasa el Json a un Vector
         Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        if (!email.isEmpty()){
+        if (!email.isEmpty() && email.indexOf('@') != -1 && !JSonController.hasInvalidCharacters(email)) {
             // Verifica que el email no haya sido usado
             for (int i = 0; i < usersList.size(); i++){
-                if (usersList.get(i).getEmail().equals(email)){
+                if (usersList.get(i).getEmail().equals(email)) {
                     emailUsado = true;
                 }
             }
-            if (!emailUsado){txtFieldEmail.getStyleClass().remove("red-border");validaciones++;}
+            if (!emailUsado) {txtFieldEmail.getStyleClass().remove("red-border");validaciones++;}
             else {
                 // Verifica que el borde rojo no haya sido agregado aún
                 if (!txtFieldEmail.getStyleClass().contains("red-border")){

@@ -23,7 +23,7 @@ public class ForgotPasswordController {
     // Método que se ejecuta al presionar el botón de 'Continue'
     @FXML
     public void forgotMyPassword(){
-        String email = txtFieldEmail.getText();
+        String email = txtFieldEmail.getText().toLowerCase();
         String name = "";
         String password = "";
         String newPassword = "";

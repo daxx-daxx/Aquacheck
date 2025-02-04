@@ -177,6 +177,17 @@ public class JSonController {
         }
     }
 
+    // Método que comprueba que un email no tenga caracteres inválidos
+    public static boolean hasInvalidCharacters(String email) {
+        String invalidChars = " ,:;<>[]{}()\\";
+        for (char c : email.toCharArray()) {
+            if (invalidChars.indexOf(c) != -1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Método que encripta la contraseña
     public static String hashPassword(String plainPassword) {
         return BCrypt.hashpw(plainPassword, BCrypt.gensalt());

@@ -493,7 +493,7 @@ public class VisitorUserController {
 
         // Encuentra el usuario que usa ese email
         for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(email)){
+            if (usersList.get(i).getEmail().equals(email)) {
                 userFound = usersList.get(i);
             }
         }

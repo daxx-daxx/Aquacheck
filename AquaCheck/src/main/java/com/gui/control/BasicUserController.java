@@ -29,6 +29,21 @@ public class BasicUserController {
     private String email;
 
     @FXML
+    private Button btnReport;
+
+    @FXML
+    private Button btnDeleteWaterSource;
+
+    @FXML
+    private Button btnManageVisitors;
+
+    @FXML
+    private Button btnAddVisitor;
+
+    @FXML
+    private Button btnAddWaterSource;
+
+    @FXML
     private Label lblHi;
 
     @FXML
@@ -59,9 +74,6 @@ public class BasicUserController {
     private StackPane totalResult;
 
     @FXML
-    private Button btnAddWaterSource;
-
-    @FXML
     private HBox btnsWaterSources;
 
     @FXML
@@ -74,7 +86,7 @@ public class BasicUserController {
     private StackPane notificationsBell;
 
     @FXML
-    StackPane profilePane;
+    private StackPane profilePane;
 
     @FXML
     private FontAwesomeIcon configurationPane;
@@ -92,6 +104,11 @@ public class BasicUserController {
         // Si no hay ningún water source
         if (userFound.getOwnedSensorsKits().isEmpty()) {
             lblHomeWell.setText("No Sensor Kit Added");
+            // Desactiva los botones (4): 'Report Malfunction', 'Delete Water Source', 'Manage Visitors', 'Add Visitor'
+            btnReport.setDisable(true);
+            btnDeleteWaterSource.setDisable(true);
+            btnManageVisitors.setDisable(true);
+            btnAddVisitor.setDisable(true);
         } else {
             // Botones de Water Sources
             if (!userFound.getOwnedSensorsKits().isEmpty()) {
@@ -535,64 +552,62 @@ public class BasicUserController {
     public void createReport() {
         boolean isCompleted = false;
 
-        if (!userFound.getOwnedSensorsKits().isEmpty()) {
-            // Carga la ventana interna - secundaria
-            try {
-                // Cargar el contenido de la nueva ventana desde el archivo FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/createReport.fxml"));
-                Parent root = loader.load();
+        // Carga la ventana interna - secundaria
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/createReport.fxml"));
+            Parent root = loader.load();
 
-                // Obtener el controlador de la ventana secundaria
-                CreateReportController secondaryController = loader.getController();
+            // Obtener el controlador de la ventana secundaria
+            CreateReportController secondaryController = loader.getController();
 
-                // Crear un nuevo Stage (ventana)
-                Stage newStage = new Stage();
-                newStage.setTitle("AquaCheck - Create Report");
-                newStage.setScene(new Scene(root));
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Create Report");
+            newStage.setScene(new Scene(root));
 
-                // Configurar la ventana como modal (bloquea interacción con otras ventanas)
-                newStage.initModality(Modality.APPLICATION_MODAL);
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
 
-                // Mostrar la ventana encima
-                newStage.showAndWait(); // Bloquea hasta que se cierre
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
 
-                // Obtener el valor del TextField de la ventana secundaria
-                isCompleted = secondaryController.getCompleted();
-                if (isCompleted) {
-                    // Mira en que Sensor Kit estas
-                    SensorKit thisSensorKit = null;
-                    for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
-                        if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                            thisSensorKit = userFound.getOwnedSensorsKits().get(i);
-                        }
+            // Obtener el valor del TextField de la ventana secundaria
+            isCompleted = secondaryController.getCompleted();
+            if (isCompleted) {
+                // Mira en que Sensor Kit estas
+                SensorKit thisSensorKit = null;
+                for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
+                    if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
+                        thisSensorKit = userFound.getOwnedSensorsKits().get(i);
                     }
-
-                    // Agrega el Report al Usuario
-                    Report reportCreated = new Report(
-                            JSonController.generateUniqueIdReports(JSonController.returnVectorFromJsonAArray()),
-                            secondaryController.getReportName(), thisSensorKit.getName(),
-                            userFound.getId(),
-                            "Open",
-                            secondaryController.getDepartment(),
-                            secondaryController.getCategory(),
-                            secondaryController.getNotes());
-                    userFound.getReportList().add(reportCreated);
-
-                    // Mira cual es el index de mi usuario
-                    Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-                    int i = 0;
-                    do {
-                        if (usersList.get(i).getId() == userFound.getId()) {
-                            usersList.get(i).getReportList().add(reportCreated);
-                            break;
-                        }
-                        i++;
-                    } while (i < usersList.size());
-                    JSonController.vectorToJson(usersList);
                 }
-            } catch (Exception e) {
-                e.printStackTrace();
+
+                // Agrega el Report al Usuario
+                Report reportCreated = new Report(
+                        JSonController.generateUniqueIdReports(JSonController.returnVectorFromJsonAArray()),
+                        secondaryController.getReportName(), thisSensorKit.getName(),
+                        userFound.getId(),
+                        "Open",
+                        secondaryController.getDepartment(),
+                        secondaryController.getCategory(),
+                        secondaryController.getNotes());
+                userFound.getReportList().add(reportCreated);
+
+                // Mira cual es el index de mi usuario
+                Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+                int i = 0;
+                do {
+                    if (usersList.get(i).getId() == userFound.getId()) {
+                        usersList.get(i).getReportList().add(reportCreated);
+                        break;
+                    }
+                    i++;
+                } while (i < usersList.size());
+                JSonController.vectorToJson(usersList);
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -915,7 +930,7 @@ public class BasicUserController {
 
         // Encuentra el usuario que usa ese email
         for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(email)){
+            if (usersList.get(i).getEmail().equals(email)) {
                 userFound = usersList.get(i);
             }
         }

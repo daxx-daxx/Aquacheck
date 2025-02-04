@@ -545,7 +545,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "paulAllen@gmail.com"
+          "paulallen@gmail.com"
         ]
       }
     ],
@@ -652,7 +652,7 @@
     "name": "Jake",
     "surname": "Sully",
     "role": "basicUser",
-    "email": "jakeSully@gmail.com",
+    "email": "jakesully@gmail.com",
     "password": "$2a$10$wCSQZaj4XMuh1S5ayulPK.Ny8mj2md36gkycaye0k/iO1Bn6QgTue",
     "phone": "589674859",
     "timestamp": "Jan 7, 2025, 6:45:47 PM",
@@ -831,7 +831,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "erickPuente@gmail.com"
+          "erickpuente@gmail.com"
         ]
       }
     ],
@@ -844,7 +844,7 @@
     "name": "Erick",
     "surname": "De la puente",
     "role": "visitorUser",
-    "email": "erickPuente@gmail.com",
+    "email": "erickpuente@gmail.com",
     "password": "$2a$10$khgbBBXnyoiARv0fzGFRielR0VwnOeUEqif0Mino/pVXDs7yJZzl.",
     "phone": "564379790",
     "timestamp": "Jan 7, 2025, 6:56:38 PM",
@@ -928,7 +928,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "erickPuente@gmail.com"
+          "erickpuente@gmail.com"
         ]
       }
     ],
@@ -1036,7 +1036,7 @@
     "name": "Paul",
     "surname": "Allen",
     "role": "visitorUser",
-    "email": "paulAllen@gmail.com",
+    "email": "paulallen@gmail.com",
     "password": "$2a$10$RHYGZ1KpSxqnv0vNsA5H9ureusQ2ijAweeyW3OP8yNNilT3b3KGC2",
     "phone": "548967845",
     "timestamp": "Jan 7, 2025, 7:00:14 PM",
@@ -1120,7 +1120,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "paulAllen@gmail.com"
+          "paulallen@gmail.com"
         ]
       }
     ],
@@ -1132,7 +1132,7 @@
     "name": "Barry",
     "surname": "Allen",
     "role": "basicUser",
-    "email": "barryAllen@gmail.com",
+    "email": "barryallen@gmail.com",
     "password": "$2a$10$9.3.L02t39S1YUWjiqoDzu5bHTeGBwsXiSK3qXLealfqLW9/poEdW",
     "phone": "548965723",
     "timestamp": "Jan 7, 2025, 7:01:40 PM",
@@ -1215,7 +1215,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "fakeFrank@gmail.com"
+          "fakefrank@gmail.com"
         ]
       },
       {
@@ -1405,7 +1405,7 @@
     "name": "Frank W",
     "surname": "Abagnale Jr",
     "role": "visitorUser",
-    "email": "fakeFrank@gmail.com",
+    "email": "fakefrank@gmail.com",
     "password": "$2a$10$UbzyO1JlNq3C6BIoWRR4me/bmCZ2GObAt9NKklRd.ehR4U.mQaEuq",
     "phone": "156358496",
     "timestamp": "Jan 7, 2025, 7:05:41 PM",
@@ -1489,7 +1489,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "fakeFrank@gmail.com"
+          "fakefrank@gmail.com"
         ]
       }
     ],
@@ -1501,7 +1501,7 @@
     "name": "Robert",
     "surname": "Oppenheimer",
     "role": "technicianUser",
-    "email": "oppenheimer@losAlamos.com",
+    "email": "oppenheimer@losalamos.com",
     "password": "$2a$10$Wg8jTO9a4qn0F47OMdTzVujo.VNiN0NDlWDtNVnSByAtwnziDQkFu",
     "phone": "996587456",
     "timestamp": "Jan 7, 2025, 7:08:55 PM",
@@ -1515,7 +1515,7 @@
     "name": "Profesor Hubert",
     "surname": "Farnsworth",
     "role": "basicUser",
-    "email": "profesorHubert@futurama.com",
+    "email": "profesorhubert@futurama.com",
     "password": "$2a$10$o/mTok8NGu8UtBImarkXjO.TDjd3zFz5eCdtLGpkqE9uGLJ.b6ixu",
     "phone": "617856935",
     "timestamp": "Jan 7, 2025, 7:11:15 PM",
@@ -1598,7 +1598,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "leela@planetExpress@gmail.com"
+          "leela@planetexpress@gmail.com"
         ]
       }
     ],
@@ -1611,8 +1611,8 @@
     "name": "Turanga",
     "surname": "Leela",
     "role": "visitorUser",
-    "email": "leela@planetExpress@gmail.com",
-    "password": "$2a$10$jS3797bF6uDSoxx85mdhF.Ge.W9v7BUdRYleZPdQpYBECLabWErGS",
+    "email": "leela@planetexpress@gmail.com",
+    "password": "$2a$10$LlQz1x15p1hsesBDoAGJXO3Lw3dUKTDpkSL5YuTBRrCAYwVmWAKIu",
     "phone": "685472169",
     "timestamp": "Jan 7, 2025, 7:12:46 PM",
     "ownedSensorsKits": [],
@@ -1695,7 +1695,7 @@
           }
         ],
         "usersEmailWithVisibleAcces": [
-          "leela@planetExpress@gmail.com"
+          "leela@planetexpress@gmail.com"
         ]
       }
     ],
