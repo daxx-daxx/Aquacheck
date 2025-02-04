@@ -186,6 +186,17 @@ public class ReportsController {
         String selectedDepartment = cbDepartments.getValue();
         String searchText = txtFieldSearch.getText().toLowerCase();
 
+        // Restaurar los datos originales directamente en caso pongas All...
+        if ("All Status".equals(selectedStatus) &&
+            "All Categories".equals(selectedCategory) &&
+            "All Departments".equals(selectedDepartment) &&
+            searchText.isEmpty()) {
+
+            reportsTable.setItems(data);
+            reportsTable.refresh();
+            return;
+        }
+
         // Crear la lista filtrada a partir de los datos originales
         ObservableList<Report> filteredData = FXCollections.observableArrayList();
         for (Report report : data) {
@@ -208,13 +219,16 @@ public class ReportsController {
 
     @FXML
     public void clearFilters() {
-        // Combo Box's
+        // Resetear los filtros
         cbStatus.setValue("All Status");
         cbDepartments.setValue("All Departments");
         cbCategories.setValue("All Categories");
-
-        // Search TextField
         txtFieldSearch.setText("");
+
+        // Restaurar los datos originales
+        reportsTable.setItems(data);
+        // Refrescar la tabla
+        reportsTable.refresh();
     }
 
     @FXML
