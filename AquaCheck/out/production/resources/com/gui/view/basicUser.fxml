@@ -73,6 +73,11 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
+                        <Button mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="History Toggle" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="75.0" />
+                           </StackPane.margin>
+                        </Button>
                      </children>
                   </StackPane>
                   <HBox alignment="CENTER" prefHeight="157.0" prefWidth="703.0" spacing="75.0" VBox.vgrow="ALWAYS">
@@ -230,7 +235,7 @@
                                     <Insets />
                                  </VBox.margin>
                               </StackPane>
-                              <Label fx:id="finalLetter" layoutX="327.0" layoutY="25.0" text="A" textAlignment="CENTER" textFill="GREEN">
+                              <Label fx:id="finalLetter" layoutX="327.0" layoutY="25.0" text="N/A" textAlignment="CENTER">
                                  <font>
                                     <Font name="System Bold" size="36.0" />
                                  </font>
@@ -247,8 +252,8 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
                      <children>
-                          <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
-                          <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
+                          <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
+                          <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
                         <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
                      </children>
                   </HBox>
@@ -303,7 +308,7 @@
                                     <Insets right="115.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="Water Sources" />
+                              <JFXButton onAction="#viewWaterSources" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="Water Sources" />
                            </children>
                         </StackPane>
                         <StackPane layoutX="137.0" layoutY="10.0" prefHeight="39.0" prefWidth="149.0" stylesheets="@../../../css/header.css">
@@ -313,7 +318,7 @@
                                     <Insets right="100.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
+                              <JFXButton onMouseClicked="#viewMyReports" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
                            </children>
                         </StackPane>
                      </children>
@@ -323,13 +328,13 @@
                   </HBox>
                   <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="25.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <StackPane>
+                        <StackPane fx:id="notificationsBell">
                            <children>
                               <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
-                              <StackPane>
+                              <StackPane fx:id="notifications">
                                  <children>
                                     <Circle fill="#ff2121" radius="5.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.3" />
-                                    <Label text="1" textAlignment="CENTER" textFill="WHITE">
+                                    <Label fx:id="notificationsNumber" onMouseClicked="#notifications" text="1" textAlignment="CENTER" textFill="WHITE">
                                        <font>
                                           <Font name="System Bold" size="8.0" />
                                        </font>
@@ -341,8 +346,8 @@
                               </StackPane>
                            </children>
                         </StackPane>
-                        <FontAwesomeIcon fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
-                        <StackPane>
+                        <FontAwesomeIcon fx:id="configurationPane" fill="WHITE" glyphName="COG" onMouseClicked="#settings" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
+                        <StackPane fx:id="profilePane" onMouseClicked="#signOut">
                            <children>
                               <Circle fill="#636ae8" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" />
                               <FontAwesomeIcon fill="#ffffff00" glyphName="USER" stroke="WHITE" strokeWidth="1.2" />

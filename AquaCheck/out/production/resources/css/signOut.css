@@ -1,0 +1,20 @@
+/* Botón Sign Out */
+.signOutButton {
+    -fx-background-color: #FF5733;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12px;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+}
+
+.signOutButton:hover {
+    -fx-background-color: #C44126;
+}
+
+/* Imagen circular */
+.circle {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0.0, 0.0, 4.0);
+}

@@ -10,10 +10,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 
+import java.sql.SQLException;
 import java.util.Objects;
 import java.util.Vector;
 
@@ -77,9 +79,6 @@ public class BasicUserController {
     private HBox btnsWaterSources;
 
     @FXML
-    private StackPane btnsTimeIntervals;
-
-    @FXML
     private StackPane notifications;
 
     @FXML
@@ -101,6 +100,9 @@ public class BasicUserController {
     // Métodos
     // Método que se ejecuta al iniciar
     public void initializeManually() {
+        // Le agrega al userFound sus OwnedSensorKits
+        userFound = ConnectionDB.giveHimHisWaterSources(userFound);
+
         // Si no hay ningún water source
         if (userFound.getOwnedSensorsKits().isEmpty()) {
             lblHomeWell.setText("No Sensor Kit Added");
@@ -153,13 +155,14 @@ public class BasicUserController {
 
             // Inicializa los emails de visitantes
             visitorsEmails = new Vector<>();
-            // Añade los visitantes al vector - mira en que Sensor Kit estas
+            // Añade los visitantes al vector - mira en que Water Source estas
             SensorKit thisSensorKit = null;
             for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                 if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
                     thisSensorKit = userFound.getOwnedSensorsKits().get(i);
                 }
             }
+            thisSensorKit = ConnectionDB.giveTheWaterSourceHisVisitorsUsers(thisSensorKit);
             if (!thisSensorKit.getUsersEmailWithVisibleAcces().isEmpty()) {
                 visitorsEmails = thisSensorKit.getUsersEmailWithVisibleAcces();
             }
@@ -177,6 +180,7 @@ public class BasicUserController {
             }
         }
         // Carga el número de notificaciones
+        userFound = ConnectionDB.giveHimHisInvitations(userFound);
         if (!userFound.getPendingInvitations().isEmpty()) {
             notifications.setVisible(true);
             // Mira si tiene menos de 10 notificaciones
@@ -213,8 +217,12 @@ public class BasicUserController {
 
                 // Crear un nuevo Stage (ventana)
                 Stage newStage = new Stage();
-                newStage.setTitle("AquaCheck - Add Visitor");
+                newStage.setTitle("AquaCheck - Add Water Source");
                 newStage.setScene(new Scene(root));
+
+                // Cargar la imagen del logo y aplicarla a la nueva ventana
+                Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+                newStage.getIcons().add(logo);
 
                 // Configurar la ventana como modal (bloquea interacción con otras ventanas)
                 newStage.initModality(Modality.APPLICATION_MODAL);
@@ -229,40 +237,14 @@ public class BasicUserController {
             }
 
             if (!wellName.equals("Error")) {
-                int idAUsar = -1;
-                boolean idUsable;
-                // Mirada que id le corresponde
-                // Revisa si es que hay 0 sensor kits
-                if (userFound.getOwnedSensorsKits().isEmpty()) {
-                    idAUsar = 1;
-                } else {
-                    for (int i = 1; i <= (userFound.getOwnedSensorsKits().size() + 1); i++) {
-                        idUsable = true;
-                        for (int j = 0; j < userFound.getOwnedSensorsKits().size(); j++) {
-                            // Dividir el id usando el guion (los id's son como: 120-1)[IdUsuario - IdSensorKit]
-                            String[] parts = userFound.getOwnedSensorsKits().get(j).getId().split("-");
-                            if (Integer.parseInt(parts[1]) == i) {
-                                idUsable = false;
-                                break;
-                            }
-                        }
-                        if (idUsable) {
-                            idAUsar = i;
-                            break;
-                        }
-                    }
-                }
-
-                String idSensorKit = userFound.getId() + "-" + idAUsar;
-
-                // Modifica en usersList nuestro usuario con su sensorKitList
-                Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-                // Encuentra el usuario
-                for (int i = 0; i < usersList.size(); i++) {
-                    if (usersList.get(i).getEmail().equals(userFound.getEmail())) {
-                        usersList.get(i).getOwnedSensorsKits().add(new SensorKit(idSensorKit, wellName));
-                        JSonController.vectorToJson(usersList);
-                    }
+                try {
+                    // Inserta el Water Source a la BD
+                    int waterSourceId = ConnectionDB.insertWaterSource(wellName, -1, -1, -1);
+                    // Inserta el View a la BD
+                    // relationWithWaterSource: '0' you own it, '1' you are invited, '2' you are a visitor
+                    ConnectionDB.insertViews(userFound.getId(), waterSourceId, 0);
+                } catch (SQLException e) {
+                    e.printStackTrace();
                 }
 
                 // Carga la siguiente ventana
@@ -286,16 +268,14 @@ public class BasicUserController {
                     e.printStackTrace();
                 }
             }
-            // Si es que cerro la ventana
-            else {
-
-            }
         }
     }
 
     @FXML
     public void addVisitor() {
         String visitorEmail = "Error";
+        String visitorName = "Error";
+        int idVisitorUser = -1;
 
         // Mira en que Sensor Kit estas
         SensorKit thisSensorKit = null;
@@ -321,6 +301,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Add Visitor");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -329,25 +313,23 @@ public class BasicUserController {
 
             // Obtener el valor del TextField de la ventana secundaria
             visitorEmail = secondaryController.getTextFieldValue();
+            visitorName = secondaryController.getVisitorName();
+            idVisitorUser = secondaryController.getIdVisitorUser();
         } catch (Exception e) {
             e.printStackTrace();
         }
 
         if (!visitorEmail.equals("Error")) {
-            // Busca el index del usuario del email proporcionado y el index de tu usuario
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-            int indexVisitorUser = -1;
-            for (int i = 0; i < usersList.size(); i++) {
-                if (usersList.get(i).getEmail().equals(visitorEmail)) {
-                    indexVisitorUser = i;
-                }
+            // Inserta el View a la BD
+            // relationWithWaterSource: '0' you own it, '1' you are invited, '2' you are a visitor, '3' invitation rejected
+            try {
+                ConnectionDB.insertViews(idVisitorUser, thisSensorKit.getId(), 1);
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
 
-            // Agrega la invitación al usuario invitado :D
-            usersList.get(indexVisitorUser).getPendingInvitations().add(new Invitation(userFound.getId(), usersList.get(indexVisitorUser).getId(), thisSensorKit.getId()));
-            JSonController.vectorToJson(usersList);
             // Mandarle un correo notificando la invitación al usuario invitado
-            JSonController.sendEmail(visitorEmail, userFound.getName() + " has invited you to join his well!", usersList.get(indexVisitorUser).getName() + ", " + userFound.getName() + " " + userFound.getSurname() + " has invited you to join his " + thisSensorKit.getName() + " well!");
+            JSonController.sendEmail(visitorEmail, userFound.getName() + " has invited you to join his well!", visitorName + ", " + userFound.getName() + " " + userFound.getSurname() + " has invited you to join his " + thisSensorKit.getName() + " well!");
         }
     }
 
@@ -369,6 +351,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Notifications");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -379,6 +365,8 @@ public class BasicUserController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        userFound = ConnectionDB.giveHimHisInvitations(userFound);
         // Actualiza el número de notificaciones
         if (!userFound.getPendingInvitations().isEmpty()) {
             notifications.setVisible(true);
@@ -419,11 +407,11 @@ public class BasicUserController {
 
     @FXML
     public void manageVisitors() {
-        // Mira en que Sensor Kit estas
-        SensorKit thisSensorKit = null;
+        // Mira en que Water Source estas
+        SensorKit thisWaterSource = null;
         for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
             if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                thisWaterSource = userFound.getOwnedSensorsKits().get(i);
             }
         }
 
@@ -435,7 +423,7 @@ public class BasicUserController {
             // Obtener el controlador de la ventana secundaria
             ManageVisitorsController manageVisitorsController = loader.getController();
             manageVisitorsController.addVisitorToVBox(visitorsEmails);
-            manageVisitorsController.setSensorKit(thisSensorKit);
+            manageVisitorsController.setSensorKit(thisWaterSource);
             manageVisitorsController.setUserFound(userFound);
             manageVisitorsController.setBasicUserController(this);
 
@@ -444,6 +432,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Manage Visitors");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -451,7 +443,7 @@ public class BasicUserController {
             newStage.showAndWait(); // Bloquea hasta que se cierre
 
             // Actualiza los emails de visitantes
-            visitorsEmails = manageVisitorsController.getSensorKit().getUsersEmailWithVisibleAcces();
+            visitorsEmails = manageVisitorsController.getWaterSource().getUsersEmailWithVisibleAcces();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -460,6 +452,7 @@ public class BasicUserController {
     @FXML
     public void changeWaterSource(Button buttonPressed) {
         lblHomeWell.setText(buttonPressed.getText());
+        userFound = ConnectionDB.giveHimHisWaterSources(userFound);
 
         // Busca el index
         int index = 0;
@@ -471,7 +464,7 @@ public class BasicUserController {
         } while (index < userFound.getOwnedSensorsKits().size());
 
         // Botones de Water Sources
-        if (userFound.getOwnedSensorsKits().size() > 0) {
+        if (!userFound.getOwnedSensorsKits().isEmpty()) {
             for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                 // Agrega Botones
                 Button button = new Button(userFound.getOwnedSensorsKits().get(i).getName());
@@ -566,6 +559,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Create Report");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -575,36 +572,16 @@ public class BasicUserController {
             // Obtener el valor del TextField de la ventana secundaria
             isCompleted = secondaryController.getCompleted();
             if (isCompleted) {
-                // Mira en que Sensor Kit estas
-                SensorKit thisSensorKit = null;
+                // Mira en que Water Source estas
+                SensorKit thisWaterSource = null;
                 for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                     if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                        thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                        thisWaterSource = userFound.getOwnedSensorsKits().get(i);
                     }
                 }
 
-                // Agrega el Report al Usuario
-                Report reportCreated = new Report(
-                        JSonController.generateUniqueIdReports(JSonController.returnVectorFromJsonAArray()),
-                        secondaryController.getReportName(), thisSensorKit.getName(),
-                        userFound.getId(),
-                        "Open",
-                        secondaryController.getDepartment(),
-                        secondaryController.getCategory(),
-                        secondaryController.getNotes());
-                userFound.getReportList().add(reportCreated);
-
-                // Mira cual es el index de mi usuario
-                Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-                int i = 0;
-                do {
-                    if (usersList.get(i).getId() == userFound.getId()) {
-                        usersList.get(i).getReportList().add(reportCreated);
-                        break;
-                    }
-                    i++;
-                } while (i < usersList.size());
-                JSonController.vectorToJson(usersList);
+                // Inserta el Report en el DB
+                ConnectionDB.insertReport(thisWaterSource.getId(), secondaryController.getReportName(), secondaryController.getCategory(), "Open", secondaryController.getDepartment(), secondaryController.getNotes());
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -630,6 +607,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Sign Out");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -645,7 +626,7 @@ public class BasicUserController {
     }
 
     @FXML
-    public void settings(){
+    public void settings() {
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -661,6 +642,10 @@ public class BasicUserController {
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Settings");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -701,6 +686,9 @@ public class BasicUserController {
 
     @FXML
     public void viewMyReports() {
+        // Actualiza al usuario con sus reportes
+        userFound = ConnectionDB.giveHimHisReports(userFound);
+
         // Carga la siguiente ventana
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -739,6 +727,10 @@ public class BasicUserController {
             newStage.setTitle("AquaCheck - Delete Confirmation");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -752,42 +744,17 @@ public class BasicUserController {
             delete = false;
         }
 
-        if (delete & !userFound.getOwnedSensorsKits().isEmpty()) {
-            // Mira en que Sensor Kit estas
-            SensorKit thisSensorKit = null;
-            for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
+        if (delete) {
+            // Borrar de la BD una fila de la tabla Water_source y la view se borra en cascada
+            // Bucle para encontrar el ID de la Water Source a eliminar (poner isVisible = 1)
+            int i = 0;
+            do {
                 if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                    thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                    ConnectionDB.updateWaterSourceIsVisible(userFound.getOwnedSensorsKits().get(i).getId(), 1);
+                    break;
                 }
-            }
-            // Busca el index de tu usuario
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-            int indexUser = -1;
-            for (int i = 0; i < usersList.size(); i++) {
-                if (usersList.get(i).getId() == userFound.getId()) {
-                    indexUser = i;
-                }
-            }
-            // Busca el index del Sensor Kit dentro de tu usuario
-            int indexOwnerUserSensorKit = -1;
-            for (int i = 0; i < usersList.get(indexUser).getOwnedSensorsKits().size(); i++) {
-                if (usersList.get(indexUser).getOwnedSensorsKits().get(i).getId().equals(thisSensorKit.getId())) {
-                    indexOwnerUserSensorKit = i;
-                }
-            }
-
-            // Elimina el Sensor Kit de tu usuario
-            usersList.get(indexUser).getOwnedSensorsKits().remove(indexOwnerUserSensorKit);
-            // Elimina el Sensor Kit de los usuarios visitantes
-            for (int i = 0; i < usersList.size(); i++) {
-                for (int j = 0; j < usersList.get(i).getVisibleSensorsKits().size(); j++) {
-                    if (usersList.get(i).getVisibleSensorsKits().get(j).getId().equals(thisSensorKit.getId())) {
-                        usersList.get(i).getVisibleSensorsKits().remove(j);
-                    }
-                }
-            }
-            // Actualiza el JSon
-            JSonController.vectorToJson(usersList);
+                i++;
+            } while (i < userFound.getOwnedSensorsKits().size());
 
             // Reinicia la ventana actual
             try {
@@ -925,7 +892,8 @@ public class BasicUserController {
 
     // Método que a base de tu email encuentra tu nombre
     public void hiJohn(){
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        //Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        Vector<User> usersList = ConnectionDB.selectUsers();
         userFound = null;
 
         // Encuentra el usuario que usa ese email
@@ -941,5 +909,5 @@ public class BasicUserController {
     }
 
     // Getters & Setters
-    public void setEmail(String newEmail){email = newEmail;}
+    public void setEmail(String newEmail) {email = newEmail;}
 }

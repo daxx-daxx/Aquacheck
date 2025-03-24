@@ -7,46 +7,55 @@ public class Report {
     // Atributos
     private final int id;
 
+    private final int idWaterSourceReported;
+
     private final String name;
-
-    private final String sensorKitReported;
-
-    private final int userId;
-
-    private String status;  // [Open, Investigating, Resolved, Closed]
-
-    private final Timestamp timestamp;
-
-    private final String department;
 
     private final String category;
 
+    private String status;  // [Open, Investigating, Resolved, Closed]
+
+    private final String department;
+
     private final String note;
+
+    private String timestamp = "Error";
+
+    private int isVisible = 0;
 
     // Métodos
     // Constructor
-    public Report(int id, String name, String sensorKitReported, int userId, String status, String department, String category, String note){
+    public Report(int id, int idWaterSourceReported, String name, String category, String status, String department, String note, String timestamp, int isVisible) {
         this.id = id;
+        this.idWaterSourceReported = idWaterSourceReported;
         this.name = name;
-        this.sensorKitReported = sensorKitReported;
-        this.userId = userId;
-        this.status = status;
-        this.timestamp = new Timestamp(new Date().getTime());
-        this.department = department;
         this.category = category;
+        this.status = status;
+        this.department = department;
+        this.note = note;
+        this.timestamp = timestamp;
+        this.isVisible = isVisible;
+    }
+    public Report(int id, int idWaterSourceReported, String name, String category, String status, String department, String note) {
+        this.id = id;
+        this.idWaterSourceReported = idWaterSourceReported;
+        this.name = name;
+        this.category = category;
+        this.status = status;
+        this.department = department;
         this.note = note;
     }
 
     // Getters & Setters
     public int getId() {return id;}
     public String getName() {return name;}
-    public String getSensorKitReported() {return sensorKitReported;}
-    public int getUserId() {return userId;}
+    public int getIdWaterSourceReported() {return idWaterSourceReported;}
     public String getStatus() {return status;}
-    public Timestamp getTimestamp() {return timestamp;}
+    public String getTimestamp() {return timestamp;}
     public String getDepartment() {return department;}
     public String getCategory() {return category;}
     public String getNote() {return note;}
+    public int getIsVisible() {return isVisible;}
 
     public void setStatus(String newStatus) {this.status = newStatus;}
 }

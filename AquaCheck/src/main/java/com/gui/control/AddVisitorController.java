@@ -21,9 +21,13 @@ public class AddVisitorController {
     @FXML
     private Label lblVisitorEmailIncorrect;
 
-    private SensorKit actualSensorKit;
+    private SensorKit waterSource;
 
     private String visitorEmail = "Error";
+
+    private String visitorName = "Error";
+
+    private int idVisitorUser = -1;
 
     private String yourEmail;
 
@@ -33,30 +37,34 @@ public class AddVisitorController {
         // Obtiene el valor del TextField
         boolean emailExists = false;
         visitorEmail = (txtFieldEmail.getText()).trim();
-        int indexEmail = -1;
+        User userIvited = null;
 
         if (!visitorEmail.equals(yourEmail)) {
             // Verifica que existe el email
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+            Vector<User> usersList = ConnectionDB.selectUsers();
             for (int i = 0; i < usersList.size(); i++) {
                 if (usersList.get(i).getEmail().equals(visitorEmail)) {
                     emailExists = true;
-                    indexEmail = i;
+                    idVisitorUser = usersList.get(i).getId();
+                    visitorName = usersList.get(i).getName();
+                    userIvited = usersList.get(i);
                 }
             }
 
             if (emailExists) {
                 // Verifica que no este añadido anteriormente
-                for (int i = 0; i < actualSensorKit.getUsersEmailWithVisibleAcces().size(); i++) {
-                    if (visitorEmail.equals(actualSensorKit.getUsersEmailWithVisibleAcces().get(i))) {
+                waterSource = ConnectionDB.giveTheWaterSourceHisVisitorsUsers(waterSource);
+                for (int i = 0; i < waterSource.getUsersEmailWithVisibleAcces().size(); i++) {
+                    if (visitorEmail.equals(waterSource.getUsersEmailWithVisibleAcces().get(i))) {
                         emailExists = false;
                     }
                 }
 
                 if (emailExists) {
                     // Verifica que el usuario no este invitado actualmente
-                    for (int i = 0; i < usersList.get(indexEmail).getPendingInvitations().size(); i++) {
-                        if (usersList.get(indexEmail).getPendingInvitations().get(i).getSensorKitId().equals(actualSensorKit.getId())) {
+                    userIvited = ConnectionDB.giveHimHisInvitations(userIvited);
+                    for (int i = 0; i < userIvited.getPendingInvitations().size(); i++) {
+                        if (userIvited.getPendingInvitations().get(i).getWaterSourceId() == waterSource.getId()) {
                             emailExists = false;
                         }
                     }
@@ -96,8 +104,13 @@ public class AddVisitorController {
     public String getTextFieldValue() {
         return visitorEmail;
     }
+
+    public String getVisitorName() {return visitorName;}
+
+    public int getIdVisitorUser() {return idVisitorUser;}
+
     // Getters & Setters
-    public void setActualSensorKit(SensorKit actualSensorKit){this.actualSensorKit = actualSensorKit;}
+    public void setActualSensorKit(SensorKit actualSensorKit){this.waterSource = actualSensorKit;}
 
     public void setYourEmail(String newEmail){yourEmail = newEmail;}
 }

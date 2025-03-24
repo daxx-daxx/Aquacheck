@@ -260,7 +260,7 @@ public class VisitorUserController {
         if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnLeaveWaterSource);}
     }
 
-    @FXML
+    /*@FXML
     public void leaveWaterSource() {
         boolean remove;
         try {
@@ -351,70 +351,7 @@ public class VisitorUserController {
             }
         }
     }
-
-    @FXML
-    public void notifications() {
-        boolean accepted = false;
-        try {
-            // Cargar el contenido de la nueva ventana desde el archivo FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/manageInvites.fxml"));
-            Parent root = loader.load();
-
-            // Obtener el controlador de la ventana secundaria
-            ManageInvitesController secondaryController = loader.getController();
-            secondaryController.setUserFound(userFound);
-            secondaryController.addInvitationsToVBox();
-
-            // Crear un nuevo Stage (ventana)
-            Stage newStage = new Stage();
-            newStage.setTitle("AquaCheck - Notifications");
-            newStage.setScene(new Scene(root));
-
-            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
-            newStage.initModality(Modality.APPLICATION_MODAL);
-
-            // Mostrar la ventana encima
-            newStage.showAndWait(); // Bloquea hasta que se cierre
-
-            accepted = secondaryController.getAccepted();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        // Actualiza el número de notificaciones
-        if (!userFound.getPendingInvitations().isEmpty()){
-            notifications.setVisible(true);
-            // Mira si tiene menos de 10 notificaciones
-            if (userFound.getPendingInvitations().size() < 10){
-                notificationsNumber.setText(Integer.toString(userFound.getPendingInvitations().size()));
-            }
-            else {notificationsNumber.setText("9+");}
-        }
-        else {notifications.setVisible(false);}
-
-        // Mira si es necesario recargar la ventana para actualizar los nuevos sensores
-        if (accepted){
-            try {
-                // Cargar el contenido de la nueva ventana desde el archivo FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/visitorUser.fxml"));
-                Parent root = loader.load();
-
-                // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
-                VisitorUserController controller = loader.getController();
-                controller.setEmail(email);
-                controller.hiJohn();
-                controller.initializeManually();
-
-                // Obtener la ventana actual (Stage)
-                Stage stage = (Stage) btnLeaveWaterSource.getScene().getWindow();
-                // Le da un stylesheet a la escena
-                stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
-                // Start fade-out transition
-                JSonController.createTransition(stage, "AquaCheck - Visitor User", root).play();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
+*/
 
     @FXML
     public void settings() {

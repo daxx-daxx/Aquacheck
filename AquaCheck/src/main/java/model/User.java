@@ -13,14 +13,15 @@ public class User {
     private String email;
     private String password;
     private String phone;
-    private Timestamp timestamp;
+    private String timestamp;       // Lo maneja la BD
+    private int isVisible;
     private Vector<SensorKit> ownedSensorsKits;
     private Vector<SensorKit> visibleSensorsKits;
     private Vector<Invitation> pendingInvitations;
     private Vector<Report> reportList;
     // Métodos
     // Constructor
-    public User(int id, String name, String surname, String role, String email, String password, String phone) {
+    public User(int id, String name, String surname, String role, String email, String password, String phone, String timestamp, int isVisible) {
         this.id = id;
         this.name = name;
         this.surname = surname;
@@ -28,7 +29,8 @@ public class User {
         this.email = email;
         this.password = password;
         this.phone = phone;
-        this.timestamp = new Timestamp(new Date().getTime());
+        this.timestamp = timestamp;
+        this.isVisible = isVisible;
         this.ownedSensorsKits = new Vector<>();
         this.visibleSensorsKits = new Vector<>();
         this.pendingInvitations = new Vector<>();
@@ -52,6 +54,8 @@ public class User {
     public Vector<Invitation> getPendingInvitations() {return pendingInvitations;}
     public Vector<Report> getReportList() {return reportList;}
     public String getRole() {return role;}
+    public int getIsVisible() {return isVisible;}
+
     public void setRole(String newRole) {this.role = newRole;}
     public void setName(String newName) {this.name = newName;}
     public void setSurname(String newSurname) {this.surname = newSurname;}
@@ -59,4 +63,5 @@ public class User {
     public void setPhone(String newPhone) {this.phone = newPhone;}
     public void setPassword(String newPassword) {this.password = newPassword;}
     public void setReportList(Vector<Report> newReportList) {reportList = newReportList;}
+    public void setResetPendingInvitations() {pendingInvitations = new Vector<>();}
 }

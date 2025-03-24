@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import model.SensorKit;
 import model.User;
 
+import java.sql.SQLException;
 import java.util.Vector;
 
 public class ManageVisitorsController {
@@ -22,7 +23,7 @@ public class ManageVisitorsController {
     @FXML
     private VBox visitorListVBox;
 
-    private SensorKit sensorKit;
+    private SensorKit waterSource;
 
     private User userFound;
 
@@ -31,7 +32,7 @@ public class ManageVisitorsController {
     private BasicUserHistoryController ba2;
 
     // Métodos
-    public void addVisitorToVBox(Vector<String> emails){
+    public void addVisitorToVBox(Vector<String> emails) {
         if (emails != null) {
             for (int i = 0; i < emails.size(); i++) {
                 StackPane stackPane = new StackPane();
@@ -66,36 +67,28 @@ public class ManageVisitorsController {
         }
     }
 
-    public void deleteButtonPressed(StackPane stackPane){
+    public void deleteButtonPressed(StackPane stackPane) {
         // Obtener el email del usario a eliminar
         String[] parts = stackPane.getId().split("-");
         String emailToDelete = parts[1];
-        int sensorIndex = -1;
+        int idUserToDelete = -1;
 
-        // Ver el id del Sensor Kit
-        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++){
-            if (userFound.getOwnedSensorsKits().get(i).getId().equals(sensorKit.getId())){
-                sensorIndex = i;
+        // Ver el id del usuario a eliminar
+        Vector<User> usersList = ConnectionDB.selectUsers();
+        for (int i = 0; i < usersList.size(); i++) {
+            if (usersList.get(i).getEmail().equals(emailToDelete)) {
+                idUserToDelete = usersList.get(i).getId();
             }
         }
 
-        // Actualizar la base de datos
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(emailToDelete)){
-                // Ver el index del Sensor Kit dentro del usuario que se le quitará
-                for (int j = 0; j < usersList.get(i).getVisibleSensorsKits().size(); j++){
-                    if (usersList.get(i).getVisibleSensorsKits().get(j).getId().equals(sensorKit.getId())){
-                        usersList.get(i).getVisibleSensorsKits().remove(j);
-                    }
-                }
-            }
-            else if (usersList.get(i).getId() == userFound.getId()){
-                usersList.get(i).getOwnedSensorsKits().get(sensorIndex).getUsersEmailWithVisibleAcces().remove(emailToDelete);
-            }
+        // Actualizar la BD
+        try {
+            ConnectionDB.updateRelationWithWaterSource(idUserToDelete, waterSource.getId(), 4);
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        sensorKit.getUsersEmailWithVisibleAcces().remove(emailToDelete);
-        JSonController.vectorToJson(usersList);
+
+        waterSource.getUsersEmailWithVisibleAcces().remove(emailToDelete);
 
         // Lo quita del panel VBox
         visitorListVBox.getChildren().remove(stackPane);
@@ -120,9 +113,9 @@ public class ManageVisitorsController {
     }
 
     // Getters & Setters
-    public void setSensorKit(SensorKit newSensorKit){sensorKit = newSensorKit;}
+    public void setSensorKit(SensorKit newWaterSource){waterSource = newWaterSource;}
     public void setUserFound(User newUser){userFound = newUser;}
     public void setBasicUserController(BasicUserController b){ba = b;}
     public void setBasicUserHistoryController(BasicUserHistoryController b){ba2 = b;}
-    public SensorKit getSensorKit(){return sensorKit;}
+    public SensorKit getWaterSource(){return waterSource;}
 }

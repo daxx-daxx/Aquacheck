@@ -11,6 +11,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+
+import java.sql.SQLException;
 import java.util.Vector;
 
 import model.User;
@@ -40,9 +42,6 @@ public class SignUpController {
 
     @FXML
     private TextField txtFieldVisiblePasswordConfirmation;
-
-    @FXML
-    private Button btnContinue;
 
     @FXML
     private Button btnLogIn;
@@ -173,7 +172,7 @@ public class SignUpController {
         // Condición que comprueba que el email no este vacío, que tenga '@' y que no haya sido utilizado por otro usuario
         boolean emailUsado = false;
         // Pasa el Json a un Vector
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        Vector<User> usersList = ConnectionDB.selectUsers();
         if (!email.isEmpty() && email.indexOf('@') != -1 && !JSonController.hasInvalidCharacters(email)) {
             // Verifica que el email no haya sido usado
             for (int i = 0; i < usersList.size(); i++){
@@ -218,8 +217,13 @@ public class SignUpController {
         if (validaciones == 5) {
             // Actualiza la base de datos con el nuevo usuario
             // Por defecto el rol es: visitorUser, luego se puede modificar
-            usersList.add(new User(JSonController.generateUniqueIdUsers(JSonController.returnVectorFromJsonAArray()), name, surname, "visitorUser", email, JSonController.hashPassword(password), phone));
-            JSonController.vectorToJson(usersList);
+            //usersList.add(new User(JSonController.generateUniqueIdUsers(JSonController.returnVectorFromJsonAArray()), name, surname, "visitorUser", email, JSonController.hashPassword(password), phone));
+            //JSonController.vectorToJson(usersList);
+            try {
+                ConnectionDB.insertUser(name, surname, "visitorUser", email, JSonController.hashPassword(password), phone);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
 
             // Carga la siguiente ventana si están correctos los datos
             try {

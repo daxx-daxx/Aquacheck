@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -179,25 +180,15 @@ public class BasicUserReportsController {
 
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {
+            // Actualiza el BD poniendo isVisible = 1 en el Report
+            ConnectionDB.updateReportIsVisible(data.get(selectedIndex).getId(), 1);
+
             data.remove(selectedIndex);
             reportsTable.setItems(data);
 
             // Actualiza el Label de cuantas filas hay o reportes
             if (data.size() == 1) {lblnReports.setText(data.size() + " Report");}
             else {lblnReports.setText(data.size() + " Reports");}
-
-            // Actualiza el Json sin el report borrado
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-
-            int i = 0;
-            do {
-                if (usersList.get(i).getId() == userFound.getId()) {break;}
-                i++;
-            } while (i < usersList.size());
-
-            usersList.get(i).setReportList(new Vector<>(data));
-
-            JSonController.vectorToJson(usersList);
         }
     }
 
@@ -267,6 +258,10 @@ public class BasicUserReportsController {
             newStage.setTitle("AquaCheck - Notifications");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -277,6 +272,8 @@ public class BasicUserReportsController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        userFound = ConnectionDB.giveHimHisInvitations(userFound);
         // Actualiza el número de notificaciones
         if (!userFound.getPendingInvitations().isEmpty()) {
             notifications.setVisible(true);
@@ -333,14 +330,15 @@ public class BasicUserReportsController {
             newStage.setTitle("AquaCheck - Settings");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
             // Mostrar la ventana encima
             newStage.showAndWait(); // Bloquea hasta que se cierre
-
-            // Obtener el valor del TextField de la ventana secundaria
-            //clickedBtn = secondaryController.getClickedBtn();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -365,6 +363,10 @@ public class BasicUserReportsController {
             newStage.setTitle("AquaCheck - Sign Out");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -378,6 +380,7 @@ public class BasicUserReportsController {
         }
         if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnDeleteSelected);}
     }
+
     // Getters & Setters
     public void setUserFound(User newUserFound) {userFound = newUserFound;}
 }

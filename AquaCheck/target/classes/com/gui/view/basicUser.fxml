@@ -52,7 +52,7 @@
                         <Insets left="75.0" top="10.0" />
                      </VBox.margin>
                   </VBox>
-                  <StackPane VBox.vgrow="ALWAYS">
+                  <StackPane fx:id="btnsTimeIntervals" VBox.vgrow="ALWAYS">
                      <VBox.margin>
                         <Insets top="-20.0" />
                      </VBox.margin>
@@ -68,11 +68,76 @@
                               <Insets right="75.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Manage Visitors" StackPane.alignment="CENTER_RIGHT">
+                        <Button fx:id="btnManageVisitors" mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Manage Visitors" StackPane.alignment="CENTER_RIGHT">
                            <StackPane.margin>
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
+                        <Button fx:id="btnLatest" mnemonicParsing="false" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Latest" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="75.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btnYesterday" layoutX="85.0" layoutY="10.0" mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Yesterday" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="140.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn7D" mnemonicParsing="false" onAction="#viewHistory7D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="7 D" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="225.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn30D" mnemonicParsing="false" onAction="#viewHistory30D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="30 D" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="269.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn3M" mnemonicParsing="false" onAction="#viewHistory3M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="3 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="319.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn6M" mnemonicParsing="false" onAction="#viewHistory6M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="6 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="363.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn12M" mnemonicParsing="false" onAction="#viewHistory12M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="12 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="408.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" visible="false" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="135.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="220.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="265.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="315.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="360.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="405.0" />
+                           </StackPane.margin>
+                        </Separator>
                      </children>
                   </StackPane>
                   <HBox alignment="CENTER" prefHeight="157.0" prefWidth="703.0" spacing="75.0" VBox.vgrow="ALWAYS">
@@ -145,7 +210,7 @@
                         </VBox>
                         <VBox alignment="CENTER" layoutX="526.0" layoutY="10.0" prefHeight="120.0" prefWidth="187.0" styleClass="container" stylesheets="@../../../css/basicUserStyle.css" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label fx:id="lblQuestion23311" text="Total dissolved liquids" textAlignment="CENTER">
+                              <Label fx:id="lblQuestion23311" text="Total dissolved solids" textAlignment="CENTER">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
@@ -153,7 +218,7 @@
                                     <Insets top="15.0" />
                                  </VBox.margin>
                               </Label>
-                              <StackPane fx:id="tdlArc" VBox.vgrow="ALWAYS">
+                              <StackPane fx:id="tdsArc" VBox.vgrow="ALWAYS">
                                  <VBox.margin>
                                     <Insets bottom="15.0" />
                                  </VBox.margin>
@@ -165,7 +230,7 @@
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="tdlValue" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="177.0" text="N/A">
+                                          <Label fx:id="tdsValue" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="177.0" text="N/A">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -247,7 +312,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
                      <children>
-                          <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
+                          <Button fx:id="btnReport" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
                           <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
                         <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
                      </children>
@@ -303,7 +368,7 @@
                                     <Insets right="115.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="Water Sources" />
+                              <JFXButton onAction="#viewWaterSources" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="Water Sources" />
                            </children>
                         </StackPane>
                         <StackPane layoutX="137.0" layoutY="10.0" prefHeight="39.0" prefWidth="149.0" stylesheets="@../../../css/header.css">
@@ -313,7 +378,7 @@
                                     <Insets right="100.0" />
                                  </StackPane.margin>
                               </FontAwesomeIcon>
-                              <JFXButton styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
+                              <JFXButton onMouseClicked="#viewMyReports" styleClass="jfx-button" stylesheets="@../../../css/header.css" text="My Reports" />
                            </children>
                         </StackPane>
                      </children>
@@ -323,13 +388,13 @@
                   </HBox>
                   <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="25.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <StackPane>
+                        <StackPane fx:id="notificationsBell">
                            <children>
                               <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
-                              <StackPane>
+                              <StackPane fx:id="notifications">
                                  <children>
                                     <Circle fill="#ff2121" radius="5.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.3" />
-                                    <Label text="1" textAlignment="CENTER" textFill="WHITE">
+                                    <Label fx:id="notificationsNumber" onMouseClicked="#notifications" text="1" textAlignment="CENTER" textFill="WHITE">
                                        <font>
                                           <Font name="System Bold" size="8.0" />
                                        </font>
@@ -341,8 +406,8 @@
                               </StackPane>
                            </children>
                         </StackPane>
-                        <FontAwesomeIcon fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
-                        <StackPane>
+                        <FontAwesomeIcon fx:id="configurationPane" fill="WHITE" glyphName="COG" onMouseClicked="#settings" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
+                        <StackPane fx:id="profilePane" onMouseClicked="#signOut">
                            <children>
                               <Circle fill="#636ae8" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" />
                               <FontAwesomeIcon fill="#ffffff00" glyphName="USER" stroke="WHITE" strokeWidth="1.2" />

@@ -135,7 +135,7 @@
                         </VBox>
                         <VBox alignment="CENTER" layoutX="526.0" layoutY="10.0" prefHeight="120.0" prefWidth="187.0" styleClass="container" stylesheets="@../../../css/basicUserStyle.css" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label fx:id="lblQuestion23311" text="Total dissolved liquids" textAlignment="CENTER">
+                              <Label fx:id="lblQuestion23311" text="Total dissolved solids" textAlignment="CENTER">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
@@ -143,7 +143,7 @@
                                     <Insets top="15.0" />
                                  </VBox.margin>
                               </Label>
-                              <StackPane fx:id="tdlArc" VBox.vgrow="ALWAYS">
+                              <StackPane fx:id="tdsArc" VBox.vgrow="ALWAYS">
                                  <VBox.margin>
                                     <Insets bottom="15.0" />
                                  </VBox.margin>
@@ -155,7 +155,7 @@
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="tdlValue" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="177.0" text="N/A">
+                                          <Label fx:id="tdsValue" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="177.0" text="N/A">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -276,7 +276,7 @@
                      <children>
                         <StackPane>
                            <children>
-                              <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" scaleX="0.75" scaleY="0.75" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Buy Sensor Kit" />
+                              <Button maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#sensorKitBought" scaleX="0.75" scaleY="0.75" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Buy Sensor Kit" />
                               <FontAwesomeIcon fill="WHITE" glyphName="SHOPPING_CART" styleClass="fa-icon-selected">
                                  <StackPane.margin>
                                     <Insets right="90.0" />
@@ -301,13 +301,13 @@
                   </HBox>
                   <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="25.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <StackPane>
+                        <StackPane fx:id="notificationsBell">
                            <children>
-                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" scaleX="1.5" scaleY="1.5" />
-                              <StackPane>
+                              <FontAwesomeIcon fill="#565e6c" glyphName="BELL_O" onMouseClicked="#notifications" scaleX="1.5" scaleY="1.5" />
+                              <StackPane fx:id="notifications">
                                  <children>
                                     <Circle fill="#ff2121" radius="5.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.3" />
-                                    <Label text="1" textAlignment="CENTER" textFill="WHITE">
+                                    <Label fx:id="notificationsNumber" onMouseClicked="#notifications" text="1" textAlignment="CENTER" textFill="WHITE">
                                        <font>
                                           <Font name="System Bold" size="8.0" />
                                        </font>
@@ -319,8 +319,8 @@
                               </StackPane>
                            </children>
                         </StackPane>
-                        <FontAwesomeIcon fill="WHITE" glyphName="COG" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
-                        <StackPane>
+                        <FontAwesomeIcon fx:id="configurationPane" fill="WHITE" glyphName="COG" onMouseClicked="#settings" scaleX="1.5" scaleY="1.5" stroke="#565e6c" />
+                        <StackPane fx:id="profilePane" onMouseClicked="#signOut">
                            <children>
                               <Circle fill="#636ae8" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" />
                               <FontAwesomeIcon fill="#ffffff00" glyphName="USER" stroke="WHITE" strokeWidth="1.2" />

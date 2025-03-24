@@ -259,7 +259,7 @@ public class BasicUserWaterSourcesController {
         if (clickedBtn){JSonController.openNewWindow("AquaCheck - Log In","/com/gui/view/login.fxml", btnLeaveWaterSource);}
     }
 
-    @FXML
+    /*@FXML
     public void leaveWaterSource(){
         boolean remove;
         try {
@@ -350,8 +350,8 @@ public class BasicUserWaterSourcesController {
             }
         }
     }
-
-    @FXML
+*/
+   /* @FXML
     public void notifications(){
         boolean accepted = false;
         try {
@@ -414,7 +414,7 @@ public class BasicUserWaterSourcesController {
             }
         }
     }
-
+*/
     @FXML
     public void settings(){
         // Carga la ventana interna - secundaria

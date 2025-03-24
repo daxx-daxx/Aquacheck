@@ -1,24 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.JFXButton?>
-<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.text.Font?>
+<?import com.jfoenix.controls.*?>
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1210.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.BasicUserController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1210.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.BasicUserHistoryController">
     <children>
       <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
@@ -61,7 +52,7 @@
                         <Insets left="75.0" top="10.0" />
                      </VBox.margin>
                   </VBox>
-                  <StackPane VBox.vgrow="ALWAYS">
+                  <StackPane fx:id="btnsTimeIntervals" VBox.vgrow="ALWAYS">
                      <VBox.margin>
                         <Insets top="-20.0" />
                      </VBox.margin>
@@ -82,11 +73,71 @@
                               <Insets right="175.0" />
                            </StackPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#manageVisitors" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="History Toggle" StackPane.alignment="CENTER_RIGHT">
+                        <Button fx:id="btnLatest" mnemonicParsing="false" onAction="#returnFromViewHistory" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Latest" StackPane.alignment="CENTER_LEFT">
                            <StackPane.margin>
-                              <Insets right="307.5" />
+                              <Insets left="75.0" />
                            </StackPane.margin>
                         </Button>
+                        <Button fx:id="btnYesterday" mnemonicParsing="false" onAction="#viewHistoryYesterday" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="Yesterday" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="140.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn7D" mnemonicParsing="false" onAction="#viewHistory7D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="7 D" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="225.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn30D" mnemonicParsing="false" onAction="#viewHistory30D" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="30 D" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="269.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn3M" mnemonicParsing="false" onAction="#viewHistory3M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="3 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="319.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn6M" mnemonicParsing="false" onAction="#viewHistory6M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="6 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="363.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="btn12M" mnemonicParsing="false" onAction="#viewHistory12M" styleClass="buttonTransparent" stylesheets="@../../../css/basicUserStyle.css" text="12 M" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="408.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <Separator fx:id="separator1" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="135.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator fx:id="separator2" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="220.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator fx:id="separator3" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="265.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator fx:id="separator4" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="315.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator fx:id="separator5" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="360.0" />
+                           </StackPane.margin>
+                        </Separator>
+                        <Separator fx:id="separator6" maxHeight="20.0" orientation="VERTICAL" prefHeight="20.0" prefWidth="12.0" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="405.0" />
+                           </StackPane.margin>
+                        </Separator>
                      </children>
                   </StackPane>
                   <HBox alignment="CENTER" prefHeight="157.0" prefWidth="703.0" spacing="75.0" VBox.vgrow="ALWAYS">
@@ -105,16 +156,6 @@
                                  <VBox.margin>
                                     <Insets />
                                  </VBox.margin>
-                                 <children>
-                                    <LineChart>
-                                      <xAxis>
-                                        <CategoryAxis side="BOTTOM" />
-                                      </xAxis>
-                                      <yAxis>
-                                        <NumberAxis side="LEFT" />
-                                      </yAxis>
-                                    </LineChart>
-                                 </children>
                               </StackPane>
                            </children>
                         </VBox>
@@ -132,22 +173,12 @@
                                  <VBox.margin>
                                     <Insets />
                                  </VBox.margin>
-                                 <children>
-                                    <LineChart>
-                                       <xAxis>
-                                          <CategoryAxis side="BOTTOM" />
-                                       </xAxis>
-                                       <yAxis>
-                                          <NumberAxis side="LEFT" />
-                                       </yAxis>
-                                    </LineChart>
-                                 </children>
                               </StackPane>
                            </children>
                         </VBox>
                         <VBox alignment="CENTER" layoutX="526.0" layoutY="10.0" prefHeight="120.0" prefWidth="187.0" styleClass="container" stylesheets="@../../../css/basicUserStyle.css" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label fx:id="lblQuestion23311" text="Total dissolved liquids" textAlignment="CENTER">
+                              <Label fx:id="lblQuestion23311" text="Total dissolved solids" textAlignment="CENTER">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
@@ -155,20 +186,10 @@
                                     <Insets top="15.0" />
                                  </VBox.margin>
                               </Label>
-                              <StackPane fx:id="tdlArc" VBox.vgrow="ALWAYS">
+                              <StackPane fx:id="tdsArc" VBox.vgrow="ALWAYS">
                                  <VBox.margin>
                                     <Insets />
                                  </VBox.margin>
-                                 <children>
-                                    <LineChart>
-                                       <xAxis>
-                                          <CategoryAxis side="BOTTOM" />
-                                       </xAxis>
-                                       <yAxis>
-                                          <NumberAxis side="LEFT" />
-                                       </yAxis>
-                                    </LineChart>
-                                 </children>
                               </StackPane>
                            </children>
                         </VBox>
@@ -193,16 +214,6 @@
                                  <VBox.margin>
                                     <Insets />
                                  </VBox.margin>
-                                 <children>
-                                    <LineChart>
-                                      <xAxis>
-                                        <CategoryAxis side="BOTTOM" />
-                                      </xAxis>
-                                      <yAxis>
-                                        <NumberAxis side="LEFT" />
-                                      </yAxis>
-                                    </LineChart>
-                                 </children>
                               </StackPane>
                            </children>
                         </VBox>

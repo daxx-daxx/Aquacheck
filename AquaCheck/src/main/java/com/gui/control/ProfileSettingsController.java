@@ -62,7 +62,6 @@ public class ProfileSettingsController {
     @FXML
     public void saveChanges() {
         boolean dataUpdated = false;
-        int userIndex = -1;
         String name = txtName.getText();
         String surname = txtSurname.getText();
         String email = txtEmail.getText().toLowerCase();
@@ -79,21 +78,12 @@ public class ProfileSettingsController {
             passwordConfirmation = txtFieldVisiblePasswordConfirmation.getText();
         }
 
-        // Encuentra el index del usuario
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        int i = 0;
-        do {
-            if (usersList.get(i).getId() == userFound.getId()) {
-                userIndex = i;
-                break;
-            }
-            i++;
-        } while (i < usersList.size());
+        Vector<User> usersList = ConnectionDB.selectUsers();
 
         // Verifica si se cambio de name y lo cambia si es válido
         if (!name.isEmpty() & !name.equals(userFound.getName())) {
             if (JSonController.noNumbers(name)) {
-                usersList.get(userIndex).setName(name);
+                userFound.setName(name);
                 txtName.getStyleClass().remove("red-border");
                 dataUpdated = true;
             } else {
@@ -107,7 +97,7 @@ public class ProfileSettingsController {
         // Verifica si se cambio de surname y lo cambia si es válido
         if (!surname.isEmpty() & !surname.equals(userFound.getSurname())) {
             if (JSonController.noNumbers(surname)) {
-                usersList.get(userIndex).setSurname(surname);
+                userFound.setSurname(surname);
                 txtSurname.getStyleClass().remove("red-border");
                 dataUpdated = true;
             } else {
@@ -121,7 +111,7 @@ public class ProfileSettingsController {
         // Verifica si se cambio de phone y lo cambia si es válido
         if (!phone.isEmpty() & !phone.equals(userFound.getPhone())) {
             if (JSonController.onlyNumbers(phone) & phone.length() > 7) {
-                usersList.get(userIndex).setPhone(phone);
+                userFound.setPhone(phone);
                 txtPhone.getStyleClass().remove("red-border");
                 dataUpdated = true;
             } else {
@@ -160,13 +150,13 @@ public class ProfileSettingsController {
                     // Condición que comprueba que el email no haya sido utilizado por otro usuario
                     boolean emailUsado = false;
                     // Verifica que el email no haya sido usado
-                    for (i = 0; i < usersList.size(); i++) {
+                    for (int i = 0; i < usersList.size(); i++) {
                         if (usersList.get(i).getEmail().equals(email)) {
                             emailUsado = true;
                         }
                     }
                     if (!emailUsado) {
-                        usersList.get(userIndex).setEmail(email);
+                        userFound.setEmail(email);
                         txtEmail.getStyleClass().remove("red-border");
                         dataUpdated = true;
                     } else {
@@ -186,7 +176,7 @@ public class ProfileSettingsController {
         // Verifica que ambas contraseñas sean iguales y lo cambia si es válido
         if (!password.isEmpty() || !passwordConfirmation.isEmpty()) {
             if (password.length() > 4 & password.equals(passwordConfirmation)) {
-                usersList.get(userIndex).setPassword(JSonController.hashPassword(password));
+                userFound.setPassword(JSonController.hashPassword(password));
                 txtFieldPassword.getStyleClass().remove("red-border");
                 txtFieldPasswordConfirmation.getStyleClass().remove("red-border");
                 txtFieldVisiblePassword.getStyleClass().remove("red-border");
@@ -208,7 +198,7 @@ public class ProfileSettingsController {
             lblResult.setText("Information updated successfully!");
             lblResult.setStyle("-fx-text-fill: green;");
             // Guardar en el JSON
-            JSonController.vectorToJson(usersList);
+            ConnectionDB.updateEntireUser(userFound.getId(), userFound);
         }
     }
 

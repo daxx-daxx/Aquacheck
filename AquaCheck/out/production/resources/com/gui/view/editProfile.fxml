@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="377.0" prefWidth="400.0" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.ProfileSettingsController">
+    <children>
+        <Label text="Edit Profile" textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+            <children>
+                <TextField fx:id="txtName" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="First Name" styleClass="icon-text-field" />
+                <FontAwesomeIcon glyphName="USER" styleClass="font-awesome-icon">
+                    <StackPane.margin>
+                        <Insets left="10.0" />
+                    </StackPane.margin>
+                </FontAwesomeIcon>
+            </children>
+        </StackPane>
+      <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+         <children>
+            <TextField fx:id="txtSurname" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Surname" styleClass="icon-text-field" />
+            <FontAwesomeIcon glyphName="USERS" styleClass="font-awesome-icon">
+               <StackPane.margin>
+                  <Insets left="8.0" />
+               </StackPane.margin>
+            </FontAwesomeIcon>
+         </children>
+      </StackPane>
+        <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+            <children>
+                <TextField fx:id="txtEmail" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Email Address" styleClass="icon-text-field" />
+                <FontAwesomeIcon glyphName="ENVELOPE" styleClass="font-awesome-icon">
+                    <StackPane.margin>
+                        <Insets left="9.0" />
+                    </StackPane.margin>
+                </FontAwesomeIcon>
+            </children>
+        </StackPane>
+        <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+            <children>
+                <TextField fx:id="txtPhone" onAction="#saveChanges" prefHeight="40.0" prefWidth="300.0" promptText="Phone Number" styleClass="icon-text-field" />
+                <FontAwesomeIcon glyphName="PHONE" styleClass="font-awesome-icon">
+                    <StackPane.margin>
+                        <Insets left="10.0" />
+                    </StackPane.margin>
+                </FontAwesomeIcon>
+            </children>
+        </StackPane>
+      <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+         <children>
+            <PasswordField fx:id="txtFieldPassword" onAction="#saveChanges" prefHeight="33.0" prefWidth="172.0" promptText="New Password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </PasswordField>
+            <TextField fx:id="txtFieldVisiblePassword" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="New Password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </TextField>
+            <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
+               <StackPane.margin>
+                  <Insets left="10.0" />
+               </StackPane.margin>
+            </FontAwesomeIcon>
+            <FontAwesomeIcon fx:id="eyeIcon" glyphName="EYE" onMouseClicked="#passwordEye" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon" StackPane.alignment="CENTER_RIGHT">
+               <StackPane.margin>
+                  <Insets right="25.0" />
+               </StackPane.margin>
+            </FontAwesomeIcon>
+         </children>
+      </StackPane>
+      <StackPane styleClass="stack-pane" stylesheets="@../../../css/iconTextField.css">
+         <children>
+            <PasswordField fx:id="txtFieldPasswordConfirmation" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter the password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css">
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </PasswordField>
+            <TextField fx:id="txtFieldVisiblePasswordConfirmation" onAction="#saveChanges" prefHeight="33.0" prefWidth="661.0" promptText="Re-enter the password" styleClass="icon-text-field" stylesheets="@../../../css/iconTextField.css" visible="false">
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </TextField>
+            <FontAwesomeIcon glyphName="LOCK" scaleX="1.25" scaleY="1.25" scaleZ="1.25" styleClass="font-awesome-icon">
+               <StackPane.margin>
+                  <Insets left="10.0" />
+               </StackPane.margin>
+            </FontAwesomeIcon>
+         </children>
+      </StackPane>
+      <Label fx:id="lblResult" text="Error/Successful" textFill="red">
+         <VBox.margin>
+            <Insets bottom="-10.0" top="-10.0" />
+         </VBox.margin>
+      </Label>
+        <Button fx:id="btnSaveChanges" onAction="#saveChanges" prefWidth="150.0" styleClass="jfx-button" stylesheets="@../../../css/style.css" text="Update Profile" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

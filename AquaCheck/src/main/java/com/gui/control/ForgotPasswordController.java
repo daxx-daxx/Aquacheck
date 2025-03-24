@@ -6,6 +6,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.User;
+
+import java.sql.SQLException;
 import java.util.Vector;
 
 public class ForgotPasswordController {
@@ -25,11 +27,10 @@ public class ForgotPasswordController {
     public void forgotMyPassword(){
         String email = txtFieldEmail.getText().toLowerCase();
         String name = "";
-        String password = "";
         String newPassword = "";
         boolean userFound = false;
 
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        Vector<User> usersList = ConnectionDB.selectUsers();
 
         for (int i = 0; i < usersList.size(); i++){
             // Si encuentra el email, le manda a su email su contraseña
@@ -39,9 +40,12 @@ public class ForgotPasswordController {
                 newPassword = JSonController.generateRandomString(8);
 
                 // Cambia la contraseña del usuario
-                usersList.get(i).setPassword(JSonController.hashPassword(newPassword));
-                JSonController.vectorToJson(usersList);
-
+                String newPasswordEncrypted = JSonController.hashPassword(newPassword);
+                try {
+                    ConnectionDB.updatePassword(usersList.get(i).getId(), newPasswordEncrypted);
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
                 JSonController.sendEmail(email, "Recover Password", "Hi " + name + ", your new password is: " + newPassword);
             }
         }

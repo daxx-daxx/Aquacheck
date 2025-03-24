@@ -93,7 +93,8 @@ public class ReportsController {
     // Métodos
     public void initializeManually() {
         // Encuentra el userFound
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        //Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        Vector<User> usersList = ConnectionDB.selectUsers();
         userFound = null;
         // Encuentra el usuario que usa ese email
         for (int i = 0; i < usersList.size(); i++){
@@ -247,7 +248,7 @@ public class ReportsController {
             // Encuentra el index del usuario que realizó el Report
             int i = 0;
             do {
-                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
+               // if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
                 i++;
             } while (i < usersList.size());
 
@@ -280,7 +281,7 @@ public class ReportsController {
             // Encuentra el index del usuario que realizó el Report
             int i = 0;
             do {
-                if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
+                //if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
                 i++;
             } while (i < usersList.size());
 
@@ -368,7 +369,7 @@ public class ReportsController {
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {
             Report selectedReport = reportsTable.getItems().get(selectedIndex);
-            int userId = selectedReport.getUserId();
+            //int userId = selectedReport.getUserId();
 
             // Busca el objeto SensorKit
             SensorKit sensorKit = null;
@@ -376,18 +377,18 @@ public class ReportsController {
             Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
             int i = 0;
             do {
-                if (usersList.get(i).getId() == userId) {
+                /*if (usersList.get(i).getId() == userId) {
                     userIndex = i;
                     break;
-                }
+                }*/
                 i++;
             } while (i < usersList.size());
             i = 0;
             do {
-                if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(selectedReport.getSensorKitReported())) {
+               /* if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(selectedReport.getSensorKitReported())) {
                     sensorKit = usersList.get(userIndex).getOwnedSensorsKits().get(i);
                     break;
-                }
+                }*/
                 i++;
             } while (i < usersList.get(userIndex).getOwnedSensorsKits().size());
 

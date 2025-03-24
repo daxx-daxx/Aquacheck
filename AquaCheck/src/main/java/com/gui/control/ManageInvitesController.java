@@ -10,7 +10,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import model.SensorKit;
 import model.User;
+import model.View;
+import model.WaterSource;
 
+import java.sql.SQLException;
 import java.util.Vector;
 
 public class ManageInvitesController {
@@ -24,39 +27,47 @@ public class ManageInvitesController {
 
     // Métodos
     public void addInvitationsToVBox() {
-        int j = -1, indexUserSender = -1;
+        Vector<View> viewsList = ConnectionDB.selectViews();
+        Vector<User> usersList = ConnectionDB.selectUsers();
+        Vector<WaterSource> waterSourcesList = ConnectionDB.selectWaterSources();
+
         for (int i = 0; i < userFound.getPendingInvitations().size(); i++) {
-            int senderId = userFound.getPendingInvitations().get(i).getSenderId();
-            String sensorKitId = userFound.getPendingInvitations().get(i).getSensorKitId();
+            int waterSourceId = userFound.getPendingInvitations().get(i).getWaterSourceId();
 
             // Busca el nombre del quien te invitó
-            String name = "Error", wellsName = "Error";
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-            j = 0;
-            boolean found = false;
+            String username = "Error", wellsName = "Error";
+            int j = 0, idUserSender = -1;
             do {
-                if (usersList.get(j).getId() == senderId){
-                    name = usersList.get(j).getName();
-                    indexUserSender = j;
-                    j = 0;
-                    do {
-                        if (usersList.get(indexUserSender).getOwnedSensorsKits().get(j).getId().equals(sensorKitId)){
-                            wellsName = usersList.get(indexUserSender).getOwnedSensorsKits().get(j).getName();
-                            found = true;
-                            break;
-                        }
-                        j++;
-                    } while (j < usersList.get(indexUserSender).getOwnedSensorsKits().size());
+                if (viewsList.get(j).getIdWaterSource() == waterSourceId && viewsList.get(j).getRelationWithWaterSource() == 0) {
+                    idUserSender = viewsList.get(j).getIdUser();
+                    break;
                 }
                 j++;
-            } while (j < usersList.size() & !found);
+            } while (j < viewsList.size());
+
+            j = 0;
+            do {
+                if (usersList.get(j).getId() == idUserSender) {
+                    username = usersList.get(j).getName();
+                }
+                j++;
+            } while (j < usersList.size());
+
+            // Busca el nombre del water source
+            j = 0;
+            do {
+                if (waterSourcesList.get(j).getId() == waterSourceId) {
+                    wellsName = waterSourcesList.get(j).getName();
+                }
+                j++;
+            } while (j < waterSourcesList.size());
 
             // Crear el StackPane
             StackPane stackPane = new StackPane();
             stackPane.setPrefHeight(30);
 
             // Crear el Label
-            Label label = new Label(name + " invited you to his " + wellsName + " Well");
+            Label label = new Label(username + " invited you to his " + wellsName + " Well");
             label.setFont(new Font(18));
             StackPane.setAlignment(label, Pos.CENTER_LEFT);
 
@@ -70,7 +81,7 @@ public class ManageInvitesController {
 
             // Evento on action para el botón "Decline"
             declineButton.setOnAction(event -> {
-                decline(stackPane, sensorKitId);
+                decline(stackPane, waterSourceId, userFound.getId());
             });
 
             // Crear el botón "Accept"
@@ -86,7 +97,7 @@ public class ManageInvitesController {
 
             // Evento on action para el botón "Accept"
             acceptButton.setOnAction(event -> {
-                accept(stackPane, sensorKitId);
+                accept(stackPane, waterSourceId, userFound.getId());
             });
 
             // Agregar el Label y los botones al StackPane
@@ -97,69 +108,27 @@ public class ManageInvitesController {
         }
     }
 
-    private void accept(StackPane stackPane, String sensorKitId){
+    private void accept(StackPane stackPane, int waterSourceId, int userId){
         accepted = true;
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        String[] senderIdSensorId = sensorKitId.split("-");
-        int indexSenderUser = -1, indexReceiverUser = -1;
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getId() == Integer.parseInt(senderIdSensorId[0])){
-                indexSenderUser = i;
-            }
-            else if (usersList.get(i).getId() == userFound.getId()){
-                indexReceiverUser = i;
-            }
+
+        // Actualiza la relación con la fuente de agua a '2', osea usuario visitante
+        try {
+            ConnectionDB.updateRelationWithWaterSource(userId, waterSourceId, 2);
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-
-        // Mira lo relacionado al Sensor Kit
-        SensorKit thisSensorKit = null;
-        for (int i = 0; i < usersList.get(indexSenderUser).getOwnedSensorsKits().size(); i++){
-            if (usersList.get(indexSenderUser).getOwnedSensorsKits().get(i).getId().equals(sensorKitId)){
-                thisSensorKit = usersList.get(indexSenderUser).getOwnedSensorsKits().get(i);
-            }
-        }
-
-        // Agrega el usuario al Sensor Kit como 'usersWithVisibleAcces' y actualiza el Sensor Kit del usuario owner
-        thisSensorKit.getUsersEmailWithVisibleAcces().add(usersList.get(indexReceiverUser).getEmail());
-        // Agrega el Sensor Kit al usuario que aceptó la invitación
-        usersList.get(indexReceiverUser).getVisibleSensorsKits().add(thisSensorKit);
-
-        // Elimina la invitacion
-        int i = 0, indexInvitation = -1;
-        do {
-            if (userFound.getPendingInvitations().get(i).getSensorKitId().equals(sensorKitId)){indexInvitation = i; break;}
-            i++;
-        } while (i < userFound.getPendingInvitations().size());
-        usersList.get(indexReceiverUser).getPendingInvitations().remove(indexInvitation);
-        // Le quita la invitación al userFound
-        userFound.getPendingInvitations().remove(indexInvitation);
-
-        JSonController.vectorToJson(usersList);
 
         // Lo quita del panel VBox
         invitationListVBox.getChildren().remove(stackPane);
     }
 
-    private void decline(StackPane stackPane, String sensorKitId){
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        int indexReceiverUser = -1;
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getId() == userFound.getId()){
-                indexReceiverUser = i;
-            }
+    private void decline(StackPane stackPane, int waterSourceId, int userId) {
+        // Actualiza la relación con la fuente de agua a invitación rechazada
+        try {
+            ConnectionDB.updateRelationWithWaterSource(userId, waterSourceId, 3);
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-
-        // Elimina la invitacion
-        int i = 0, indexInvitation = -1;
-        do {
-            if (userFound.getPendingInvitations().get(i).getSensorKitId().equals(sensorKitId)){indexInvitation = i; break;}
-            i++;
-        } while (i < userFound.getPendingInvitations().size());
-        usersList.get(indexReceiverUser).getPendingInvitations().remove(indexInvitation);
-        // Le quita la invitación al userFound
-        userFound.getPendingInvitations().remove(indexInvitation);
-
-        JSonController.vectorToJson(usersList);
 
         // Lo quita del panel VBox
         invitationListVBox.getChildren().remove(stackPane);

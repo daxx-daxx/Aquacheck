@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.User;
 
+import java.sql.SQLException;
 import java.util.Vector;
 
 public class KitQuestionController {
@@ -22,9 +23,6 @@ public class KitQuestionController {
     @FXML
     private Button btnSi;
 
-    @FXML
-    private Button btnNo;
-
     // Métodos
     // Método que se ejecuta al iniciar encargado de escribir el nombre más la pregunta en el label
     @FXML
@@ -36,12 +34,17 @@ public class KitQuestionController {
     @FXML
     public void siButtonPressed(){
         // Actualiza tu role de visitorUser a basicUser
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+        Vector<User> usersList = ConnectionDB.selectUsers();
         // Verifica que el email existe
         for (int i = 0; i < usersList.size(); i++){
             if (usersList.get(i).getEmail().equals(email)){
-                usersList.get(i).setRole("basicUser");
-                JSonController.vectorToJson(usersList);
+                //usersList.get(i).setRole("basicUser");
+                //JSonController.vectorToJson(usersList);
+                try {
+                    ConnectionDB.updateRole(usersList.get(i).getId(), "basicUser");
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
             }
         }
 

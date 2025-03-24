@@ -150,7 +150,7 @@ public class LoginController {
             shakeForm();
         } else {
             // Pasa el Json a un Vector
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
+            Vector<User> usersList = ConnectionDB.selectUsers();
             // Verifica que el email existe
             for (int i = 0; i < usersList.size(); i++){
                 if (usersList.get(i).getEmail().equals(email)) {

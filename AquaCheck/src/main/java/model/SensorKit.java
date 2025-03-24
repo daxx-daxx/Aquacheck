@@ -4,7 +4,7 @@ import java.util.Vector;
 
 public class SensorKit {
     // Atributos
-    private final String id;
+    private final int id;
     private String name;
     private Vector<SensorsValues> sensorsValues;
 
@@ -12,7 +12,7 @@ public class SensorKit {
 
     // Métodos
     // Constructor
-    public SensorKit(String id, String name) {
+    public SensorKit(int id, String name) {
         this.id = id;
         this.name = name;
         this.sensorsValues = new Vector<>();
@@ -20,7 +20,7 @@ public class SensorKit {
     }
 
     // Getters & Setters
-    public String getId(){return id;}
+    public int getId(){return id;}
     public String getName() {return name;}
     public Vector<SensorsValues> getSensorsValues(){return sensorsValues;}
     public Vector<String> getUsersEmailWithVisibleAcces(){
