@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.jfoenix.controls.*?>
-<?import de.jensd.fx.glyphs.fontawesome.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
+<?import com.jfoenix.controls.JFXButton?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="654.0" prefWidth="1210.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.BasicUserController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="654.0" prefWidth="1210.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.BasicUserController">
     <children>
       <BorderPane prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <center>
@@ -310,13 +317,30 @@
                         <Insets left="75.0" right="75.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
+                  <StackPane VBox.vgrow="ALWAYS">
                      <children>
-                          <Button fx:id="btnReport" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
-                          <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
-                        <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
+                        <Circle fill="WHITE" radius="29.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="3.0" StackPane.alignment="CENTER_RIGHT">
+                           <StackPane.margin>
+                              <Insets right="75.0" />
+                           </StackPane.margin>
+                        </Circle>
+                        <ImageView fitHeight="58.0" fitWidth="70.0" preserveRatio="true" StackPane.alignment="CENTER_RIGHT">
+                           <image>
+                              <Image url="@../../../images/msgIcon.png" />
+                           </image>
+                           <StackPane.margin>
+                              <Insets right="75.0" />
+                           </StackPane.margin>
+                        </ImageView>
+                        <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0">
+                           <children>
+                                <Button fx:id="btnReport" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
+                                <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
+                              <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
+                           </children>
+                        </HBox>
                      </children>
-                  </HBox>
+                  </StackPane>
                </children>
             </VBox>
          </center>

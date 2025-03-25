@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="349.0" prefWidth="552.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.ManageInvitesController">
+
+    <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefWidth="580.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <children>
+
+            <Label alignment="CENTER" styleClass="welcomeText" stylesheets="@../../../css/messages.css" text="Support Chat" textAlignment="CENTER">
+                <font>
+                    <Font name="System Bold" size="24.0" />
+                </font>
+            <VBox.margin>
+               <Insets top="10.0" />
+            </VBox.margin>
+            </Label>
+
+
+            <ScrollPane fx:id="scrollPaneVisitors" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="501.0" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                <content>
+
+                    <VBox fx:id="invitationListVBox" alignment="TOP_CENTER" spacing="10.0">
+                  <padding>
+                     <Insets left="10.0" right="10.0" top="5.0" />
+                  </padding>
+                  <children>
+                     <VBox alignment="TOP_RIGHT">
+                        <children>
+                           <Label styleClass="message-sent" stylesheets="@../../../css/messages.css" text="¿Esto es un chat?" wrapText="true" />
+                           <Label styleClass="timestamp" stylesheets="@../../../css/messages.css" text="17:19" wrapText="true" />
+                        </children>
+                     </VBox>
+                     <VBox>
+                        <children>
+                           <Label styleClass="message-received" stylesheets="@../../../css/messages.css" text="Pues sí, acaso no sabes leer que esta ventana se llama support chat, pedazo de anormal." wrapText="true" />
+                           <Label styleClass="timestamp" stylesheets="@../../../css/messages.css" text="17:20" wrapText="true" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="TOP_RIGHT">
+                        <children>
+                           <Label styleClass="message-sent" stylesheets="@../../../css/messages.css" text="Tranquilo. Ostras, los mensajes se agrandan en su burbuja y se puede scrollear, increíble." wrapText="true" />
+                           <Label styleClass="timestamp" stylesheets="@../../../css/messages.css" text="17:21" wrapText="true" />
+                        </children>
+                     </VBox>
+                  </children>
+
+                    </VBox>
+                </content>
+            <VBox.margin>
+               <Insets left="25.0" right="25.0" />
+            </VBox.margin>
+            </ScrollPane>
+         <StackPane prefWidth="501.0">
+            <children>
+               <TextArea fx:id="txtFieldNotes" prefHeight="21.0" prefWidth="451.0" promptText="Enter message" stylesheets="@../../../css/messages.css">
+                  <StackPane.margin>
+                     <Insets right="50.0" />
+                  </StackPane.margin>
+                  <cursor>
+                     <Cursor fx:constant="TEXT" />
+                  </cursor>
+               </TextArea>
+               <StackPane alignment="CENTER_RIGHT" pickOnBounds="false" prefWidth="73.0">
+                  <children>
+                     <Circle fill="#ffffff00" radius="23.0" stroke="#468db5" strokeType="INSIDE" strokeWidth="3.0">
+                        <cursor>
+                           <Cursor fx:constant="HAND" />
+                        </cursor>
+                     </Circle>
+                     <ImageView fitHeight="38.0" fitWidth="33.0" mouseTransparent="true" preserveRatio="true">
+                        <image>
+                           <Image url="@../../../images/send.png" />
+                        </image>
+                        <StackPane.margin>
+                           <Insets right="5.0" />
+                        </StackPane.margin>
+                     </ImageView>
+                  </children>
+               </StackPane>
+            </children>
+            <VBox.margin>
+               <Insets bottom="10.0" left="25.0" right="25.0" />
+            </VBox.margin>
+         </StackPane>
+        </children>
+    </VBox>
+</AnchorPane>
