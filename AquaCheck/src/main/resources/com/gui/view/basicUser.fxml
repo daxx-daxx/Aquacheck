@@ -320,6 +320,13 @@
                   </HBox>
                   <StackPane VBox.vgrow="ALWAYS">
                      <children>
+                        <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0">
+                           <children>
+                                <Button fx:id="btnReport" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
+                                <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
+                              <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
+                           </children>
+                        </HBox>
                         <Circle fill="WHITE" onMouseClicked="#chatMessages" radius="29.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="3.0" StackPane.alignment="CENTER_RIGHT">
                            <StackPane.margin>
                               <Insets right="75.0" />
@@ -328,7 +335,7 @@
                               <Cursor fx:constant="HAND" />
                            </cursor>
                         </Circle>
-                        <ImageView fitHeight="58.0" fitWidth="70.0" mouseTransparent="true" onMouseClicked="#chatMessages" preserveRatio="true" StackPane.alignment="CENTER_RIGHT">
+                        <ImageView fitHeight="58.0" fitWidth="70.0" mouseTransparent="true" preserveRatio="true" StackPane.alignment="CENTER_RIGHT">
                            <image>
                               <Image url="@../../../images/msgIcon.png" />
                            </image>
@@ -336,13 +343,6 @@
                               <Insets right="75.0" />
                            </StackPane.margin>
                         </ImageView>
-                        <HBox alignment="CENTER" prefHeight="100.0" spacing="20.0">
-                           <children>
-                                <Button fx:id="btnReport" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#createReport" styleClass="buttonMalfunction" stylesheets="@../../../css/basicUserStyle.css" text="Report Malfunction" />
-                                <Button fx:id="btnDeleteWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#deleteWaterSource" styleClass="buttonDelete" stylesheets="@../../../css/basicUserStyle.css" text="Delete Water Source" />
-                              <Button fx:id="btnAddWaterSource" maxWidth="156.0" minWidth="156.0" mnemonicParsing="false" onAction="#addWaterSource" styleClass="buttonAddSensor" stylesheets="@../../../css/basicUserStyle.css" text="Add Water Source" />
-                           </children>
-                        </HBox>
                      </children>
                   </StackPane>
                </children>
