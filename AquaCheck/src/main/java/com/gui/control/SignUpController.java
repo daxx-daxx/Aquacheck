@@ -217,25 +217,18 @@ public class SignUpController {
         if (validaciones == 5) {
             // Actualiza la base de datos con el nuevo usuario
             // Por defecto el rol es: visitorUser, luego se puede modificar
-            //usersList.add(new User(JSonController.generateUniqueIdUsers(JSonController.returnVectorFromJsonAArray()), name, surname, "visitorUser", email, JSonController.hashPassword(password), phone));
-            //JSonController.vectorToJson(usersList);
             try {
-                ConnectionDB.insertUser(name, surname, "visitorUser", email, JSonController.hashPassword(password), phone);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+                User userFound = ConnectionDB.insertUser(name, surname, "visitorUser", email, JSonController.hashPassword(password), phone);
 
-            // Carga la siguiente ventana si están correctos los datos
-            try {
+                // Carga la siguiente ventana si están correctos los datos
                 // Cargar el contenido de la nueva ventana desde el archivo FXML
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/kitQuestion.fxml"));
                 Parent root = loader.load();
 
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                 KitQuestionController controller = loader.getController();
-                controller.setName(name);
+                controller.setUserFound(userFound);
                 controller.setTextLabel();
-                controller.setEmail(email);
 
                 // Obtener la ventana actual (Stage)
                 Stage stage = (Stage) btnLogIn.getScene().getWindow();

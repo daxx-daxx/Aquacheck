@@ -1,5 +1,7 @@
 package model;
 
+import java.sql.Timestamp;
+
 public class View {
     // Atributos
     private final int idUser;
@@ -8,11 +10,11 @@ public class View {
 
     private int relationWithWaterSource;
 
-    private String timestamp;
+    private Timestamp timestamp;
 
     // Métodos
     // Constructor
-    public View(int idUser, int idWaterSource, int relationWithWaterSource, String timestamp) {
+    public View(int idUser, int idWaterSource, int relationWithWaterSource, Timestamp timestamp) {
         this.idUser = idUser;
         this.idWaterSource = idWaterSource;
         this.relationWithWaterSource = relationWithWaterSource;
@@ -23,5 +25,5 @@ public class View {
     public int getIdUser() {return idUser;}
     public int getIdWaterSource() {return idWaterSource;}
     public int getRelationWithWaterSource() {return relationWithWaterSource;}
-    public String getTimestamp() {return timestamp;}
+    public Timestamp getTimestamp() {return timestamp;}
 }

@@ -14,9 +14,11 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
+import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.Calendar;
 import java.util.Vector;
@@ -27,8 +29,6 @@ import model.*;
 
 public class BasicUserHistoryController {
     // Atributos
-    private String email;
-
     @FXML
     private Label lblHi;
 
@@ -315,6 +315,217 @@ public class BasicUserHistoryController {
 
     @FXML
     public void addVisitor() {
+        String visitorEmail = "Error";
+        String visitorName = "Error";
+        int idVisitorUser = -1;
+
+        // Mira en que Sensor Kit estas
+        SensorKit thisSensorKit = null;
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
+            if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
+                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+            }
+        }
+
+        // Carga la ventana interna - secundaria
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/addVisitor.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            AddVisitorController secondaryController = loader.getController();
+            secondaryController.setActualSensorKit(thisSensorKit);
+            secondaryController.setYourEmail(userFound.getEmail());
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Add Visitor");
+            newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Obtener el valor del TextField de la ventana secundaria
+            visitorEmail = secondaryController.getTextFieldValue();
+            visitorName = secondaryController.getVisitorName();
+            idVisitorUser = secondaryController.getIdVisitorUser();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        if (!visitorEmail.equals("Error")) {
+            // Inserta el View a la BD
+            // relationWithWaterSource: '0' you own it, '1' you are invited, '2' you are a visitor, '3' invitation rejected
+            try {
+                ConnectionDB.insertViews(idVisitorUser, thisSensorKit.getId(), 1);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+            // Mandarle un correo notificando la invitación al usuario invitado
+            JSonController.sendEmail(visitorEmail, userFound.getName() + " has invited you to join his well!", visitorName + ", " + userFound.getName() + " " + userFound.getSurname() + " has invited you to join his " + thisSensorKit.getName() + " well!");
+        }
+    }
+
+    @FXML
+    public void addWaterSource() {
+        // Revisa que tengas menos de 5 water sources, si tienes menos entra en el if
+        if (userFound.getOwnedSensorsKits().size() < 5) {
+            String wellName = "Error";
+            try {
+                // Cargar el contenido de la nueva ventana desde el archivo FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/addWaterSource.fxml"));
+                Parent root = loader.load();
+
+                // Obtener el controlador de la ventana secundaria
+                AddWaterSourceController secondaryController = loader.getController();
+                secondaryController.setUserFound(userFound);
+
+                // Crear un nuevo Stage (ventana)
+                Stage newStage = new Stage();
+                newStage.setTitle("AquaCheck - Add Water Source");
+                newStage.setScene(new Scene(root));
+
+                // Cargar la imagen del logo y aplicarla a la nueva ventana
+                Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+                newStage.getIcons().add(logo);
+
+                // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+                newStage.initModality(Modality.APPLICATION_MODAL);
+
+                // Mostrar la ventana encima
+                newStage.showAndWait(); // Bloquea hasta que se cierre
+
+                // Obtener el valor del TextField de la ventana secundaria
+                wellName = secondaryController.getTextFieldValue();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            if (!wellName.equals("Error")) {
+                try {
+                    // Inserta el Water Source a la BD
+                    int waterSourceId = ConnectionDB.insertWaterSource(wellName);
+                    // Inserta el View a la BD
+                    // relationWithWaterSource: '0' you own it, '1' you are invited, '2' you are a visitor
+                    ConnectionDB.insertViews(userFound.getId(), waterSourceId, 0);
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+
+                // Carga la siguiente ventana
+                try {
+                    // Cargar el contenido de la nueva ventana desde el archivo FXML
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                    Parent root = loader.load();
+
+                    // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                    BasicUserController controller = loader.getController();
+                    controller.setUserFound(userFound);
+                    controller.initializeManually();
+
+                    // Obtener la ventana actual (Stage)
+                    Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+
+                    // Start fade-out transition
+                    JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    @FXML
+    public void deleteWaterSource() {
+        boolean delete;
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/deleteConfirmation.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            DeleteConfirmationController secondaryController = loader.getController();
+            secondaryController.initializeManually('d');
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Delete Confirmation");
+            newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+
+            // Obtener el valor del boolean de la ventana secundaria
+            delete = secondaryController.getDelete();
+        } catch (Exception e) {
+            e.printStackTrace();
+            delete = false;
+        }
+
+        if (delete) {
+            // Borrar de la BD una fila de la tabla Water_source y la view se borra en cascada
+            // Bucle para encontrar el ID de la Water Source a eliminar (poner isVisible = 1)
+            int i = 0, waterSourceId = -1;
+            do {
+                if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
+                    ConnectionDB.updateWaterSourceIsVisible(userFound.getOwnedSensorsKits().get(i).getId(), 1);
+                    waterSourceId = userFound.getOwnedSensorsKits().get(i).getId();
+                    break;
+                }
+                i++;
+            } while (i < userFound.getOwnedSensorsKits().size());
+
+            // Cambiar la relación con el water source con cada visitor user en views
+            Vector<View> viewsList = ConnectionDB.selectViews();
+
+            for (i = 0; i < viewsList.size(); i++) {
+                // Comprueba que los IDs de las Water Sources son iguales PERO que no es el owner del Water Source
+                if (viewsList.get(i).getIdWaterSource() == waterSourceId && viewsList.get(i).getIdUser() != userFound.getId()) {
+                    try {
+                        ConnectionDB.updateRelationWithWaterSource(viewsList.get(i).getIdUser(), waterSourceId, 4);
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+
+            // Reinicia la ventana actual
+            try {
+                // Cargar el contenido de la nueva ventana desde el archivo FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/basicUser.fxml"));
+                Parent root = loader.load();
+
+                // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
+                BasicUserController controller = loader.getController();
+                controller.setUserFound(userFound);
+                controller.initializeManually();
+
+                // Obtener la ventana actual (Stage)
+                Stage stage = (Stage) btnAddWaterSource.getScene().getWindow();
+                // Le da un stylesheet a la escena
+                stage.getScene().getStylesheets().add(getClass().getResource("/css/basicUserStyle.css").toExternalForm());
+                // Start fade-out transition
+                JSonController.createTransition(stage, "AquaCheck - Basic User", root).play();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @FXML
@@ -328,12 +539,16 @@ public class BasicUserHistoryController {
             // Obtener el controlador de la ventana secundaria
             ManageInvitesController secondaryController = loader.getController();
             secondaryController.setUserFound(userFound);
-            //secondaryController.addInvitationsToVBox();
+            secondaryController.addInvitationsToVBox();
 
             // Crear un nuevo Stage (ventana)
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Notifications");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -345,6 +560,8 @@ public class BasicUserHistoryController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        userFound = ConnectionDB.giveHimHisInvitations(userFound);
         // Actualiza el número de notificaciones
         if (!userFound.getPendingInvitations().isEmpty()) {
             notifications.setVisible(true);
@@ -367,8 +584,7 @@ public class BasicUserHistoryController {
 
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                 BasicUserWaterSourcesController controller = loader.getController();
-                controller.setEmail(email);
-                controller.hiJohn();
+                controller.setUserFound(userFound);
                 controller.initializeManually();
 
                 // Obtener la ventana actual (Stage)
@@ -385,11 +601,11 @@ public class BasicUserHistoryController {
 
     @FXML
     public void manageVisitors() {
-        // Mira en que Sensor Kit estas
-        SensorKit thisSensorKit = null;
+        // Mira en que Water Source estas
+        SensorKit thisWaterSource = null;
         for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
             if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                thisWaterSource = userFound.getOwnedSensorsKits().get(i);
             }
         }
 
@@ -401,7 +617,7 @@ public class BasicUserHistoryController {
             // Obtener el controlador de la ventana secundaria
             ManageVisitorsController manageVisitorsController = loader.getController();
             manageVisitorsController.addVisitorToVBox(visitorsEmails);
-            manageVisitorsController.setSensorKit(thisSensorKit);
+            manageVisitorsController.setSensorKit(thisWaterSource);
             manageVisitorsController.setUserFound(userFound);
             manageVisitorsController.setBasicUserHistoryController(this);
 
@@ -409,6 +625,10 @@ public class BasicUserHistoryController {
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Manage Visitors");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -459,8 +679,7 @@ public class BasicUserHistoryController {
                         // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                         BasicUserHistoryController secondaryController = loader.getController();
                         secondaryController.setTimeInterval(timeInterval);
-                        secondaryController.setEmail(email);
-                        secondaryController.hiJohn();
+                        secondaryController.setUserFound(userFound);
                         secondaryController.changeWaterSource(button);
                         secondaryController.changeColorTimeInterval();
 
@@ -513,8 +732,8 @@ public class BasicUserHistoryController {
 
     @FXML
     public void createReport() {
-        /*
         boolean isCompleted = false;
+
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -529,6 +748,10 @@ public class BasicUserHistoryController {
             newStage.setTitle("AquaCheck - Create Report");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -538,40 +761,20 @@ public class BasicUserHistoryController {
             // Obtener el valor del TextField de la ventana secundaria
             isCompleted = secondaryController.getCompleted();
             if (isCompleted) {
-                // Mira en que Sensor Kit estas
-                SensorKit thisSensorKit = null;
+                // Mira en que Water Source estas
+                SensorKit thisWaterSource = null;
                 for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
                     if (userFound.getOwnedSensorsKits().get(i).getName().equals(lblHomeWell.getText())) {
-                        thisSensorKit = userFound.getOwnedSensorsKits().get(i);
+                        thisWaterSource = userFound.getOwnedSensorsKits().get(i);
                     }
                 }
 
-                // Agrega el Report al Usuario
-                Report reportCreated = new Report(
-                        JSonController.generateUniqueIdReports(JSonController.returnVectorFromJsonAArray()),
-                        secondaryController.getReportName(), thisSensorKit.getName(),
-                        userFound.getId(),
-                        "Open",
-                        secondaryController.getDepartment(),
-                        secondaryController.getCategory(),
-                        secondaryController.getNotes());
-                userFound.getReportList().add(reportCreated);
-
-                // Mira cual es el index de mi usuario
-                Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-                int i = 0;
-                do {
-                    if (usersList.get(i).getId() == userFound.getId()){
-                        usersList.get(i).getReportList().add(reportCreated);
-                        break;
-                    }
-                    i++;
-                } while (i < usersList.size());
-                JSonController.vectorToJson(usersList);
+                // Inserta el Report en el DB
+                ConnectionDB.insertReport(thisWaterSource.getId(), secondaryController.getReportName(), secondaryController.getCategory(), "Open", secondaryController.getDepartment(), secondaryController.getNotes());
             }
         } catch (Exception e) {
             e.printStackTrace();
-        }*/
+        }
     }
 
     @FXML
@@ -593,6 +796,10 @@ public class BasicUserHistoryController {
             newStage.setTitle("AquaCheck - Sign Out");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -608,7 +815,7 @@ public class BasicUserHistoryController {
     }
 
     @FXML
-    public void settings(){
+    public void settings() {
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -624,6 +831,10 @@ public class BasicUserHistoryController {
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Settings");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -648,8 +859,7 @@ public class BasicUserHistoryController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserWaterSourcesController controller = loader.getController();
-            controller.setEmail(email);
-            controller.hiJohn();
+            controller.setUserFound(userFound);
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
@@ -704,8 +914,7 @@ public class BasicUserHistoryController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserController secondaryController = loader.getController();
-            secondaryController.setEmail(email);
-            secondaryController.hiJohn();
+            secondaryController.setUserFound(userFound);
             secondaryController.changeWaterSource(button);
 
             // Obtener la ventana actual (Stage)
@@ -719,22 +928,6 @@ public class BasicUserHistoryController {
         }
     }
 
-    // Método que a base de tu email encuentra tu nombre
-    public void hiJohn() {
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        userFound = null;
-
-        // Encuentra el usuario que usa ese email
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(email)){
-                userFound = usersList.get(i);
-            }
-        }
-
-        String name = userFound.getName();
-        lblHi.setText("Hi, " + name);
-        //lblHomeWell.setText(name + "'s Home Well");
-    }
 
     public void changeColorTimeInterval() {
         Button btnThisTimeInterval = (Button) btnsTimeIntervals.lookup("#btn" + timeInterval);
@@ -847,8 +1040,7 @@ public class BasicUserHistoryController {
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserHistoryController secondaryController = loader.getController();
             secondaryController.setTimeInterval(timeInterval);
-            secondaryController.setEmail(email);
-            secondaryController.hiJohn();
+            secondaryController.setUserFound(userFound);
             secondaryController.changeWaterSource(btnPressed);
             secondaryController.changeColorTimeInterval();
 
@@ -864,6 +1056,8 @@ public class BasicUserHistoryController {
     }
 
     // Getters & Setters
-    public void setEmail(String newEmail) {email = newEmail;}
+    public void setUserFound(User userFound) {this.userFound = userFound; setLblHi(userFound.getName());}
+    public void setLblHi(String name) {lblHi.setText("Hi, " + name);}
+
     public void setTimeInterval(String newTimeInterval) {timeInterval = newTimeInterval;}
 }

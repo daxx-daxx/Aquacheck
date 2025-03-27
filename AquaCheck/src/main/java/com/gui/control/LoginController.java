@@ -149,9 +149,8 @@ public class LoginController {
             txtFieldVisiblePassword.getStyleClass().add("red-border");
             shakeForm();
         } else {
-            // Pasa el Json a un Vector
             Vector<User> usersList = ConnectionDB.selectUsers();
-            // Verifica que el email existe
+            // Verifica que el email existe y guarda userFound
             for (int i = 0; i < usersList.size(); i++){
                 if (usersList.get(i).getEmail().equals(email)) {
                     userFound = usersList.get(i);
@@ -180,8 +179,8 @@ public class LoginController {
 
                             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                             BasicUserController controller = loader.getController();
-                            controller.setEmail(email);
-                            controller.hiJohn();
+                            controller.setUserFound(userFound);
+                            controller.setLblHi(userFound.getName());
                             controller.initializeManually();
 
                             // Obtener la ventana actual (Stage)
@@ -198,8 +197,8 @@ public class LoginController {
 
                             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                             VisitorUserController controller = loader.getController();
-                            controller.setEmail(email);
-                            controller.hiJohn();
+                            controller.setUserFound(userFound);
+                            controller.setLblHi(userFound.getName());
                             controller.initializeManually();
 
                             // Obtener la ventana actual (Stage)
@@ -217,8 +216,7 @@ public class LoginController {
 
                             // Obtener el controlador de la ventana secundaria
                             ReportsController secondaryController = loader.getController();
-                            secondaryController.setEmail(email);
-                            secondaryController.initializeManually();
+                            secondaryController.setUserFound(userFound);
 
                             // Obtener la ventana actual (Stage)
                             Stage stage = (Stage) btnContinue.getScene().getWindow();

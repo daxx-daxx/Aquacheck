@@ -124,7 +124,7 @@
                      <columns>
                         <TableColumn fx:id="visualizeColumn" prefWidth="50.0" text="👁" />
                         <TableColumn fx:id="nameColumn" prefWidth="180.0" text="Report Name" />
-                        <TableColumn fx:id="sensorkitColumn" prefWidth="180.0" text="Sensor Kit" />
+                        <TableColumn fx:id="waterSourceReported" prefWidth="180.0" text="Water Source" />
                         <TableColumn fx:id="userIdColumn" prefWidth="100.0" text="User ID" />
                         <TableColumn fx:id="statusColumn" prefWidth="120.0" text="Status" />
                         <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Due Date" />

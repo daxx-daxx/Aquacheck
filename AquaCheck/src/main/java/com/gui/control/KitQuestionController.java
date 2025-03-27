@@ -13,9 +13,7 @@ import java.util.Vector;
 
 public class KitQuestionController {
     // Atributos
-    private String name;
-
-    private String email;
+    private User userFound;
 
     @FXML
     private Label lblQuestion;
@@ -27,25 +25,17 @@ public class KitQuestionController {
     // Método que se ejecuta al iniciar encargado de escribir el nombre más la pregunta en el label
     @FXML
     public void setTextLabel() {
-        lblQuestion.setText(name + ", do you have the sensor kit?");
+        lblQuestion.setText(userFound.getName() + ", do you have the sensor kit?");
     }
 
     // Método al presionar el botón 'Sí', lo convierte a Basic User
     @FXML
     public void siButtonPressed(){
         // Actualiza tu role de visitorUser a basicUser
-        Vector<User> usersList = ConnectionDB.selectUsers();
-        // Verifica que el email existe
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(email)){
-                //usersList.get(i).setRole("basicUser");
-                //JSonController.vectorToJson(usersList);
-                try {
-                    ConnectionDB.updateRole(usersList.get(i).getId(), "basicUser");
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-            }
+        try {
+            ConnectionDB.updateRole(userFound.getId(), "basicUser");
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
 
         try {
@@ -55,8 +45,8 @@ public class KitQuestionController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserController controller = loader.getController();
-            controller.setEmail(email);
-            controller.hiJohn();
+            controller.setUserFound(userFound);
+            controller.setLblHi(userFound.getName());
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
@@ -82,8 +72,8 @@ public class KitQuestionController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             VisitorUserController controller = loader.getController();
-            controller.setEmail(email);
-            controller.hiJohn();
+            controller.setUserFound(userFound);
+            controller.setLblHi(userFound.getName());
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
@@ -99,6 +89,5 @@ public class KitQuestionController {
     }
 
     // Métodos Getters & Setters
-    public void setName(String newName){name = newName;}
-    public void setEmail(String newEmail){email = newEmail;}
+    public void setUserFound(User userFound) {this.userFound = userFound;}
 }

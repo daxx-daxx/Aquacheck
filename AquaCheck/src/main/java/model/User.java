@@ -13,7 +13,7 @@ public class User {
     private String email;
     private String password;
     private String phone;
-    private String timestamp;       // Lo maneja la BD
+    private Timestamp timestamp;       // Lo maneja la BD
     private int isVisible;
     private Vector<SensorKit> ownedSensorsKits;
     private Vector<SensorKit> visibleSensorsKits;
@@ -21,7 +21,7 @@ public class User {
     private Vector<Report> reportList;
     // Métodos
     // Constructor
-    public User(int id, String name, String surname, String role, String email, String password, String phone, String timestamp, int isVisible) {
+    public User(int id, String name, String surname, String role, String email, String password, String phone, Timestamp timestamp, int isVisible) {
         this.id = id;
         this.name = name;
         this.surname = surname;
@@ -62,6 +62,7 @@ public class User {
     public void setEmail(String newEmail) {this.email = newEmail;}
     public void setPhone(String newPhone) {this.phone = newPhone;}
     public void setPassword(String newPassword) {this.password = newPassword;}
-    public void setReportList(Vector<Report> newReportList) {reportList = newReportList;}
     public void setResetPendingInvitations() {pendingInvitations = new Vector<>();}
+    public void setResetOwnedWaterSources() {ownedSensorsKits = new Vector<>();}
+    public void setResetVisibleWaterSources() {visibleSensorsKits = new Vector<>();}
 }

@@ -42,43 +42,114 @@ public class ConnectionDB {
     }
 
     // INSERT
-    public static void insertUser(String name, String surname, String role, String email, String password, String phone) throws SQLException {
-        String sql = "INSERT INTO user(name, surname, role, email, password, phone) VALUES ('" +
-                name + "', '" + surname + "', '" + role + "', '" + email + "', '" + password + "', '" + phone + "');";
+    public static User insertUser(String name, String surname, String role, String email, String password, String phone) throws SQLException {
+        String sql = "INSERT INTO user(name, surname, role, email, password, phone) VALUES (?, ?, ?, ?, ?, ?)";
 
-        // En un try, conn y stmt se cierran automáticamente
-        try (Connection conn = connectDB();             // Abre la conexión
-             Statement stmt = conn.createStatement()) { // Crea el Statement dentro del try
+        // La consulta que obtendrá el usuario recién insertado
+        String selectSql = "SELECT * FROM user WHERE id = LAST_INSERT_ID()";
 
-            stmt.executeUpdate(sql);
-            System.out.println("User inserted successfully!");
+        try (Connection conn = connectDB();               // Abre la conexión
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {  // Prepara el INSERT con parámetros
 
+            // Asignar parámetros evitando SQL Injection
+            pstmt.setString(1, name);
+            pstmt.setString(2, surname);
+            pstmt.setString(3, role);
+            pstmt.setString(4, email);
+            pstmt.setString(5, password);
+            pstmt.setString(6, phone);
+
+            // Ejecutar la consulta de inserción
+            pstmt.executeUpdate();
+
+            // Obtener el ID generado (si la columna ID es autoincremental)
+            try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    int userId = generatedKeys.getInt(1);  // Obtener el ID generado
+                    System.out.println("User inserted with ID: " + userId);
+
+                    // Ahora obtener todos los datos del usuario insertado
+                    try (PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
+                        ResultSet rs = selectStmt.executeQuery();
+                        if (rs.next()) {
+                            // Crear el objeto User con los datos recuperados
+                            User insertedUser = new User(
+                                    rs.getInt("id"),
+                                    rs.getString("name"),
+                                    rs.getString("surname"),
+                                    rs.getString("role"),
+                                    rs.getString("email"),
+                                    rs.getString("password"),
+                                    rs.getString("phone"),
+                                    rs.getTimestamp("timestamp"),
+                                    rs.getInt("isVisible")
+                            );
+                            return insertedUser;
+                        }
+                    }
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+        return null;  // Si algo falla, retornamos null
     }
 
-    public static int insertWaterSource(String name, double phValue, double turbidityValue, double tdsValue) throws SQLException {
-        String sql = "INSERT INTO water_source(name, phValue, turbidityValue, tdsValue) VALUES ('" +
-                name + "', '" + phValue + "', '" + turbidityValue + "', '" + tdsValue + "');";
+    public static int insertWaterSource(String name) {
+        String sql = "INSERT INTO water_source(name) VALUES (?)";
 
-        // En un try, conn y stmt se cierran automáticamente
         try (Connection conn = connectDB();
-             Statement stmt = conn.createStatement()) {
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            stmt.executeUpdate(sql, Statement.RETURN_GENERATED_KEYS);
-            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    int generatedId = generatedKeys.getInt(1); // Obtiene el ID autoincremental
-                    System.out.println("Water Source inserted successfully! ID: " + generatedId);
-                    return generatedId; // Devuelve el ID insertado
+            // Asignar el parámetro de la consulta
+            pstmt.setString(1, name);
+
+            // Ejecutar la consulta
+            int rowsAffected = pstmt.executeUpdate();
+
+            // Obtener el ID generado
+            if (rowsAffected > 0) {
+                try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        int generatedId = generatedKeys.getInt(1); // Obtiene el ID autoincremental
+                        System.out.println("Water Source inserted successfully! ID: " + generatedId);
+                        return generatedId; // Devuelve el ID insertado
+                    }
                 }
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return -1; // Retorna -1 si no se generó ningún ID (error)
+    }
+
+    public static void insertSensorValue(int idWaterSource, double phValue, double turbidityValue, double tdsValue) throws SQLException {
+        String sql = "INSERT INTO sensor_value(idWaterSource, phValue, turbidityValue, tdsValue) VALUES (?, ?, ?, ?)";
+
+        // En un try, conn y stmt se cierran automáticamente
+        try (Connection conn = connectDB();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            // Asignar parámetros evitando SQL Injection
+            pstmt.setInt(1, idWaterSource);
+            pstmt.setDouble(2, phValue);
+            pstmt.setDouble(3, turbidityValue);
+            pstmt.setDouble(4, tdsValue);
+
+            // Ejecutar la consulta
+            int rowsAffected = pstmt.executeUpdate();
+
+            // Verificar si se insertó correctamente
+            if (rowsAffected > 0) {
+                System.out.println("Sensor Values inserted successfully!");
+            } else {
+                System.out.println("Failed to insert sensor values.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public static void insertViews(int idUser, int idWaterSource, int relationWithWaterSource) throws SQLException {
@@ -125,6 +196,47 @@ public class ConnectionDB {
         }
     }
 
+    public static Timestamp insertChat(int idSender, int idReceiver, String msg) {
+        String sqlInsert = "INSERT INTO chat(idSender, idReceiver, msg) VALUES (?, ?, ?)";
+        String sqlSelect = "SELECT timestamp FROM chat WHERE idSender = ? AND idReceiver = ? AND msg = ? ORDER BY timestamp DESC LIMIT 1";
+
+        try (Connection conn = connectDB();
+             PreparedStatement pstmtInsert = conn.prepareStatement(sqlInsert, Statement.RETURN_GENERATED_KEYS);
+             PreparedStatement pstmtSelect = conn.prepareStatement(sqlSelect)) {
+
+            // Asignar parámetros para la inserción
+            pstmtInsert.setInt(1, idSender);
+            pstmtInsert.setInt(2, idReceiver);
+            pstmtInsert.setString(3, msg);
+
+            // Ejecutar la inserción
+            int rowsAffected = pstmtInsert.executeUpdate();
+
+            // Verificar si se insertó correctamente
+            if (rowsAffected > 0) {
+                System.out.println("Chat inserted successfully!");
+
+                // Recuperar el Timestamp usando el idSender, idReceiver y msg
+                pstmtSelect.setInt(1, idSender);
+                pstmtSelect.setInt(2, idReceiver);
+                pstmtSelect.setString(3, msg);
+
+                try (ResultSet rs = pstmtSelect.executeQuery()) {
+                    if (rs.next()) {
+                        Timestamp timestamp = rs.getTimestamp("timestamp");
+                        return timestamp;
+                    }
+                }
+
+            } else {
+                System.out.println("Failed to insert chat.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     // SELECT
     public static Vector<User> selectUsers() {
         String sql = "SELECT * FROM user";
@@ -143,7 +255,7 @@ public class ConnectionDB {
                 String email = rs.getString("email");
                 String password = rs.getString("password");
                 String phone = rs.getString("phone");
-                String timestamp = rs.getString("timestamp");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
                 int isVisible = rs.getInt("isVisible");
 
                 if (isVisible == 0) {
@@ -171,18 +283,43 @@ public class ConnectionDB {
             while (rs.next()) {
                 int id = rs.getInt("id");
                 String name = rs.getString("name");
-                double phValue = rs.getDouble("phValue");
-                double turbidityValue = rs.getDouble("turbidityValue");
-                double tdsValue = rs.getDouble("tdsValue");
-                String timestamp = rs.getString("timestamp");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
                 int isVisible = rs.getInt("isVisible");
 
                 if (isVisible == 0) {
-                    waterSourcesList.add(new WaterSource(id, name, phValue, turbidityValue, tdsValue, timestamp, isVisible));
+                    waterSourcesList.add(new WaterSource(id, name, timestamp, isVisible));
                 }
             }
 
             return waterSourcesList;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static Vector<SensorsValues> selectSensorValues() {
+        String sql = "SELECT * FROM sensor_value";
+        Vector<SensorsValues> sensorsValuesList = new Vector<SensorsValues>();
+
+        try (Connection conn = connectDB();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            // Iterar sobre los resultados
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int idWaterSource = rs.getInt("idWaterSource");
+                double phValue = rs.getDouble("phValue");
+                double turbidityValue = rs.getDouble("turbidityValue");
+                double tdsValue = rs.getDouble("tdsValue");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
+
+                sensorsValuesList.add(new SensorsValues(id, idWaterSource, phValue, turbidityValue, tdsValue, timestamp));
+            }
+
+            return sensorsValuesList;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -203,7 +340,7 @@ public class ConnectionDB {
                 int idUser = rs.getInt("idUser");
                 int idWaterSource = rs.getInt("idWaterSource");
                 int relationWithWaterSource = rs.getInt("relationWithWaterSource");
-                String invitationTimestamp = rs.getString("invitationTimestamp");
+                Timestamp invitationTimestamp = rs.getTimestamp("invitationTimestamp");
 
                 viewsList.add(new View(idUser, idWaterSource, relationWithWaterSource, invitationTimestamp));
             }
@@ -233,13 +370,39 @@ public class ConnectionDB {
                 String status = rs.getString("status");
                 String department = rs.getString("department");
                 String note = rs.getString("note");
-                String timestamp = rs.getString("timestamp");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
                 int isVisible = rs.getInt("isVisible");
 
                 reportsList.add(new Report(id, idWaterSource, name, category, status, department, note, timestamp, isVisible));
             }
 
             return reportsList;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static Vector<Chat> selectChats() {
+        String sql = "SELECT * FROM chat";
+        Vector<Chat> chatsList = new Vector<Chat>();
+
+        try (Connection conn = connectDB();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            // Iterar sobre los resultados
+            while (rs.next()) {
+                int idSender = rs.getInt("idSender");
+                int idReceiver = rs.getInt("idReceiver");
+                String msg = rs.getString("msg");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
+
+                chatsList.add(new Chat(idSender, idReceiver, msg, timestamp));
+            }
+
+            return chatsList;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -328,6 +491,7 @@ public class ConnectionDB {
         }
     }
 
+    // Método utilizado para 'settings'
     public static void updateEntireUser(int id, User userFound) {
         // Consulta SQL para actualizar el rol
         String sql = "UPDATE user SET name = ?, surname = ?, email = ?, password = ?, phone = ? WHERE id = ?";
@@ -359,9 +523,35 @@ public class ConnectionDB {
         }
     }
 
+    public static void updateReportStatus(int id, String newStatus) {
+        // Consulta SQL para actualizar el status
+        String sql = "UPDATE report SET status = ? WHERE id = ?";
+
+        // En un try, conn y stmt se cierran automáticamente
+        try (Connection conn = connectDB();                             // Abre la conexión
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {    // Usa PreparedStatement para evitar SQL Injection
+
+            // Establece los parámetros en la consulta
+            pstmt.setString(1, newStatus);
+            pstmt.setInt(2, id);          // Establece el ID del report
+
+            // Ejecuta la actualización
+            int rowsAffected = pstmt.executeUpdate();
+
+            if (rowsAffected > 0) {
+                System.out.println("Report status updated successfully!");
+            } else {
+                System.out.println("Error.");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     // 0 = is Visible, 1 = is NOT Visible
     public static void updateWaterSourceIsVisible(int waterSourceId, int newValue) {
-        // Consulta SQL para actualizar el rol
+        // Consulta SQL para actualizar isVisible
         String sql = "UPDATE water_source SET isVisible = ? WHERE id = ?";
 
         // En un try, conn y stmt se cierran automáticamente
@@ -387,7 +577,7 @@ public class ConnectionDB {
     }
 
     public static void updateReportIsVisible(int idReport, int newValue) {
-        // Consulta SQL para actualizar el rol
+        // Consulta SQL para actualizar el isVisible
         String sql = "UPDATE report SET isVisible = ? WHERE id = ?";
 
         // En un try, conn y stmt se cierran automáticamente
@@ -458,14 +648,27 @@ public class ConnectionDB {
     public static User giveHimHisWaterSources(User userFound) {
         Vector<View> viewsList = selectViews();
         Vector<WaterSource> waterSourcesList = selectWaterSources();
+        Vector<SensorsValues> sensorsValuesList = selectSensorValues();
+
+        userFound.setResetOwnedWaterSources();
 
         for (int i = 0; i < viewsList.size(); i++) {
+            // Encuentras los IDs de los Water Sources
             if (viewsList.get(i).getIdUser() == userFound.getId() && viewsList.get(i).getRelationWithWaterSource() == 0) {
                 // Buscar el Water Source
                 for (int j = 0; j < waterSourcesList.size(); j++) {
                     if (waterSourcesList.get(j).getId() == viewsList.get(i).getIdWaterSource()) {
                         userFound.getOwnedSensorsKits().add(new SensorKit(waterSourcesList.get(j).getId(), waterSourcesList.get(j).getName()));
                     }
+                }
+            }
+        }
+
+        // Agrega los Sensor Values a cada uno de sus Water Sources
+        for (int i = 0; i < userFound.getOwnedSensorsKits().size(); i++) {
+            for (int j = 0; j < sensorsValuesList.size(); j++) {
+                if (userFound.getOwnedSensorsKits().get(i).getId() == sensorsValuesList.get(j).getIdWaterSource()) {
+                    userFound.getOwnedSensorsKits().get(i).getSensorsValues().add(new SensorsValues(sensorsValuesList.get(j)));
                 }
             }
         }
@@ -493,7 +696,8 @@ public class ConnectionDB {
 
         // Water Sources IDs
         for (int i = 0; i < viewsList.size(); i++) {
-            if (viewsList.get(i).getIdUser() == userFound.getId()) {
+            // Comprueba que la fuente de agua tenga el ID del usuario y que propia de este
+            if (viewsList.get(i).getIdUser() == userFound.getId() && viewsList.get(i).getRelationWithWaterSource() == 0) {
                 // Reports found by Water Source ID
                 int j = 0;
                 do {
@@ -508,12 +712,42 @@ public class ConnectionDB {
         return userFound;
     }
 
+    public static User giveHimHisVisibleWaterSources(User userFound) {
+        Vector<View> viewsList = selectViews();
+        Vector<WaterSource> waterSourcesList = selectWaterSources();
+        Vector<SensorsValues> sensorsValuesList = selectSensorValues();
+
+        userFound.setResetVisibleWaterSources();
+
+        for (int i = 0; i < viewsList.size(); i++) {
+            if (viewsList.get(i).getIdUser() == userFound.getId() && viewsList.get(i).getRelationWithWaterSource() == 2) {
+                // Buscar el Water Source
+                for (int j = 0; j < waterSourcesList.size(); j++) {
+                    if (waterSourcesList.get(j).getId() == viewsList.get(i).getIdWaterSource()) {
+                        userFound.getVisibleSensorsKits().add(new SensorKit(waterSourcesList.get(j).getId(), waterSourcesList.get(j).getName()));
+                    }
+                }
+            }
+        }
+
+        // Agrega los Sensor Values a cada uno de sus Visible Water Sources
+        for (int i = 0; i < userFound.getVisibleSensorsKits().size(); i++) {
+            for (int j = 0; j < sensorsValuesList.size(); j++) {
+                if (userFound.getVisibleSensorsKits().get(i).getId() == sensorsValuesList.get(j).getIdWaterSource()) {
+                    userFound.getVisibleSensorsKits().get(i).getSensorsValues().add(new SensorsValues(sensorsValuesList.get(j)));
+                }
+            }
+        }
+
+        return userFound;
+    }
+
     public static SensorKit giveTheWaterSourceHisVisitorsUsers(SensorKit waterSource) {
         Vector<View> viewsList = selectViews();
         Vector<User> usersList = selectUsers();
 
         for (int i = 0; i < viewsList.size(); i++) {
-            if (viewsList.get(i).getRelationWithWaterSource() == 2) {
+            if (viewsList.get(i).getRelationWithWaterSource() == 2 && viewsList.get(i).getIdWaterSource() == waterSource.getId()) {
                 int j = 0;
                 do {
                     if (usersList.get(j).getId() == viewsList.get(i).getIdUser()) {
@@ -525,5 +759,48 @@ public class ConnectionDB {
         }
 
         return waterSource;
+    }
+
+    public static WaterSource giveTheWaterSourceHisSensorValues(int idWaterSource) {
+        Vector<WaterSource> waterSourcesList = selectWaterSources();
+        Vector<SensorsValues> sensorsValuesList = selectSensorValues();
+        WaterSource waterSourceFound = null;
+
+        // Encuentra la Water Source
+        int i = 0;
+        do {
+            if (waterSourcesList.get(i).getId() == idWaterSource) {
+                waterSourceFound = waterSourcesList.get(i);
+                break;
+            }
+            i++;
+        } while (i < waterSourcesList.size());
+
+        // Encuentra los Sensor Values del Water Source
+        for (i = 0; i < sensorsValuesList.size(); i++) {
+            if (sensorsValuesList.get(i).getIdWaterSource() == waterSourceFound.getId()) {
+                waterSourceFound.getSensorsValues().add(new SensorsValues(sensorsValuesList.get(i)));
+            }
+        }
+
+        return waterSourceFound;
+    }
+
+    // Para la tabla del technician
+    public static Integer getUserIdByWaterSourceId(int waterSourceId) {
+        String sql = "SELECT idUser FROM views WHERE idWaterSource = ? AND relationWithWaterSource = 0";
+
+        try (Connection conn = connectDB(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, waterSourceId);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("idUser");  // Retorna el idUser encontrado
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;  // Retorna null si no se encuentra el userId
     }
 }

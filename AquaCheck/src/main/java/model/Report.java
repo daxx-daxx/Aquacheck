@@ -19,13 +19,13 @@ public class Report {
 
     private final String note;
 
-    private String timestamp = "Error";
+    private Timestamp timestamp;
 
     private int isVisible = 0;
 
     // Métodos
     // Constructor
-    public Report(int id, int idWaterSourceReported, String name, String category, String status, String department, String note, String timestamp, int isVisible) {
+    public Report(int id, int idWaterSourceReported, String name, String category, String status, String department, String note, Timestamp timestamp, int isVisible) {
         this.id = id;
         this.idWaterSourceReported = idWaterSourceReported;
         this.name = name;
@@ -51,7 +51,7 @@ public class Report {
     public String getName() {return name;}
     public int getIdWaterSourceReported() {return idWaterSourceReported;}
     public String getStatus() {return status;}
-    public String getTimestamp() {return timestamp;}
+    public Timestamp getTimestamp() {return timestamp;}
     public String getDepartment() {return department;}
     public String getCategory() {return category;}
     public String getNote() {return note;}

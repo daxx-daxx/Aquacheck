@@ -8,11 +8,13 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.SensorKit;
 import model.User;
+import model.WaterSource;
 
 import java.util.Vector;
 
@@ -63,16 +65,16 @@ public class TechnicianWaterSourcesController {
     private User userFound;
 
     // Métodos
-    public void initializeManually(SensorKit sensorKit) {
+    public void initializeManually(WaterSource waterSource) {
         // Carga el nombre del water source
-        lblHomeWell.setText(sensorKit.getName());
+        lblHomeWell.setText(waterSource.getName());
 
         // Carga los valores del primer water source si es que hay
-        if (!sensorKit.getSensorsValues().isEmpty()) {
+        if (!waterSource.getSensorsValues().isEmpty()) {
             double[] sensorValues = new double[3];
-            sensorValues[0] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getPhValue();
-            sensorValues[1] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTurbidityValue();
-            sensorValues[2] = sensorKit.getSensorsValues().get(sensorKit.getSensorsValues().size() - 1).getTDSValue();
+            sensorValues[0] = waterSource.getSensorsValues().get(waterSource.getSensorsValues().size() - 1).getPhValue();
+            sensorValues[1] = waterSource.getSensorsValues().get(waterSource.getSensorsValues().size() - 1).getTurbidityValue();
+            sensorValues[2] = waterSource.getSensorsValues().get(waterSource.getSensorsValues().size() - 1).getTDSValue();
             SensorController.initialiceSensors(sensorValues, phArc, turbidityArc, tdsArc, totalResult, finalLetter, phValue, turbidityValue, tdsValue);
         } else {
             // No hay valores en el primer sensor kit
@@ -88,7 +90,7 @@ public class TechnicianWaterSourcesController {
     }
 
     @FXML
-    private void settings(){
+    public void settings() {
         // Carga la ventana interna - secundaria
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
@@ -104,6 +106,10 @@ public class TechnicianWaterSourcesController {
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Settings");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -137,6 +143,10 @@ public class TechnicianWaterSourcesController {
             newStage.setTitle("AquaCheck - Sign Out");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -160,8 +170,7 @@ public class TechnicianWaterSourcesController {
 
             // Obtener el controlador de la ventana secundaria
             ReportsController secondaryController = loader.getController();
-            secondaryController.setEmail(userFound.getEmail());
-            secondaryController.initializeManually();
+            secondaryController.setUserFound(userFound);
 
             // Obtener la ventana actual (Stage)
             Stage stage = (Stage) btnDeleteWaterSource.getScene().getWindow();
@@ -173,8 +182,7 @@ public class TechnicianWaterSourcesController {
     }
 
     // Método que a base de userFound encuentra tu nombre
-    public void hiJohn(){
-        String name = userFound.getName();
+    public void setLblHi(String name){
         lblHi.setText("Hi, " + name);
     }
 

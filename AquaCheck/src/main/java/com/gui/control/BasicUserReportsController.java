@@ -1,6 +1,7 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -16,8 +17,10 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Report;
 import model.User;
+import model.WaterSource;
 
-import java.util.Vector;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class BasicUserReportsController {
     // Atributos
@@ -49,7 +52,7 @@ public class BasicUserReportsController {
     private TableColumn<Report, String> nameColumn;
 
     @FXML
-    private TableColumn<Report, String> sensorkitColumn;
+    private TableColumn<Report, String> waterSourceColumn;
 
     @FXML
     private TableColumn<Report, String> statusColumn;
@@ -105,12 +108,23 @@ public class BasicUserReportsController {
 
         // Configura las columnas de la tabla (s: nombreAtributoReport)
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        sensorkitColumn.setCellValueFactory(new PropertyValueFactory<>("sensorKitReported"));
+        waterSourceColumn.setCellValueFactory(new PropertyValueFactory<>("idWaterSourceReported"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
         departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
         categotyColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
         noteColumn.setCellValueFactory(new PropertyValueFactory<>("note"));
+
+        // Mapeo de IDs a nombres de fuentes de agua
+        Map<Integer, String> waterSourceMap = ConnectionDB.selectWaterSources()
+                .stream().collect(Collectors.toMap(WaterSource::getId, WaterSource::getName));
+
+        // Modificar la columna para mostrar el nombre en lugar del ID
+        waterSourceColumn.setCellValueFactory(cellData -> {
+            Integer id = cellData.getValue().getIdWaterSourceReported();
+            String name = waterSourceMap.getOrDefault(id, "Error");
+            return new SimpleStringProperty(name);
+        });
 
         data = FXCollections.observableArrayList();
         // Agrega todos los Reports del usuario
@@ -202,8 +216,8 @@ public class BasicUserReportsController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserController controller = loader.getController();
-            controller.setEmail(userFound.getEmail());
-            controller.hiJohn();
+            controller.setUserFound(userFound);
+            controller.setLblHi(userFound.getName());
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
@@ -226,8 +240,8 @@ public class BasicUserReportsController {
 
             // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
             BasicUserWaterSourcesController controller = loader.getController();
-            controller.setEmail(userFound.getEmail());
-            controller.hiJohn();
+            controller.setUserFound(userFound);
+            controller.setLblHi(userFound.getName());
             controller.initializeManually();
 
             // Obtener la ventana actual (Stage)
@@ -296,8 +310,8 @@ public class BasicUserReportsController {
 
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                 BasicUserWaterSourcesController controller = loader.getController();
-                controller.setEmail(userFound.getEmail());
-                controller.hiJohn();
+                controller.setUserFound(userFound);
+                controller.setLblHi(userFound.getName());
                 controller.initializeManually();
 
                 // Obtener la ventana actual (Stage)

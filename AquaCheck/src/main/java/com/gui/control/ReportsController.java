@@ -1,6 +1,8 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -12,20 +14,20 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Report;
-import model.SensorKit;
 import model.User;
+import model.WaterSource;
 
+import java.util.Map;
 import java.util.Vector;
 import java.util.stream.Collectors;
 
 public class ReportsController {
     // Atributos
-    private String email;
-
     private User userFound;
 
     @FXML
@@ -56,7 +58,7 @@ public class ReportsController {
     private TableColumn<Report, String> nameColumn;
 
     @FXML
-    private TableColumn<Report, String> sensorkitColumn;
+    private TableColumn<Report, String> waterSourceReported;
 
     @FXML
     private TableColumn<Report, Integer> userIdColumn;
@@ -91,19 +93,6 @@ public class ReportsController {
     private ObservableList<Report> data;
 
     // Métodos
-    public void initializeManually() {
-        // Encuentra el userFound
-        //Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        Vector<User> usersList = ConnectionDB.selectUsers();
-        userFound = null;
-        // Encuentra el usuario que usa ese email
-        for (int i = 0; i < usersList.size(); i++){
-            if (usersList.get(i).getEmail().equals(email)){
-                userFound = usersList.get(i);
-            }
-        }
-    }
-
     public void initialize() {
         // Cambia el cursor a la mano cuando estas encima de los iconos
         notificationsBell.setOnMouseEntered(event -> notificationsBell.setCursor(Cursor.HAND));
@@ -139,7 +128,7 @@ public class ReportsController {
         });
         visualizeColumn.setMaxWidth(1800);  // Ancho máximo en Px
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        sensorkitColumn.setCellValueFactory(new PropertyValueFactory<>("sensorKitReported"));
+        waterSourceReported.setCellValueFactory(new PropertyValueFactory<>("idWaterSourceReported"));
         userIdColumn.setCellValueFactory(new PropertyValueFactory<>("userId"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
@@ -147,11 +136,28 @@ public class ReportsController {
         categotyColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
         noteColumn.setCellValueFactory(new PropertyValueFactory<>("note"));
 
+        // Mapeo de IDs a nombres de fuentes de agua
+        Map<Integer, String> waterSourceMap = ConnectionDB.selectWaterSources()
+                .stream().collect(Collectors.toMap(WaterSource::getId, WaterSource::getName));
+
+        // Modificar la columna para mostrar el nombre en lugar del ID
+        waterSourceReported.setCellValueFactory(cellData -> {
+            Integer id = cellData.getValue().getIdWaterSourceReported();
+            String name = waterSourceMap.getOrDefault(id, "Error");
+            return new SimpleStringProperty(name);
+        });
+
+        userIdColumn.setCellValueFactory(cellData -> {
+            Integer waterSourceId = cellData.getValue().getIdWaterSourceReported(); // Obtener el waterSourceId
+            Integer userId = ConnectionDB.getUserIdByWaterSourceId(waterSourceId);  // Llamar al método para obtener el userId
+            return new SimpleObjectProperty<>(userId != null ? userId : -1);        // Devuelve un SimpleObjectProperty
+        });
+
         data = FXCollections.observableArrayList();
         // Agrega todos los Reports de todos los usuarios
-        Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-        for (int i = 0; i < usersList.size(); i++){
-            data.addAll(usersList.get(i).getReportList());
+        Vector<Report> reportsList = ConnectionDB.selectReports();
+        for (int i = 0; i < reportsList.size(); i++){
+            data.addAll(reportsList.get(i));
         }
         reportsTable.setItems(data);
 
@@ -242,26 +248,11 @@ public class ReportsController {
             data.get(selectedIndex).setStatus("Closed");
             reportsTable.refresh();                     // Refresca la tabla para mostrar los cambios
 
-            // Actualiza el Json con el report con estado 'closed'
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-
-            // Encuentra el index del usuario que realizó el Report
-            int i = 0;
-            do {
-               // if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
-                i++;
-            } while (i < usersList.size());
-
             // Encuentra el index del Report para modificar su status
-            int j = 0;
-            do {
-                if (usersList.get(i).getReportList().get(j).getId() == data.get(selectedIndex).getId()){break;}
-                j++;
-            } while (j < usersList.get(i).getReportList().size());
+            Report selectedReport = data.get(selectedIndex);
 
-            usersList.get(i).getReportList().get(j).setStatus("Closed");
-
-            JSonController.vectorToJson(usersList);
+            // Actualiza la BD con el report con estado 'closed'
+            ConnectionDB.updateReportStatus(selectedReport.getId(), "Closed");
         }
     }
 
@@ -275,26 +266,11 @@ public class ReportsController {
             data.get(selectedIndex).setStatus("Investigating");
             reportsTable.refresh();                     // Refresca la tabla para mostrar los cambios
 
-            // Actualiza el Json con el report con estado 'Investigating'
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-
-            // Encuentra el index del usuario que realizó el Report
-            int i = 0;
-            do {
-                //if (usersList.get(i).getId() == data.get(selectedIndex).getUserId()) {break;}
-                i++;
-            } while (i < usersList.size());
-
             // Encuentra el index del Report para modificar su status
-            int j = 0;
-            do {
-                if (usersList.get(i).getReportList().get(j).getId() == data.get(selectedIndex).getId()){break;}
-                j++;
-            } while (j < usersList.get(i).getReportList().size());
+            Report selectedReport = data.get(selectedIndex);
 
-            usersList.get(i).getReportList().get(j).setStatus("Investigating");
-
-            JSonController.vectorToJson(usersList);
+            // Actualiza la BD con el report con estado 'closed'
+            ConnectionDB.updateReportStatus(selectedReport.getId(), "Investigating");
         }
     }
 
@@ -316,6 +292,10 @@ public class ReportsController {
             Stage newStage = new Stage();
             newStage.setTitle("AquaCheck - Sign Out");
             newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
 
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
@@ -349,6 +329,10 @@ public class ReportsController {
             newStage.setTitle("AquaCheck - Settings");
             newStage.setScene(new Scene(root));
 
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
             // Configurar la ventana como modal (bloquea interacción con otras ventanas)
             newStage.initModality(Modality.APPLICATION_MODAL);
 
@@ -364,33 +348,11 @@ public class ReportsController {
 
     @FXML
     public void viewWaterSources(int selectedIndex) {
-        //int selectedIndex = reportsTable.getSelectionModel().getSelectedIndex();
-
         // Verifica si hay una fila seleccionada
         if (selectedIndex >= 0) {
             Report selectedReport = reportsTable.getItems().get(selectedIndex);
-            //int userId = selectedReport.getUserId();
-
-            // Busca el objeto SensorKit
-            SensorKit sensorKit = null;
-            int userIndex = -1;
-            Vector<User> usersList = JSonController.returnVectorFromJsonAArray();
-            int i = 0;
-            do {
-                /*if (usersList.get(i).getId() == userId) {
-                    userIndex = i;
-                    break;
-                }*/
-                i++;
-            } while (i < usersList.size());
-            i = 0;
-            do {
-               /* if (usersList.get(userIndex).getOwnedSensorsKits().get(i).getName().equals(selectedReport.getSensorKitReported())) {
-                    sensorKit = usersList.get(userIndex).getOwnedSensorsKits().get(i);
-                    break;
-                }*/
-                i++;
-            } while (i < usersList.get(userIndex).getOwnedSensorsKits().size());
+            int idWaterSource = selectedReport.getIdWaterSourceReported();
+            WaterSource waterSourceFound = ConnectionDB.giveTheWaterSourceHisSensorValues(idWaterSource);
 
             // Carga la siguiente ventana
             try {
@@ -401,8 +363,8 @@ public class ReportsController {
                 // Obtiene el controlador de la nueva ventana y le pasa el nombre del usuario
                 TechnicianWaterSourcesController secondaryController = loader.getController();
                 secondaryController.setUserFound(userFound);
-                secondaryController.hiJohn();
-                secondaryController.initializeManually(sensorKit);
+                secondaryController.setLblHi(userFound.getName());
+                secondaryController.initializeManually(waterSourceFound);
 
                 // Obtener la ventana actual (Stage)
                 Stage stage = (Stage) btnClearFilters.getScene().getWindow();
@@ -416,5 +378,5 @@ public class ReportsController {
     }
 
     // Getters & Setters
-    public void setEmail(String newEmail){email = newEmail;}
+    public void setUserFound(User userFound) {this.userFound = userFound;}
 }

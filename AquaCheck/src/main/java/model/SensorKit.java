@@ -27,5 +27,4 @@ public class SensorKit {
         if (usersEmailWithVisibleAcces == null) {return new Vector<>();}
         else {return usersEmailWithVisibleAcces;}
     }
-    public void setUsersEmailWithVisibleAcces(Vector<String> newUsersEmailWithVisibleAcces){usersEmailWithVisibleAcces = newUsersEmailWithVisibleAcces;}
 }

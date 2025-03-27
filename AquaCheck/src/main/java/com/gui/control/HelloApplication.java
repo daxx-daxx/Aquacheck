@@ -13,7 +13,6 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/gui/view/login.fxml"));
-
         Parent root = fxmlLoader.load();
 
         // Cargar la imagen del logo
