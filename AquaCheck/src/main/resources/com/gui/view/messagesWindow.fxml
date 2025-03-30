@@ -38,7 +38,7 @@
                   <children>
                      <VBox>
                         <children>
-                           <Label styleClass="message-received" stylesheets="@../../../css/messages.css" text="Pues sí, acaso no sabes leer que esta ventana se llama support chat, pedazo de anormal." wrapText="true" />
+                           <Label styleClass="message-received" stylesheets="@../../../css/messages.css" text="Hey Diego, welcome to our support chat. Let us know how we can assist you today, whether you have a question, need guidance, or are facing an issue, we're here to help!" wrapText="true" />
                            <Label styleClass="timestamp" stylesheets="@../../../css/messages.css" text="17:20" wrapText="true" />
                         </children>
                      </VBox>

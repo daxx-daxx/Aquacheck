@@ -797,7 +797,6 @@ public class BasicUserController {
 
     @FXML
     private void chatMessages() {
-        System.out.println("Entré");
         try {
             // Cargar el contenido de la nueva ventana desde el archivo FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/messagesWindow.fxml"));
