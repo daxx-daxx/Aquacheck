@@ -694,6 +694,8 @@ public class ConnectionDB {
         Vector<Report> reportsList = selectReports();
         Vector<View> viewsList = selectViews();
 
+        userFound.setResetReportList();
+
         // Water Sources IDs
         for (int i = 0; i < viewsList.size(); i++) {
             // Comprueba que la fuente de agua tenga el ID del usuario y que propia de este

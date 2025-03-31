@@ -65,4 +65,5 @@ public class User {
     public void setResetPendingInvitations() {pendingInvitations = new Vector<>();}
     public void setResetOwnedWaterSources() {ownedSensorsKits = new Vector<>();}
     public void setResetVisibleWaterSources() {visibleSensorsKits = new Vector<>();}
+    public void setResetReportList() {reportList = new Vector<>();}
 }
