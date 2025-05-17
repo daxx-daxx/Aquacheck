@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../css/chatlist.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gui.control.ChatListController">
+
+    <VBox alignment="TOP_CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <children>
+            <!-- Título -->
+            <Label styleClass="welcomeText" text="Active Chats">
+                <VBox.margin>
+                    <Insets top="20.0" />
+                </VBox.margin>
+            </Label>
+
+            <!-- Scroll con los chats -->
+            <ScrollPane fx:id="chatScrollPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="chatListVBox" alignment="TOP_CENTER" spacing="10.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                        <children>
+
+                            <!-- Chat: mensaje recibido -->
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="chat-entry">
+                                <children>
+                                    <!-- Columna izquierda: nombre + mensaje -->
+                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                        <children>
+                                            <Label styleClass="chat-name" text="Juan Pérez" />
+                                            <Label styleClass="chat-message" text="¿Podrías revisar el informe que envié?" wrapText="true" />
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Columna derecha: hora + (opcional) indicador -->
+                                    <VBox alignment="TOP_RIGHT" spacing="4.0">
+                                        <children>
+                                            <Label styleClass="chat-time" text="16:45" />
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <!-- Chat: mensaje enviado -->
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="chat-entry">
+                                <children>
+                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                        <children>
+                                            <Label styleClass="chat-name" text="Laura Gómez" />
+                                            <Label styleClass="chat-message" text="You: Claro, ya está corregido" wrapText="true" />
+                                        </children>
+                                    </VBox>
+                                    <VBox alignment="TOP_RIGHT" spacing="4.0">
+                                        <children>
+                                            <Label styleClass="chat-time" text="17:02" />
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <!-- Chat: con mensajes no leídos -->
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="chat-entry">
+                                <children>
+                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                        <children>
+                                            <Label styleClass="chat-name" text="Carlos Ramírez" />
+                                            <Label styleClass="chat-message" text="¿Hay novedades con el técnico?" wrapText="true" />
+                                        </children>
+                                    </VBox>
+                                    <VBox alignment="TOP_RIGHT" spacing="4.0">
+                                        <children>
+                                            <Label styleClass="chat-time" text="17:15" />
+                                            <StackPane styleClass="unread-indicator">
+                                                <children>
+                                                    <Label styleClass="unread-count" text="2" />
+                                                </children>
+                                            </StackPane>
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                        </children>
+                    </VBox>
+                </content>
+                <VBox.margin>
+                    <Insets bottom="25.0" left="25.0" right="25.0" />
+                </VBox.margin>
+            </ScrollPane>
+        </children>
+    </VBox>
+</AnchorPane>

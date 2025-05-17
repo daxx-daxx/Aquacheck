@@ -1,0 +1,58 @@
+.chat-entry {
+    -fx-padding: 10px 14px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-pref-width: 500px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.03), 2, 0.0, 0.0, 1.0);
+}
+
+.chat-entry:hover {
+    -fx-background-color: #F3F4F6;
+}
+
+.chat-name {
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002424;
+}
+
+.chat-message {
+    -fx-font-family: "Inter";
+    -fx-font-size: 13px;
+    -fx-text-fill: #9095A0;
+}
+
+.chat-time {
+    -fx-font-family: "Inter";
+    -fx-font-size: 12px;
+    -fx-text-fill: #9095A0;
+    -fx-alignment: center;
+}
+
+.unread-indicator {
+    -fx-background-color: #00B3B3;
+    -fx-background-radius: 12px;
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+    -fx-max-width: 24px;
+    -fx-max-height: 24px;
+    -fx-alignment: center;
+}
+
+.unread-count {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.welcomeText {
+    -fx-font-family: "Inter";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002424;
+}
