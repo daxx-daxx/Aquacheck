@@ -6,6 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import model.Chat;
 import model.User;
@@ -66,6 +67,18 @@ public class MessagesControler {
         Platform.runLater(() -> scrollPaneMessages.setVvalue(1.0));
 
         startMessageListener();
+
+        txtAreaMessage.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                if (event.isShiftDown()) {
+                    // Permitir el salto de línea
+                    return;
+                } else {
+                    event.consume(); // Prevenir salto de línea normal
+                    sendMessage();
+                }
+            }
+        });
     }
 
     private void drawSendingMessage(String msg, Timestamp timestamp) {
@@ -182,33 +195,6 @@ public class MessagesControler {
             Timestamp time = ConnectionDB.insertChat(userFound.getId(), 10, msg);
             // Borrar el Text Area
             txtAreaMessage.setText("");
-
-            // Crear el VBox
-            VBox messageContainer = new VBox();
-            messageContainer.setAlignment(Pos.TOP_RIGHT);
-
-            // Crear el Label msg
-            Label messageLabel = new Label(msg);
-            messageLabel.getStyleClass().add("message-sent");
-            messageLabel.setWrapText(true);
-            // Agregar hoja de estilos
-            messageLabel.getStylesheets().add(getClass().getResource("/css/messages.css").toExternalForm());
-
-            // Formatear el Timestamp a solo hora y minuto
-            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
-            // Crea el Label timestamp
-            Label timestampLabel = new Label(sdf.format(time));
-            timestampLabel.getStyleClass().add("timestamp");
-            timestampLabel.setWrapText(true);
-
-            // Cargar la hoja de estilos
-            String cssPath = getClass().getResource("/css/messages.css").toExternalForm();
-            timestampLabel.getStylesheets().add(cssPath);
-
-            // Agregar los Labels al VBox
-            messageContainer.getChildren().addAll(messageLabel, timestampLabel);
-            // Agregar el VBox principal
-            vBoxMessages.getChildren().add(messageContainer);
         }
     }
 
@@ -220,33 +206,6 @@ public class MessagesControler {
             Timestamp time = ConnectionDB.insertChat(userFound.getId(), basicUserID, msg);
             // Borrar el Text Area
             txtAreaMessage.setText("");
-
-            // Crear el VBox
-            VBox messageContainer = new VBox();
-            messageContainer.setAlignment(Pos.TOP_RIGHT);
-
-            // Crear el Label msg
-            Label messageLabel = new Label(msg);
-            messageLabel.getStyleClass().add("message-sent");
-            messageLabel.setWrapText(true);
-            // Agregar hoja de estilos
-            messageLabel.getStylesheets().add(getClass().getResource("/css/messages.css").toExternalForm());
-
-            // Formatear el Timestamp a solo hora y minuto
-            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm");
-            // Crea el Label timestamp
-            Label timestampLabel = new Label(sdf.format(time));
-            timestampLabel.getStyleClass().add("timestamp");
-            timestampLabel.setWrapText(true);
-
-            // Cargar la hoja de estilos
-            String cssPath = getClass().getResource("/css/messages.css").toExternalForm();
-            timestampLabel.getStylesheets().add(cssPath);
-
-            // Agregar los Labels al VBox
-            messageContainer.getChildren().addAll(messageLabel, timestampLabel);
-            // Agregar el VBox principal
-            vBoxMessages.getChildren().add(messageContainer);
         }
     }
 
@@ -267,6 +226,20 @@ public class MessagesControler {
         }
 
         Platform.runLater(() -> scrollPaneMessages.setVvalue(1.0));
+
+        startMessageListener();
+
+        txtAreaMessage.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                if (event.isShiftDown()) {
+                    // Permitir el salto de línea
+                    return;
+                } else {
+                    event.consume(); // Prevenir salto de línea normal
+                    sendMessage();
+                }
+            }
+        });
     }
 
     // Getters & Setters
