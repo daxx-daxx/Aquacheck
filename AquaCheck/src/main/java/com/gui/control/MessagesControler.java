@@ -63,6 +63,8 @@ public class MessagesControler {
             else {drawReceivingMessage(chats.get(i).getMsg(), chats.get(i).getTimestamp());}
         }
 
+        Platform.runLater(() -> scrollPaneMessages.setVvalue(1.0));
+
         startMessageListener();
     }
 
@@ -169,6 +171,7 @@ public class MessagesControler {
     private void sendMessage() {
         if (openByTechnician) {sendMesaggeTechnician();}
         else {sendMesaggeBasicUser();}
+        Platform.runLater(() -> scrollPaneMessages.setVvalue(1.0));
     }
 
     private void sendMesaggeBasicUser() {
@@ -262,6 +265,8 @@ public class MessagesControler {
             // si te lo enviaron a ti
             else {drawReceivingMessage(chats.get(i).getMsg(), chats.get(i).getTimestamp());}
         }
+
+        Platform.runLater(() -> scrollPaneMessages.setVvalue(1.0));
     }
 
     // Getters & Setters
