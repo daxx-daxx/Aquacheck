@@ -24,6 +24,7 @@ public class ConnectionDB {
 
             //STEP 2: Open a connection
             //System.out.println("Connecting to a selected database...");
+
             /*
             // Conexión BD Local
             Connection conn = DriverManager.getConnection(
@@ -33,6 +34,7 @@ public class ConnectionDB {
             // Conexión BD Online
             Connection conn = DriverManager.getConnection(
                     "jdbc:mariadb://195.235.211.197/pii2_AquaCheck", user, password);
+
             return conn;
 
         } catch (SQLException | ClassNotFoundException e) {
@@ -66,7 +68,7 @@ public class ConnectionDB {
             try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
                     int userId = generatedKeys.getInt(1);  // Obtener el ID generado
-                    System.out.println("User inserted with ID: " + userId);
+                    //System.out.println("User inserted with ID: " + userId);
 
                     // Ahora obtener todos los datos del usuario insertado
                     try (PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
@@ -152,6 +154,7 @@ public class ConnectionDB {
         }
     }
 
+    // relationWithWaterSource: 0 = Owner, 1 = Invited, 2 = Visitor, 3 = Rejected Invitation, 4 = Eliminated by owner or ws
     public static void insertViews(int idUser, int idWaterSource, int relationWithWaterSource) throws SQLException {
         String sql = "INSERT INTO views(idUser, idWaterSource, relationWithWaterSource) VALUES ('" +
                 idUser + "', '" + idWaterSource + "', '" + relationWithWaterSource + "');";
@@ -161,7 +164,7 @@ public class ConnectionDB {
              Statement stmt = conn.createStatement()) { // Crea el Statement dentro del try
 
             stmt.executeUpdate(sql);
-            System.out.println("Views inserted successfully!");
+            //System.out.println("Views inserted successfully!");
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -187,7 +190,7 @@ public class ConnectionDB {
 
             // Verificar si se insertó correctamente
             if (rowsAffected > 0) {
-                System.out.println("Report inserted successfully!");
+                //System.out.println("Report inserted successfully!");
             } else {
                 System.out.println("Failed to insert report.");
             }
@@ -214,8 +217,6 @@ public class ConnectionDB {
 
             // Verificar si se insertó correctamente
             if (rowsAffected > 0) {
-                System.out.println("Chat inserted successfully!");
-
                 // Recuperar el Timestamp usando el idSender, idReceiver y msg
                 pstmtSelect.setInt(1, idSender);
                 pstmtSelect.setInt(2, idReceiver);
@@ -287,6 +288,7 @@ public class ConnectionDB {
                 int isVisible = rs.getInt("isVisible");
 
                 if (isVisible == 0) {
+                    //System.out.println(name);
                     waterSourcesList.add(new WaterSource(id, name, timestamp, isVisible));
                 }
             }
@@ -384,13 +386,18 @@ public class ConnectionDB {
         return null;
     }
 
-    public static Vector<Chat> selectChats() {
-        String sql = "SELECT * FROM chat";
-        Vector<Chat> chatsList = new Vector<Chat>();
+    public static Vector<Chat> selectChats(int idUser) {
+        String sql = "SELECT * FROM chat WHERE idSender = ? OR idReceiver = ? ORDER BY timestamp ASC";
+        Vector<Chat> chatsList = new Vector<>();
 
         try (Connection conn = connectDB();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            // Establecer parámetros
+            stmt.setInt(1, idUser);
+            stmt.setInt(2, idUser);
+
+            ResultSet rs = stmt.executeQuery();
 
             // Iterar sobre los resultados
             while (rs.next()) {
@@ -410,6 +417,84 @@ public class ConnectionDB {
         return null;
     }
 
+    public static Vector<Chat> selectChatForTechs(int idUser) {
+        String sql = """
+            SELECT 
+                c.idSender,
+                c.idReceiver,
+                c.msg AS lastMsg,
+                c.timestamp AS lastTimestamp
+            FROM chat c
+            JOIN user u ON u.id = CASE WHEN c.idSender = ? THEN c.idReceiver ELSE c.idSender END
+            WHERE c.timestamp = (
+                SELECT MAX(timestamp)
+                FROM chat c2
+                WHERE (c2.idSender = ? AND c2.idReceiver = u.id) OR (c2.idSender = u.id AND c2.idReceiver = ?)
+            )
+            ORDER BY c.timestamp DESC
+        """;
+
+        Vector<Chat> chats = new Vector<>();
+
+        try (Connection conn = connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idUser);
+            stmt.setInt(2, idUser);
+            stmt.setInt(3, idUser);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                int senderId = rs.getInt("idSender");
+                int receiverId = rs.getInt("idReceiver");
+                String lastMsg = rs.getString("lastMsg");
+                Timestamp lastTimestamp = rs.getTimestamp("lastTimestamp");
+
+                chats.add(new Chat(senderId, receiverId, lastMsg, lastTimestamp));
+            }
+
+            return chats;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static Vector<Chat> selectNewMessages(int userId, Timestamp lastTime) {
+        Vector<Chat> newChats = new Vector<>();
+
+        String sql = "SELECT * FROM chat " +
+                "WHERE (idSender = ? OR idReceiver = ?) " +
+                "AND timestamp > ? " +
+                "ORDER BY timestamp ASC";
+
+        try (Connection conn = connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            stmt.setInt(2, userId);
+            stmt.setTimestamp(3, lastTime);
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                int senderId = rs.getInt("idSender");
+                int receiverId = rs.getInt("idReceiver");
+                String msg = rs.getString("msg");
+                Timestamp timestamp = rs.getTimestamp("timestamp");
+
+                Chat chat = new Chat(senderId, receiverId, msg, timestamp);
+                newChats.add(chat);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return newChats;
+    }
+
     // UPDATE
     public static void updateRole(int id, String newRole) throws SQLException {
         // Consulta SQL para actualizar el rol
@@ -427,7 +512,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("Role updated successfully!");
+                //System.out.println("Role updated successfully!");
             } else {
                 System.out.println("No user found with the given ID.");
             }
@@ -453,7 +538,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("Password updated successfully!");
+                //System.out.println("Password updated successfully!");
             } else {
                 System.out.println("No user found with the given ID.");
             }
@@ -481,7 +566,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("Relation with Water Source updated successfully!");
+                //System.out.println("Relation with Water Source updated successfully!");
             } else {
                 System.out.println("No user found with the given ID.");
             }
@@ -513,7 +598,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("User data updated successfully!");
+                //System.out.println("User data updated successfully!");
             } else {
                 System.out.println("No user found with the given ID.");
             }
@@ -539,7 +624,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("Report status updated successfully!");
+                //System.out.println("Report status updated successfully!");
             } else {
                 System.out.println("Error.");
             }
@@ -566,7 +651,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("WaterSource isVisible updated successfully!");
+                //System.out.println("WaterSource isVisible updated successfully!");
             } else {
                 System.out.println("Error.");
             }
@@ -592,7 +677,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate();
 
             if (rowsAffected > 0) {
-                System.out.println("Report isVisible updated successfully!");
+                //System.out.println("Report isVisible updated successfully!");
             } else {
                 System.out.println("Error.");
             }
@@ -613,7 +698,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate(); // Ejecuta la eliminación
 
             if (rowsAffected > 0) {
-                System.out.println("Water Source with ID " + id + " deleted successfully.");
+                //System.out.println("Water Source with ID " + id + " deleted successfully.");
             } else {
                 System.out.println("No Water Source found with ID " + id);
             }
@@ -634,7 +719,7 @@ public class ConnectionDB {
             int rowsAffected = pstmt.executeUpdate(); // Ejecuta la eliminación
 
             if (rowsAffected > 0) {
-                System.out.println("User with ID " + idUser + " and Water Source with ID " + idWaterSource + " deleted successfully.");
+                //System.out.println("User with ID " + idUser + " and Water Source with ID " + idWaterSource + " deleted successfully.");
             } else {
                 System.out.println("IDs not found");
             }

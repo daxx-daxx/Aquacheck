@@ -1,6 +1,7 @@
 package com.gui.control;
 
 import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -15,6 +16,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Objects;
 import java.util.Vector;
@@ -797,32 +799,40 @@ public class BasicUserController {
 
     @FXML
     private void chatMessages() {
-        try {
-            // Cargar el contenido de la nueva ventana desde el archivo FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/messagesWindow.fxml"));
-            Parent root = loader.load();
+        new Thread(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/messagesWindow.fxml"));
+                Parent root = loader.load();
 
-            // Obtener el controlador de la ventana secundaria
-            MessagesControler secondaryController = loader.getController();
-            secondaryController.setUserFound(userFound);
+                // Esto lo hacemos en el hilo de JavaFX
+                Platform.runLater(() -> {
+                    try {
+                        MessagesControler secondaryController = loader.getController();
+                        secondaryController.setUserFound(userFound);
+                        secondaryController.initializeManually();
 
-            // Crear un nuevo Stage (ventana)
-            Stage newStage = new Stage();
-            newStage.setTitle("AquaCheck - Support Chat");
-            newStage.setScene(new Scene(root));
+                        Stage newStage = new Stage();
+                        newStage.setTitle("AquaCheck - Support Chat");
+                        newStage.setScene(new Scene(root));
 
-            // Cargar la imagen del logo y aplicarla a la nueva ventana
-            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
-            newStage.getIcons().add(logo);
+                        Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+                        newStage.getIcons().add(logo);
 
-            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
-            newStage.initModality(Modality.APPLICATION_MODAL);
+                        newStage.show();
+                        // Terminas el hilo del listener al cerrar la ventana
+                        newStage.setOnCloseRequest(e -> {
+                            secondaryController.stopMessageListener();
+                        });
 
-            // Mostrar la ventana encima
-            newStage.showAndWait(); // Bloquea hasta que se cierre
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                });
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 
     @FXML

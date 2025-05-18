@@ -21,12 +21,15 @@ public class SensorController {
 
         // Inicializar cada sensor
         // PH
+        ph = (ph > 14) ? 14 : (ph < 0) ? 0 : ph;
         setupSensor(phArc, phValue, ph, "ph", SensorController::calculatePhArcLength);
 
         // TURBIDITY
+        turbidity = (turbidity > 5) ? 5 : (turbidity < 0) ? 0 : turbidity;
         setupSensor(turbidityArc, turbidityValue, turbidity, "turbidity", SensorController::calculateTurbidityArcLength);
 
-        // TDL
+        // TDS
+        tds = (tds > 1200) ? 1200 : (tds < 0) ? 0 : tds;
         setupSensor(tdlArc, tdlValue, tds, "tds", SensorController::calculateTDLArcLength);
 
         // TOTAL RESULT

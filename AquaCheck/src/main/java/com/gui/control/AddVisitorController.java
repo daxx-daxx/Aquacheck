@@ -36,7 +36,7 @@ public class AddVisitorController {
     public void addVisitor(){
         // Obtiene el valor del TextField
         boolean emailExists = false;
-        visitorEmail = (txtFieldEmail.getText()).trim();
+        visitorEmail = (txtFieldEmail.getText()).trim().toLowerCase();
         User userIvited = null;
 
         if (!visitorEmail.equals(yourEmail)) {

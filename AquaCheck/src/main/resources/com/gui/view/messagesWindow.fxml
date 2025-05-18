@@ -18,7 +18,7 @@
     <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefWidth="580.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <children>
 
-            <Label alignment="CENTER" styleClass="welcomeText" stylesheets="@../../../css/messages.css" text="Support Chat" textAlignment="CENTER">
+            <Label fx:id="lblMainTitle" alignment="CENTER" styleClass="welcomeText" stylesheets="@../../../css/messages.css" text="Support Chat" textAlignment="CENTER">
                 <font>
                     <Font name="System Bold" size="24.0" />
                 </font>
@@ -35,14 +35,6 @@
                   <padding>
                      <Insets left="10.0" right="10.0" top="5.0" />
                   </padding>
-                  <children>
-                     <VBox>
-                        <children>
-                           <Label styleClass="message-received" stylesheets="@../../../css/messages.css" text="Hey Diego, welcome to our support chat. Let us know how we can assist you today, whether you have a question, need guidance, or are facing an issue, we're here to help!" wrapText="true" />
-                           <Label styleClass="timestamp" stylesheets="@../../../css/messages.css" text="17:20" wrapText="true" />
-                        </children>
-                     </VBox>
-                  </children>
 
                     </VBox>
                 </content>

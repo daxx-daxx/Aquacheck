@@ -377,6 +377,37 @@ public class ReportsController {
         }
     }
 
+    @FXML
+    private void chatList() {
+        try {
+            // Cargar el contenido de la nueva ventana desde el archivo FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gui/view/chatList.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador de la ventana secundaria
+            ChatListController secondaryController = loader.getController();
+            secondaryController.setUserFound(userFound);
+            secondaryController.initializeManually();
+
+            // Crear un nuevo Stage (ventana)
+            Stage newStage = new Stage();
+            newStage.setTitle("AquaCheck - Active Chats");
+            newStage.setScene(new Scene(root));
+
+            // Cargar la imagen del logo y aplicarla a la nueva ventana
+            Image logo = new Image(getClass().getResource("/images/Octopus.png").toExternalForm());
+            newStage.getIcons().add(logo);
+
+            // Configurar la ventana como modal (bloquea interacción con otras ventanas)
+            newStage.initModality(Modality.APPLICATION_MODAL);
+
+            // Mostrar la ventana encima
+            newStage.showAndWait(); // Bloquea hasta que se cierre
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Getters & Setters
     public void setUserFound(User userFound) {this.userFound = userFound;}
 }
